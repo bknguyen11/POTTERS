@@ -1,1 +1,1 @@
-# Bayesian_image_segmentation
+# Bayesian image segmentation of remote sensing images
