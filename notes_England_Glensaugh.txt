@@ -1,0 +1,499 @@
+
+============================================================
+Weight search and tuning for s for the c_initialisation:
+
+
+Testing [weight_dis = 1, weight_noise = 1, s = 0.2]
+  Final ELBO: 29080967.48
+  <-- Best so far
+
+Testing [weight_dis = 1, weight_noise = 1, s = 0.9]
+  Final ELBO: 29352472.71
+  <-- Best so far
+
+Testing [weight_dis = 1, weight_noise = 1, s = 2]
+  Final ELBO: 29139095.59
+
+Testing [weight_dis = 1, weight_noise = 1, s = 10]
+  Final ELBO: 29020751.70
+
+Testing [weight_dis = 1, weight_noise = 5, s = 0.2]
+  Final ELBO: 29399467.00
+  <-- Best so far
+
+Testing [weight_dis = 1, weight_noise = 5, s = 0.9]
+  Final ELBO: 29206570.24
+
+Testing [weight_dis = 1, weight_noise = 5, s = 2]
+  Final ELBO: 29132986.52
+
+Testing [weight_dis = 1, weight_noise = 5, s = 10]
+  Final ELBO: 29104016.30
+
+Testing [weight_dis = 1, weight_noise = 10, s = 0.2]
+  Final ELBO: 29267047.41
+
+Testing [weight_dis = 1, weight_noise = 10, s = 0.9]
+  Final ELBO: 29145820.76
+
+Testing [weight_dis = 1, weight_noise = 10, s = 2]
+  Final ELBO: 29074754.86
+
+Testing [weight_dis = 1, weight_noise = 10, s = 10]
+  Final ELBO: 29408939.91
+  <-- Best so far
+
+Testing [weight_dis = 1, weight_noise = 20, s = 0.2]
+  Final ELBO: 29276320.44
+
+Testing [weight_dis = 1, weight_noise = 20, s = 0.9]
+  Final ELBO: 29080823.99
+
+Testing [weight_dis = 1, weight_noise = 20, s = 2]
+  Final ELBO: 29112433.28
+
+Testing [weight_dis = 1, weight_noise = 20, s = 10]
+  Final ELBO: 29102107.39
+
+Testing [weight_dis = 5, weight_noise = 1, s = 0.2]
+  Final ELBO: 28951482.27
+
+Testing [weight_dis = 5, weight_noise = 1, s = 0.9]
+  Final ELBO: 29522242.75
+  <-- Best so far
+
+Testing [weight_dis = 5, weight_noise = 1, s = 2]
+  Final ELBO: 29216076.29
+
+Testing [weight_dis = 5, weight_noise = 1, s = 10]
+  Final ELBO: 29252824.13
+
+Testing [weight_dis = 5, weight_noise = 5, s = 0.2]
+  Final ELBO: 29079508.60
+
+Testing [weight_dis = 5, weight_noise = 5, s = 0.9]
+  Final ELBO: 29355605.75
+
+Testing [weight_dis = 5, weight_noise = 5, s = 2]
+  Final ELBO: 29161773.28
+
+Testing [weight_dis = 5, weight_noise = 5, s = 10]
+  Final ELBO: 29103561.19
+
+Testing [weight_dis = 5, weight_noise = 10, s = 0.2]
+  Final ELBO: 29207861.47
+
+Testing [weight_dis = 5, weight_noise = 10, s = 0.9]
+  Final ELBO: 29297424.24
+
+Testing [weight_dis = 5, weight_noise = 10, s = 2]
+  Final ELBO: 29142942.38
+
+Testing [weight_dis = 5, weight_noise = 10, s = 10]
+  Final ELBO: 29069354.75
+
+Testing [weight_dis = 5, weight_noise = 20, s = 0.2]
+  Final ELBO: 29204939.66
+
+Testing [weight_dis = 5, weight_noise = 20, s = 0.9]
+  Final ELBO: 29231421.41
+
+Testing [weight_dis = 5, weight_noise = 20, s = 2]
+  Final ELBO: 29133854.72
+
+Testing [weight_dis = 5, weight_noise = 20, s = 10]
+  Final ELBO: 29093740.88
+
+Testing [weight_dis = 10, weight_noise = 1, s = 0.2]
+  Final ELBO: 28969473.79
+
+Testing [weight_dis = 10, weight_noise = 1, s = 0.9]
+  Final ELBO: 29501133.90
+
+Testing [weight_dis = 10, weight_noise = 1, s = 2]
+  Final ELBO: 29235235.28
+
+Testing [weight_dis = 10, weight_noise = 1, s = 10]
+  Final ELBO: 29223642.83
+
+Testing [weight_dis = 10, weight_noise = 5, s = 0.2]
+  Final ELBO: 28813236.20
+
+Testing [weight_dis = 10, weight_noise = 5, s = 0.9]
+  Final ELBO: 29446574.42
+
+Testing [weight_dis = 10, weight_noise = 5, s = 2]
+  Final ELBO: 29191850.60
+
+Testing [weight_dis = 10, weight_noise = 5, s = 10]
+  Final ELBO: 29136869.77
+
+Testing [weight_dis = 10, weight_noise = 10, s = 0.2]
+  Final ELBO: 29075588.35
+
+Testing [weight_dis = 10, weight_noise = 10, s = 0.9]
+  Final ELBO: 29344182.16
+
+Testing [weight_dis = 10, weight_noise = 10, s = 2]
+  Final ELBO: 29172091.27
+
+Testing [weight_dis = 10, weight_noise = 10, s = 10]
+  Final ELBO: 29271995.14
+
+Testing [weight_dis = 10, weight_noise = 20, s = 0.2]
+  Final ELBO: 29207398.21
+
+Testing [weight_dis = 10, weight_noise = 20, s = 0.9]
+  Final ELBO: 29297227.73
+
+Testing [weight_dis = 10, weight_noise = 20, s = 2]
+  Final ELBO: 29070908.39
+
+Testing [weight_dis = 10, weight_noise = 20, s = 10]
+  Final ELBO: 29061521.89
+
+Testing [weight_dis = 20, weight_noise = 1, s = 0.2]
+  Final ELBO: 29057106.45
+
+Testing [weight_dis = 20, weight_noise = 1, s = 0.9]
+  Final ELBO: 29240710.23
+
+Testing [weight_dis = 20, weight_noise = 1, s = 2]
+  Final ELBO: 29238829.30
+
+Testing [weight_dis = 20, weight_noise = 1, s = 10]
+  Final ELBO: 29240314.87
+
+Testing [weight_dis = 20, weight_noise = 5, s = 0.2]
+  Final ELBO: 28947335.64
+
+Testing [weight_dis = 20, weight_noise = 5, s = 0.9]
+  Final ELBO: 29513926.49
+
+Testing [weight_dis = 20, weight_noise = 5, s = 2]
+  Final ELBO: 29227005.02
+
+Testing [weight_dis = 20, weight_noise = 5, s = 10]
+  Final ELBO: 29041109.38
+
+Testing [weight_dis = 20, weight_noise = 10, s = 0.2]
+  Final ELBO: 28815345.19
+
+Testing [weight_dis = 20, weight_noise = 10, s = 0.9]
+  Final ELBO: 29447554.95
+
+Testing [weight_dis = 20, weight_noise = 10, s = 2]
+  Final ELBO: 29197473.66
+
+Testing [weight_dis = 20, weight_noise = 10, s = 10]
+  Final ELBO: 29063242.23
+
+Testing [weight_dis = 20, weight_noise = 20, s = 0.2]
+  Final ELBO: 29087912.70
+
+Testing [weight_dis = 20, weight_noise = 20, s = 0.9]
+  Final ELBO: 29356115.99
+
+Testing [weight_dis = 20, weight_noise = 20, s = 2]
+  Final ELBO: 29143334.05
+
+Testing [weight_dis = 20, weight_noise = 20, s = 10]
+  Final ELBO: 29160071.52
+
+Overall:
+  Best ELBO: 29522242.75
+  Best weights: weight_dis = 5, weight_noise = 1, Best s: s = 0.9
+============================================================
+
+
+============================================================
+Running CAVI with different starting points 
+
+
+--- Restart 1 of 10 ---
+Parameters: weight_dis=5.3745, weight_noise=0.5987, s=0.5290
+  Final ELBO: 9635510.64
+  --> New best found!
+Parameters: weight_dis=5.3745, weight_noise=0.5987, s=0.9331
+  Final ELBO: 9572190.09
+Parameters: weight_dis=5.3745, weight_noise=0.5987, s=0.8006
+  Final ELBO: 9598063.63
+Parameters: weight_dis=5.3745, weight_noise=0.1560, s=0.5290
+  Final ELBO: 9645552.99
+  --> New best found!
+Parameters: weight_dis=5.3745, weight_noise=0.1560, s=0.9331
+  Final ELBO: 9577208.68
+Parameters: weight_dis=5.3745, weight_noise=0.1560, s=0.8006
+  Final ELBO: 9590707.68
+Parameters: weight_dis=5.3745, weight_noise=0.1560, s=0.5290
+  Final ELBO: 9645510.67
+Parameters: weight_dis=5.3745, weight_noise=0.1560, s=0.9331
+  Final ELBO: 9577141.60
+Parameters: weight_dis=5.3745, weight_noise=0.1560, s=0.8006
+  Final ELBO: 9590692.08
+Parameters: weight_dis=5.9507, weight_noise=0.5987, s=0.5290
+  Final ELBO: 9636667.08
+Parameters: weight_dis=5.9507, weight_noise=0.5987, s=0.9331
+  Final ELBO: 9569703.65
+Parameters: weight_dis=5.9507, weight_noise=0.5987, s=0.8006
+  Final ELBO: 9597518.36
+Parameters: weight_dis=5.9507, weight_noise=0.1560, s=0.5290
+
+============================================================
+Running CAVI with multiple starting points for each parameter combination
+
+
+--- Testing parameters: weight_dis=5.3745, weight_noise=0.5987, s=0.5290 ---
+  Restart 1 of 10...
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 10 ---
+  Random parameters: weight_dis=5.3745, weight_noise=0.9507, s=0.8660
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 10 ---
+  Random parameters: weight_dis=5.3745, weight_noise=0.9507, s=0.8660
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 10 ---
+  Random parameters: weight_dis=5.3745, weight_noise=0.9507, s=0.8660
+  Final ELBO: -inf
+
+--- Restart 2 of 10 ---
+  Random parameters: weight_dis=5.8719, weight_noise=0.4442, s=0.7238
+  Final ELBO: -inf
+
+--- Restart 3 of 10 ---
+  Random parameters: weight_dis=5.6872, weight_noise=0.8086, s=0.6904
+  Final ELBO: -inf
+
+--- Restart 4 of 10 ---
+  Random parameters: weight_dis=5.6997, weight_noise=0.1324, s=0.5047
+  Final ELBO: -inf
+
+--- Restart 5 of 10 ---
+  Random parameters: weight_dis=5.0610, weight_noise=0.6933, s=0.9490
+  Final ELBO: -inf
+
+--- Restart 6 of 10 ---
+  Random parameters: weight_dis=5.0588, weight_noise=0.9728, s=0.8355
+  Final ELBO: -inf
+
+--- Restart 7 of 10 ---
+  Random parameters: weight_dis=5.3967, weight_noise=0.3879, s=0.5346
+  Final ELBO: -inf
+
+--- Restart 8 of 10 ---
+  Random parameters: weight_dis=5.3398, weight_noise=0.6429, s=0.5230
+  Final ELBO: -inf
+
+--- Restart 9 of 10 ---
+  Random parameters: weight_dis=5.4143, weight_noise=0.5377, s=0.9554
+  Final ELBO: -inf
+
+--- Restart 10 of 10 ---
+  Random parameters: weight_dis=5.4412, weight_noise=0.0575, s=0.7780
+  Final ELBO: -inf
+
+Summary of best run:
+  Best ELBO: -inf
+  Best parameters: weight_dis=5.3745, weight_noise=0.1560, s=0.5290
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 5 ---
+  Random parameters: weight_dis=5.3745, weight_noise=0.9507, s=0.8660
+  Final ELBO: -inf
+
+--- Restart 2 of 5 ---
+  Random parameters: weight_dis=5.8719, weight_noise=0.4442, s=0.7238
+  Final ELBO: -inf
+
+--- Restart 3 of 5 ---
+  Random parameters: weight_dis=5.6872, weight_noise=0.8086, s=0.6904
+  Final ELBO: -inf
+
+--- Restart 4 of 5 ---
+  Random parameters: weight_dis=5.6997, weight_noise=0.1324, s=0.5047
+  Final ELBO: -inf
+
+--- Restart 5 of 5 ---
+  Random parameters: weight_dis=5.0610, weight_noise=0.6933, s=0.9490
+  Final ELBO: -inf
+
+Summary of best run:
+  Best ELBO: -inf
+  Best parameters: weight_dis=5.3745, weight_noise=0.1560, s=0.5290
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 5 ---
+  Random parameters: weight_dis=5.3745, weight_noise=0.9507, s=0.8660
+  Final ELBO: 9582433.72
+  --> New best so far!
+
+--- Restart 2 of 5 ---
+  Random parameters: weight_dis=5.8719, weight_noise=0.4442, s=0.7238
+  Final ELBO: 9585462.39
+  --> New best so far!
+
+--- Restart 3 of 5 ---
+  Random parameters: weight_dis=5.6872, weight_noise=0.8086, s=0.6904
+  Final ELBO: 9588002.40
+  --> New best so far!
+
+--- Restart 4 of 5 ---
+  Random parameters: weight_dis=5.6997, weight_noise=0.1324, s=0.5047
+  Final ELBO: 9656705.23
+  --> New best so far!
+
+--- Restart 5 of 5 ---
+  Random parameters: weight_dis=5.0610, weight_noise=0.6933, s=0.9490
+  Final ELBO: 9555524.72
+
+Summary of best run:
+  Best ELBO: 9656705.23
+  Best parameters: weight_dis=5.6997, weight_noise=0.1324, s=0.5047
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 5 ---
+  Random parameters: weight_dis=5.3745, weight_noise=0.9507, s=0.8660
+  Final ELBO: 9432225.60
+  --> New best so far!
+
+--- Restart 2 of 5 ---
+  Random parameters: weight_dis=5.8719, weight_noise=0.4442, s=0.7238
+  Final ELBO: 9585462.39
+  --> New best so far!
+
+--- Restart 3 of 5 ---
+  Random parameters: weight_dis=5.6872, weight_noise=0.8086, s=0.6904
+  Final ELBO: 9436982.16
+
+--- Restart 4 of 5 ---
+  Random parameters: weight_dis=5.6997, weight_noise=0.1324, s=0.5047
+  Final ELBO: 9414710.23
+
+--- Restart 5 of 5 ---
+  Random parameters: weight_dis=5.0610, weight_noise=0.6933, s=0.9490
+  Final ELBO: 9546297.71
+
+Summary of best run:
+  Best ELBO: 9585462.39
+  Best parameters: weight_dis=5.8719, weight_noise=0.4442, s=0.7238
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 20 ---
+  Random parameters: weight_dis=4.7491, weight_noise=3.8521, s=1.5980
+  Final ELBO: 9493560.31
+  --> New best so far!
+
+--- Restart 2 of 20 ---
+  Random parameters: weight_dis=5.7438, weight_noise=2.3326, s=1.1713
+  Final ELBO: 9430265.83
+
+--- Restart 3 of 20 ---
+  Random parameters: weight_dis=5.3745, weight_noise=3.4257, s=1.0713
+  Final ELBO: 9428813.20
+
+--- Restart 4 of 20 ---
+  Random parameters: weight_dis=5.3994, weight_noise=1.3973, s=0.5141
+  Final ELBO: 9624859.22
+  --> New best so far!
+
+--- Restart 5 of 20 ---
+  Random parameters: weight_dis=4.1221, weight_noise=3.0800, s=1.8471
+  Final ELBO: 9472228.18
+
+--- Restart 6 of 20 ---
+  Random parameters: weight_dis=4.1176, weight_noise=3.9184, s=1.5066
+  Final ELBO: 9385186.02
+
+--- Restart 7 of 20 ---
+  Random parameters: weight_dis=4.7934, weight_noise=2.1636, s=0.6039
+  Final ELBO: 9597074.35
+
+--- Restart 8 of 20 ---
+  Random parameters: weight_dis=4.6797, weight_noise=2.9288, s=0.5691
+  Final ELBO: 9435128.97
+
+--- Restart 9 of 20 ---
+  Random parameters: weight_dis=4.8287, weight_noise=2.6130, s=1.8663
+  Final ELBO: 9477846.84
+
+--- Restart 10 of 20 ---
+  Random parameters: weight_dis=4.8824, weight_noise=1.1724, s=1.3340
+  Final ELBO: 9441921.93
+
+--- Restart 11 of 20 ---
+  Random parameters: weight_dis=5.8575, weight_noise=3.5042, s=0.6139
+  Final ELBO: 9433698.96
+
+--- Restart 12 of 20 ---
+  Random parameters: weight_dis=5.1622, weight_noise=3.0328, s=1.7309
+  Final ELBO: 9479118.00
+
+--- Restart 13 of 20 ---
+  Random parameters: weight_dis=4.2836, weight_noise=1.1427, s=1.0200
+  Final ELBO: 9428131.84
+
+--- Restart 14 of 20 ---
+  Random parameters: weight_dis=5.5103, weight_noise=3.4831, s=0.8225
+  Final ELBO: 9554251.57
+
+--- Restart 15 of 20 ---
+  Random parameters: weight_dis=5.0538, weight_noise=1.3127, s=1.8424
+  Final ELBO: 9390749.34
+
+--- Restart 16 of 20 ---
+  Random parameters: weight_dis=5.3952, weight_noise=2.5018, s=1.0997
+  Final ELBO: 9434883.60
+
+--- Restart 17 of 20 ---
+  Random parameters: weight_dis=4.7560, weight_noise=1.3115, s=1.2470
+  Final ELBO: 9425607.66
+
+--- Restart 18 of 20 ---
+  Random parameters: weight_dis=5.3267, weight_noise=2.0775, s=1.6849
+  Final ELBO: 9401082.37
+
+--- Restart 19 of 20 ---
+  Random parameters: weight_dis=5.9416, weight_noise=2.2123, s=1.3685
+  Final ELBO: 9427214.53
+
+--- Restart 20 of 20 ---
+  Random parameters: weight_dis=5.4846, weight_noise=1.4894, s=1.1484
+  Final ELBO: 9426914.12
+
+Summary of best run:
+  Best ELBO: 9624859.22
+  Best parameters: weight_dis=5.3994, weight_noise=1.3973, s=0.5141
+============================================================
+
