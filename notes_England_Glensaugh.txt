@@ -1,0 +1,207 @@
+
+============================================================
+Weight search and tuning for s for the c_initialisation:
+
+
+Testing [weight_dis = 1, weight_noise = 1, s = 0.2]
+  Final ELBO: 29080967.48
+  <-- Best so far
+
+Testing [weight_dis = 1, weight_noise = 1, s = 0.9]
+  Final ELBO: 29352472.71
+  <-- Best so far
+
+Testing [weight_dis = 1, weight_noise = 1, s = 2]
+  Final ELBO: 29139095.59
+
+Testing [weight_dis = 1, weight_noise = 1, s = 10]
+  Final ELBO: 29020751.70
+
+Testing [weight_dis = 1, weight_noise = 5, s = 0.2]
+  Final ELBO: 29399467.00
+  <-- Best so far
+
+Testing [weight_dis = 1, weight_noise = 5, s = 0.9]
+  Final ELBO: 29206570.24
+
+Testing [weight_dis = 1, weight_noise = 5, s = 2]
+  Final ELBO: 29132986.52
+
+Testing [weight_dis = 1, weight_noise = 5, s = 10]
+  Final ELBO: 29104016.30
+
+Testing [weight_dis = 1, weight_noise = 10, s = 0.2]
+  Final ELBO: 29267047.41
+
+Testing [weight_dis = 1, weight_noise = 10, s = 0.9]
+  Final ELBO: 29145820.76
+
+Testing [weight_dis = 1, weight_noise = 10, s = 2]
+  Final ELBO: 29074754.86
+
+Testing [weight_dis = 1, weight_noise = 10, s = 10]
+  Final ELBO: 29408939.91
+  <-- Best so far
+
+Testing [weight_dis = 1, weight_noise = 20, s = 0.2]
+  Final ELBO: 29276320.44
+
+Testing [weight_dis = 1, weight_noise = 20, s = 0.9]
+  Final ELBO: 29080823.99
+
+Testing [weight_dis = 1, weight_noise = 20, s = 2]
+  Final ELBO: 29112433.28
+
+Testing [weight_dis = 1, weight_noise = 20, s = 10]
+  Final ELBO: 29102107.39
+
+Testing [weight_dis = 5, weight_noise = 1, s = 0.2]
+  Final ELBO: 28951482.27
+
+Testing [weight_dis = 5, weight_noise = 1, s = 0.9]
+  Final ELBO: 29522242.75
+  <-- Best so far
+
+Testing [weight_dis = 5, weight_noise = 1, s = 2]
+  Final ELBO: 29216076.29
+
+Testing [weight_dis = 5, weight_noise = 1, s = 10]
+  Final ELBO: 29252824.13
+
+Testing [weight_dis = 5, weight_noise = 5, s = 0.2]
+  Final ELBO: 29079508.60
+
+Testing [weight_dis = 5, weight_noise = 5, s = 0.9]
+  Final ELBO: 29355605.75
+
+Testing [weight_dis = 5, weight_noise = 5, s = 2]
+  Final ELBO: 29161773.28
+
+Testing [weight_dis = 5, weight_noise = 5, s = 10]
+  Final ELBO: 29103561.19
+
+Testing [weight_dis = 5, weight_noise = 10, s = 0.2]
+  Final ELBO: 29207861.47
+
+Testing [weight_dis = 5, weight_noise = 10, s = 0.9]
+  Final ELBO: 29297424.24
+
+Testing [weight_dis = 5, weight_noise = 10, s = 2]
+  Final ELBO: 29142942.38
+
+Testing [weight_dis = 5, weight_noise = 10, s = 10]
+  Final ELBO: 29069354.75
+
+Testing [weight_dis = 5, weight_noise = 20, s = 0.2]
+  Final ELBO: 29204939.66
+
+Testing [weight_dis = 5, weight_noise = 20, s = 0.9]
+  Final ELBO: 29231421.41
+
+Testing [weight_dis = 5, weight_noise = 20, s = 2]
+  Final ELBO: 29133854.72
+
+Testing [weight_dis = 5, weight_noise = 20, s = 10]
+  Final ELBO: 29093740.88
+
+Testing [weight_dis = 10, weight_noise = 1, s = 0.2]
+  Final ELBO: 28969473.79
+
+Testing [weight_dis = 10, weight_noise = 1, s = 0.9]
+  Final ELBO: 29501133.90
+
+Testing [weight_dis = 10, weight_noise = 1, s = 2]
+  Final ELBO: 29235235.28
+
+Testing [weight_dis = 10, weight_noise = 1, s = 10]
+  Final ELBO: 29223642.83
+
+Testing [weight_dis = 10, weight_noise = 5, s = 0.2]
+  Final ELBO: 28813236.20
+
+Testing [weight_dis = 10, weight_noise = 5, s = 0.9]
+  Final ELBO: 29446574.42
+
+Testing [weight_dis = 10, weight_noise = 5, s = 2]
+  Final ELBO: 29191850.60
+
+Testing [weight_dis = 10, weight_noise = 5, s = 10]
+  Final ELBO: 29136869.77
+
+Testing [weight_dis = 10, weight_noise = 10, s = 0.2]
+  Final ELBO: 29075588.35
+
+Testing [weight_dis = 10, weight_noise = 10, s = 0.9]
+  Final ELBO: 29344182.16
+
+Testing [weight_dis = 10, weight_noise = 10, s = 2]
+  Final ELBO: 29172091.27
+
+Testing [weight_dis = 10, weight_noise = 10, s = 10]
+  Final ELBO: 29271995.14
+
+Testing [weight_dis = 10, weight_noise = 20, s = 0.2]
+  Final ELBO: 29207398.21
+
+Testing [weight_dis = 10, weight_noise = 20, s = 0.9]
+  Final ELBO: 29297227.73
+
+Testing [weight_dis = 10, weight_noise = 20, s = 2]
+  Final ELBO: 29070908.39
+
+Testing [weight_dis = 10, weight_noise = 20, s = 10]
+  Final ELBO: 29061521.89
+
+Testing [weight_dis = 20, weight_noise = 1, s = 0.2]
+  Final ELBO: 29057106.45
+
+Testing [weight_dis = 20, weight_noise = 1, s = 0.9]
+  Final ELBO: 29240710.23
+
+Testing [weight_dis = 20, weight_noise = 1, s = 2]
+  Final ELBO: 29238829.30
+
+Testing [weight_dis = 20, weight_noise = 1, s = 10]
+  Final ELBO: 29240314.87
+
+Testing [weight_dis = 20, weight_noise = 5, s = 0.2]
+  Final ELBO: 28947335.64
+
+Testing [weight_dis = 20, weight_noise = 5, s = 0.9]
+  Final ELBO: 29513926.49
+
+Testing [weight_dis = 20, weight_noise = 5, s = 2]
+  Final ELBO: 29227005.02
+
+Testing [weight_dis = 20, weight_noise = 5, s = 10]
+  Final ELBO: 29041109.38
+
+Testing [weight_dis = 20, weight_noise = 10, s = 0.2]
+  Final ELBO: 28815345.19
+
+Testing [weight_dis = 20, weight_noise = 10, s = 0.9]
+  Final ELBO: 29447554.95
+
+Testing [weight_dis = 20, weight_noise = 10, s = 2]
+  Final ELBO: 29197473.66
+
+Testing [weight_dis = 20, weight_noise = 10, s = 10]
+  Final ELBO: 29063242.23
+
+Testing [weight_dis = 20, weight_noise = 20, s = 0.2]
+  Final ELBO: 29087912.70
+
+Testing [weight_dis = 20, weight_noise = 20, s = 0.9]
+  Final ELBO: 29356115.99
+
+Testing [weight_dis = 20, weight_noise = 20, s = 2]
+  Final ELBO: 29143334.05
+
+Testing [weight_dis = 20, weight_noise = 20, s = 10]
+  Final ELBO: 29160071.52
+
+Overall:
+  Best ELBO: 29522242.75
+  Best weights: weight_dis = 5, weight_noise = 1, Best s: s = 0.9
+============================================================
+
