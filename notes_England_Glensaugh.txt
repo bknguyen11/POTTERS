@@ -828,3 +828,140 @@ Summary of best run:
   Best parameters: weight_dis=8.7491, weight_noise=2.9014, s=1.5980
 ============================================================
 
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[  3.20526153 -18.22319785  -0.8745056   -1.24974039   0.0476403
+  -10.76223362  -1.44223234  -0.28679681   0.0476403   -1.83615014
+   -0.66082922 -10.00450696]
+ [-18.22319785   3.20526153   8.42322095  10.97605978 -18.22319785
+   -1.64249456  13.91127851  12.21785029 -18.22319785   9.34281476
+   18.65879891   1.52002318]
+ [ -0.8745056    8.42322095   3.20526153  -6.45381546  -0.8745056
+  -18.1989056  -10.78267849  -1.74023992  -0.8745056   -3.34293004
+   -7.12543408  16.6287912 ]
+ [ -1.24974039  10.97605978  -6.45381546   3.20526153  -1.24974039
+  -18.6093587   -4.64066652  -3.18242222  -1.24974039  -4.07918928
+   -3.01125041  11.4392147 ]
+ [  0.0476403  -18.22319785  -0.8745056   -1.24974039   3.20526153
+  -10.76223362  -1.44223234  -0.28679681   0.0476403   -1.83615014
+   -0.66082922 -10.00450696]
+ [-10.76223362  -1.64249456 -18.1989056  -18.6093587  -10.76223362
+    3.20526153 -21.65465307 -14.21879667 -10.76223594 -14.5979312
+  -19.43733089   2.19032459]
+ [ -1.44223234  13.91127851 -10.78267849  -4.64066652  -1.44223234
+  -21.65465307   3.20526153  -2.75266799  -1.44223234  -4.05205634
+   -3.35333368  17.76799719]
+ [ -0.28679681  12.21785029  -1.74023992  -3.18242222  -0.28679681
+  -14.21879667  -2.75266799   3.20526153  -0.28679681  -2.96814916
+   -2.17672001 -16.0663746 ]
+ [  0.0476403  -18.22319785  -0.8745056   -1.24974039   0.0476403
+  -10.76223594  -1.44223234  -0.28679681   3.20526153  -1.83615014
+   -0.66082922 -10.00450724]
+ [ -1.83615014   9.34281476  -3.34293004  -4.07918928  -1.83615014
+  -14.5979312   -4.05205634  -2.96814916  -1.83615014   3.20526153
+   -3.09417815   8.49665789]
+ [ -0.66082922  18.65879891  -7.12543408  -3.01125041  -0.66082922
+  -19.43733089  -3.35333368  -2.17672001  -0.66082922  -3.09417815
+    3.20526153 -13.91240539]
+ [-10.00450696   1.52002318  16.6287912   11.4392147  -10.00450696
+    2.19032459  17.76799719 -16.0663746  -10.00450724   8.49665789
+  -13.91240539   3.20526153]]
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 10 ---
+  Random parameters: weight_dis=8.7491, weight_noise=2.9014, s=1.5980
+  Final ELBO: 30374300.64
+  --> New best so far!
+
+--- Restart 2 of 10 ---
+  Random parameters: weight_dis=8.4925, weight_noise=2.6803, s=1.1254
+  Final ELBO: 28504841.04
+
+--- Restart 3 of 10 ---
+  Random parameters: weight_dis=9.6073, weight_noise=2.4951, s=1.0270
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 10 ---
+  Random parameters: weight_dis=8.7491, weight_noise=2.9014, s=1.5980
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 3 ---
+  Random parameters: weight_dis=8.7491, weight_noise=2.9014, s=1.5980
+  Final ELBO: 28572176.83
+  --> New best so far!
+
+--- Restart 2 of 3 ---
+  Random parameters: weight_dis=8.4925, weight_noise=2.6803, s=1.1254
+  Final ELBO: 28614453.70
+  --> New best so far!
+
+--- Restart 3 of 3 ---
+  Random parameters: weight_dis=9.6073, weight_noise=2.4951, s=1.0270
+  Final ELBO: 28621854.05
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 28621854.05
+  Best parameters: weight_dis=9.6073, weight_noise=2.4951, s=1.0270
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 3 ---
+  Random parameters: weight_dis=9.3745, weight_noise=1.9507, s=0.2464
+  Final ELBO: 28512919.64
+  --> New best so far!
+
+--- Restart 2 of 3 ---
+  Random parameters: weight_dis=9.2463, weight_noise=1.8401, s=0.1834
+  Final ELBO: 28398378.92
+
+--- Restart 3 of 3 ---
+  Random parameters: weight_dis=9.8036, weight_noise=1.7476, s=0.1703
+  Final ELBO: 28401321.49
+
+Summary of best run:
+  Best ELBO: 28512919.64
+  Best parameters: weight_dis=9.3745, weight_noise=1.9507, s=0.2464
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 3 ---
+  Random parameters: weight_dis=9.3745, weight_noise=1.9507, s=0.2464
+  Final ELBO: 27402743.77
+  --> New best so far!
+
+--- Restart 2 of 3 ---
+  Random parameters: weight_dis=9.2463, weight_noise=1.8401, s=0.1834
+  Final ELBO: 26662567.57
+
+--- Restart 3 of 3 ---
+  Random parameters: weight_dis=9.8036, weight_noise=1.7476, s=0.1703
+  Final ELBO: 26789817.10
+
+Summary of best run:
+  Best ELBO: 27402743.77
+  Best parameters: weight_dis=9.3745, weight_noise=1.9507, s=0.2464
+============================================================
+
