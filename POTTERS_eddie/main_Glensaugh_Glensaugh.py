@@ -161,19 +161,6 @@ for k in range(K):
         psi_0_tilde[k,d,d]=0.01
 
 
-#First choice
-# K = K_tilde
-# D = 12
-# alpha = 1/K*np.ones(K) 
-# zeta=1e-10
-# eta_0_tilde = 0.5*np.ones((K,D))
-# kappa_0_tilde = 0.5*np.ones(K)
-# nu_0_tilde = (D+1)*np.ones(K)
-# psi_0_tilde = np.zeros((K,D,D))
-# for k in range(K):
-#     for d in range(D):
-#         psi_0_tilde[k,d,d]=1
-
 # %%
 ''' Estimate the prior from pretraining data'''
 eta_k_tilde, kappa_k_tilde, nu_k_tilde, psi_k_tilde, beta_k_tilde= pretrain_prior_est(X_tilde, Y_tilde, target_variable_name, 
