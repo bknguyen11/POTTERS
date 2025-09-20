@@ -946,3 +946,132 @@ Summary of best run:
   Best parameters: weight_dis=8.0749, weight_noise=3.9852, s=0.5732
 ============================================================
 
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=8.0749, weight_noise=3.9852, s=0.5732
+  Final ELBO: 25613792.12
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 25613792.12
+  Best parameters: weight_dis=8.0749, weight_noise=3.9852, s=0.5732
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=8.0749, weight_noise=3.9852, s=0.5732
+  Final ELBO: 25613792.12
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 25613792.12
+  Best parameters: weight_dis=8.0749, weight_noise=3.9852, s=0.5732
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=8.0749, weight_noise=3.9852, s=0.5732
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.9014, s=1.5980
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.0000, s=0.3000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.0000, s=0.3000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.0000, s=0.3000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.0000, s=0.3000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.0000, s=0.3000
+  Final ELBO: 24683669.66
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 24683669.66
+  Best parameters: weight_dis=1.0000, weight_noise=1.0000, s=0.3000
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.0000, s=0.3000
+  Final ELBO: 26515366.83
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 26515366.83
+  Best parameters: weight_dis=1.0000, weight_noise=1.0000, s=0.3000
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.0000, s=0.7886
+  Final ELBO: 26488605.72
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 26488605.72
+  Best parameters: weight_dis=1.0000, weight_noise=3.0000, s=0.7886
+============================================================
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
