@@ -2062,3 +2062,18 @@ Summary of best run:
   Best parameters: weight_dis=1.0000, weight_noise=3.0000, s=0.3000
 ============================================================
 
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.0000, s=0.3000
+  Final ELBO: 26930156.47
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 26930156.47
+  Best parameters: weight_dis=1.0000, weight_noise=3.0000, s=0.3000
+============================================================
+
