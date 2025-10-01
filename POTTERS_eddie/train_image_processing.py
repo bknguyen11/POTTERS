@@ -15,6 +15,7 @@ import numpy as np
 import cartopy.crs as ccrs
 from odc.algo import to_rgba
 import matplotlib.pyplot as plt 
+import pandas as pd
 
 # %%
 #filters: filter cloud percentage
