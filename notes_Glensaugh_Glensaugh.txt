@@ -2663,3 +2663,651 @@ Summary of best run:
 ============================================================
 Lambda estimation with different starting points 
 
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 1.10928355e+00  1.40018693e+00  1.40018693e+00  1.40018693e+00
+   1.00100000e+00  1.00000000e-03  3.15338229e-01  1.40018693e+00
+   1.00100000e+00 -2.35067965e-01 -2.35067965e-01  1.00000000e-03
+  -2.19191878e-01 -2.89516172e-01  1.00000000e-03  1.00000000e-03
+   1.00100000e+00]
+ [ 1.40018693e+00  1.10928355e+00  1.95482870e+00  1.95482870e+00
+   1.55564177e+00  1.55564177e+00  1.11028355e+00  1.95482870e+00
+   1.55564177e+00  5.55641773e-01  5.55641773e-01  5.55641773e-01
+   5.55641773e-01  5.55641773e-01  5.55641773e-01  5.55641773e-01
+   5.55641773e-01]
+ [ 1.40018693e+00  1.95482870e+00  2.79837385e+00  2.79937385e+00
+   2.40018693e+00  2.40018693e+00  1.11028355e+00  2.79937385e+00
+   2.40018693e+00  1.40018693e+00  1.40018693e+00  5.55641773e-01
+   1.40018693e+00  1.40018693e+00  1.40018693e+00  1.40018693e+00
+   1.40018693e+00]
+ [ 1.40018693e+00  1.95482870e+00  2.79937385e+00  2.79837385e+00
+   2.40018693e+00  2.40018693e+00  1.95482870e+00  2.79937385e+00
+   2.40018693e+00  1.40018693e+00  1.40018693e+00  1.40018693e+00
+   1.40018693e+00  1.40018693e+00  1.40018693e+00  1.40018693e+00
+   1.40018693e+00]
+ [ 1.00100000e+00  1.55564177e+00  2.40018693e+00  2.40018693e+00
+   2.79837385e+00  2.63521431e+00  1.55564177e+00  1.55564177e+00
+   2.61903397e+00  1.61903397e+00  1.60285364e+00  1.61903397e+00
+   1.60285364e+00  1.00100000e+00  1.61903397e+00  9.89652988e-01
+   1.00100000e+00]
+ [ 1.00000000e-03  1.55564177e+00  2.40018693e+00  2.40018693e+00
+   2.63521431e+00  2.79837385e+00  2.40018693e+00  2.40018693e+00
+   2.60903397e+00  2.61903397e+00  1.00100000e+00  1.32310716e+00
+   6.19033975e-01  5.75749390e-01  1.00100000e+00  9.56090374e-01
+   1.61903397e+00]
+ [ 3.15338229e-01  1.11028355e+00  1.11028355e+00  1.95482870e+00
+   1.55564177e+00  2.40018693e+00  1.10928355e+00  1.95482870e+00
+   2.40018693e+00  1.40018693e+00  5.55641773e-01  5.55641773e-01
+   5.55641773e-01  5.55641773e-01  5.55641773e-01  5.55641773e-01
+   5.55641773e-01]
+ [ 1.40018693e+00  1.95482870e+00  2.79937385e+00  2.79937385e+00
+   1.55564177e+00  2.40018693e+00  1.95482870e+00  2.79837385e+00
+   2.40018693e+00  1.40018693e+00  5.55641773e-01  5.55641773e-01
+   1.40018693e+00  1.40018693e+00  5.55641773e-01  5.55641773e-01
+   1.40018693e+00]
+ [ 1.00100000e+00  1.55564177e+00  2.40018693e+00  2.40018693e+00
+   2.61903397e+00  2.60903397e+00  2.40018693e+00  2.40018693e+00
+   2.79837385e+00  2.31001699e+00  9.57875899e-01  1.35100559e+00
+   1.37632787e+00  1.55564177e+00  1.98855698e+00  9.87643147e-01
+   1.00100000e+00]
+ [-2.35067965e-01  5.55641773e-01  1.40018693e+00  1.40018693e+00
+   1.61903397e+00  2.61903397e+00  1.40018693e+00  1.40018693e+00
+   2.31001699e+00  1.10928355e+00  3.82966010e-01  2.61903397e+00
+   7.58718501e-01  1.60459408e+00  1.00100000e+00  1.00000002e-03
+   1.29619161e+00]
+ [-2.35067965e-01  5.55641773e-01  1.40018693e+00  1.40018693e+00
+   1.60285364e+00  1.00100000e+00  5.55641773e-01  5.55641773e-01
+   9.57875899e-01  3.82966010e-01  1.10928355e+00  2.00100000e+00
+   1.00100000e+00  1.00000000e-03  1.00000000e-03  1.00000000e-03
+   9.99076929e-04]
+ [ 1.00000000e-03  5.55641773e-01  5.55641773e-01  1.40018693e+00
+   1.61903397e+00  1.32310716e+00  5.55641773e-01  5.55641773e-01
+   1.35100559e+00  2.61903397e+00  2.00100000e+00  1.10928355e+00
+   3.82966010e-01  1.00100000e+00  3.82966010e-01  1.00745107e-03
+   2.31001699e+00]
+ [-2.19191878e-01  5.55641773e-01  1.40018693e+00  1.40018693e+00
+   1.60285364e+00  6.19033975e-01  5.55641773e-01  1.40018693e+00
+   1.37632787e+00  7.58718501e-01  1.00100000e+00  3.82966010e-01
+   2.79837385e+00  7.51676929e-01  6.27322251e-01  6.19033975e-01
+   1.00099996e+00]
+ [-2.89516172e-01  5.55641773e-01  1.40018693e+00  1.40018693e+00
+   1.00100000e+00  5.75749390e-01  5.55641773e-01  1.40018693e+00
+   1.55564177e+00  1.60459408e+00  1.00000000e-03  1.00100000e+00
+   7.51676929e-01  2.79837385e+00  2.00100000e+00  1.00000000e-03
+   1.00100000e+00]
+ [ 1.00000000e-03  5.55641773e-01  1.40018693e+00  1.40018693e+00
+   1.61903397e+00  1.00100000e+00  5.55641773e-01  5.55641773e-01
+   1.98855698e+00  1.00100000e+00  1.00000000e-03  3.82966010e-01
+   6.27322251e-01  2.00100000e+00  1.10928355e+00  9.99247951e-04
+   1.00100000e+00]
+ [ 1.00000000e-03  5.55641773e-01  1.40018693e+00  1.40018693e+00
+   9.89652988e-01  9.56090374e-01  5.55641773e-01  5.55641773e-01
+   9.87643147e-01  1.00000002e-03  1.00000000e-03  1.00745107e-03
+   6.19033975e-01  1.00000000e-03  9.99247951e-04  1.10928355e+00
+   3.59846810e-01]
+ [ 1.00100000e+00  5.55641773e-01  1.40018693e+00  1.40018693e+00
+   1.00100000e+00  1.61903397e+00  5.55641773e-01  1.40018693e+00
+   1.00100000e+00  1.29619161e+00  9.99076929e-04  2.31001699e+00
+   1.00099996e+00  1.00100000e+00  1.00100000e+00  3.59846810e-01
+   2.79837385e+00]]
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.6420, s=0.2711
+  Final ELBO: 23780793.45
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 23780793.45
+  Best parameters: weight_dis=1.0000, weight_noise=2.6420, s=0.2711
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.3464, s=0.2501
+  Final ELBO: 24075148.86
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 24075148.86
+  Best parameters: weight_dis=1.0000, weight_noise=4.3464, s=0.2501
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.7583, s=0.2437
+  Final ELBO: 24399964.96
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 24399964.96
+  Best parameters: weight_dis=1.0000, weight_noise=2.7583, s=0.2437
+============================================================
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[0.         0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02003125 0.02       0.02       0.02       0.02      ]
+ [0.02       0.         0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.         0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.         0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.         0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.         0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.         0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.         0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.         0.02       0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.         0.02
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.
+  0.02       0.02       0.02       0.02       0.02      ]
+ [0.02003125 0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.         0.02       0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.         0.02       0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.         0.02       0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.         0.02      ]
+ [0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.02       0.02
+  0.02       0.02       0.02       0.02       0.        ]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]
+ [nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan nan]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 1.10928355e+00 -1.29451315e+02  1.20319896e+00 -4.32098385e+02
+   3.36936460e+00 -2.14575780e+02 -4.32100103e+02  1.85061608e+00
+   3.30678343e+00  1.42529614e+00  6.58908494e-01  1.17368688e+00
+  -3.49080937e+00 -2.15005494e+02 -2.15713494e+02  1.37431474e+00
+   5.52553521e+00]
+ [-1.29451315e+02  2.79837385e+00 -1.29324374e+02 -4.32124483e+02
+  -2.14607514e+02 -2.14597287e+02 -5.94272254e+00  3.54232488e+00
+  -1.28473974e+02  1.51276338e+00 -2.31332087e+00  2.42056397e+00
+  -2.96157319e+00 -1.02810731e+00 -2.14994116e+02 -2.02984216e+00
+   1.86245722e+00]
+ [ 1.20319896e+00 -1.29324374e+02  2.79837385e+00 -2.14563654e+02
+   2.85258710e+00  2.95315914e+00 -2.14558937e+02 -2.15386950e+02
+   2.91170884e+00  3.67844791e+00 -2.13821280e+02  3.73484015e+00
+  -2.13831314e+02 -2.13737606e+02 -1.27678692e+02 -2.13729815e+02
+  -2.13698714e+02]
+ [-4.32098385e+02 -4.32124483e+02 -2.14563654e+02  2.79837385e+00
+  -2.14643423e+02 -2.14606082e+02 -7.49950847e-01 -4.32110766e+02
+   5.44403068e+00  2.50141206e+00  6.75815387e+00  2.47858283e+00
+   4.87290633e-01  6.08377944e+00  6.00174326e+00  3.20540874e-01
+   5.21297277e+00]
+ [ 3.36936460e+00 -2.14607514e+02  2.85258710e+00 -2.14643423e+02
+   2.79837385e+00  2.93599963e+00 -2.14560617e+02 -2.14561647e+02
+   5.72476679e+00  7.04716745e+00 -2.10365734e+02  7.07767953e+00
+  -2.10431785e+02 -2.10317077e+02 -1.24356514e+02 -2.10405970e+02
+  -2.10333849e+02]
+ [-2.14575780e+02 -2.14597287e+02  2.95315914e+00 -2.14606082e+02
+   2.93599963e+00  2.79837385e+00 -2.14592283e+02 -2.14536438e+02
+   4.56843150e+00  6.29683176e+00 -2.10299976e+02  6.31608277e+00
+  -2.11255930e+02 -2.10355191e+02 -1.24308494e+02 -2.10349542e+02
+  -2.10362023e+02]
+ [-4.32100103e+02 -5.94272254e+00 -2.14558937e+02 -7.49950847e-01
+  -2.14560617e+02 -2.14592283e+02  2.79837385e+00  2.12999028e+00
+   5.49409581e+00  5.48472647e+00  6.20451460e+00  5.53626257e+00
+   3.25439141e+00  2.72157061e+00  6.50308063e+00  7.74951718e+00
+   6.75178891e+00]
+ [ 1.85061608e+00  3.54232488e+00 -2.15386950e+02 -4.32110766e+02
+  -2.14561647e+02 -2.14536438e+02  2.12999028e+00  2.79837385e+00
+   2.51404506e+00  2.53420955e+00  2.77982845e+00  2.44694051e+00
+   1.41409823e+00  3.62467370e+00  5.64328377e+00  6.48210708e+00
+   6.75723694e+00]
+ [ 3.30678343e+00 -1.28473974e+02  2.91170884e+00  5.44403068e+00
+   5.72476679e+00  4.56843150e+00  5.49409581e+00  2.51404506e+00
+   6.12622449e+00  7.05549995e+00  7.20996955e+00  5.38591176e+00
+   3.16697264e+00  7.09969038e+00  6.74531096e+00  5.84099751e+00
+   3.14470529e+00]
+ [ 1.42529614e+00  1.51276338e+00  3.67844791e+00  2.50141206e+00
+   7.04716745e+00  6.29683176e+00  5.48472647e+00  2.53420955e+00
+   7.05549995e+00  9.50440511e+00  9.62684718e+00  7.92647881e+00
+   6.66893849e+00  9.66097180e+00  5.70248751e+00  5.82698218e+00
+   6.67281134e+00]
+ [ 6.58908494e-01 -2.31332087e+00 -2.13821280e+02  6.75815387e+00
+  -2.10365734e+02 -2.10299976e+02  6.20451460e+00  2.77982845e+00
+   7.20996955e+00  9.62684718e+00  1.11934954e+01  9.62777851e+00
+   8.03553602e+00  8.49238522e+00  7.27839485e+00  1.00102760e+01
+   9.28783581e+00]
+ [ 1.17368688e+00  2.42056397e+00  3.73484015e+00  2.47858283e+00
+   7.07767953e+00  6.31608277e+00  5.53626257e+00  2.44694051e+00
+   5.38591176e+00  7.92647881e+00  9.62777851e+00  6.12622449e+00
+   4.16208715e+00  9.61893760e+00  3.19254582e+00  3.13555577e+00
+   6.66980261e+00]
+ [-3.49080937e+00 -2.96157319e+00 -2.13831314e+02  4.87290633e-01
+  -2.10431785e+02 -2.11255930e+02  3.25439141e+00  1.41409823e+00
+   3.16697264e+00  6.66893849e+00  8.03553602e+00  4.16208715e+00
+   4.43713418e+00  8.92444091e+00  4.17115628e+00  3.27410744e+00
+   3.33610553e+00]
+ [-2.15005494e+02 -1.02810731e+00 -2.13737606e+02  6.08377944e+00
+  -2.10317077e+02 -2.10355191e+02  2.72157061e+00  3.62467370e+00
+   7.09969038e+00  9.66097180e+00  8.49238522e+00  9.61893760e+00
+   8.92444091e+00  1.11934954e+01  8.67825762e+00  1.14435898e+01
+   7.45741219e+00]
+ [-2.15713494e+02 -2.14994116e+02 -1.27678692e+02  6.00174326e+00
+  -1.24356514e+02 -1.24308494e+02  6.50308063e+00  5.64328377e+00
+   6.74531096e+00  5.70248751e+00  7.27839485e+00  3.19254582e+00
+   4.17115628e+00  8.67825762e+00  6.12622449e+00  3.65876235e+00
+   8.14363841e+00]
+ [ 1.37431474e+00 -2.02984216e+00 -2.13729815e+02  3.20540874e-01
+  -2.10405970e+02 -2.10349542e+02  7.74951718e+00  6.48210708e+00
+   5.84099751e+00  5.82698218e+00  1.00102760e+01  3.13555577e+00
+   3.27410744e+00  1.14435898e+01  3.65876235e+00  9.50440511e+00
+   8.02469410e+00]
+ [ 5.52553521e+00  1.86245722e+00 -2.13698714e+02  5.21297277e+00
+  -2.10333849e+02 -2.10362023e+02  6.75178891e+00  6.75723694e+00
+   3.14470529e+00  6.67281134e+00  9.28783581e+00  6.66980261e+00
+   3.33610553e+00  7.45741219e+00  8.14363841e+00  8.02469410e+00
+   6.12622449e+00]]
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.8383, s=0.3927
+  Final ELBO: 24084900.47
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 24084900.47
+  Best parameters: weight_dis=1.0000, weight_noise=1.8383, s=0.3927
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.0127, s=0.2263
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.6240, s=0.4072
+  Final ELBO: 36665889.90
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 36665889.90
+  Best parameters: weight_dis=1.0000, weight_noise=1.6240, s=0.4072
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.0782, s=0.2340
+  Final ELBO: 27053338.55
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 27053338.55
+  Best parameters: weight_dis=1.0000, weight_noise=2.0782, s=0.2340
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 2 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.5096, s=0.2221
+  Final ELBO: -813055947830.03
+  --> New best so far!
+
+--- Restart 2 of 2 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.1024, s=0.3726
+  Final ELBO: -813055947830.03
+
+Summary of best run:
+  Best ELBO: -813055947830.03
+  Best parameters: weight_dis=1.0000, weight_noise=1.5096, s=0.2221
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 2 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.4820, s=0.3742
+  Final ELBO: -2491398748152.47
+  --> New best so far!
+
+--- Restart 2 of 2 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.4108, s=0.2439
+  Final ELBO: -2491398748152.47
+
+Summary of best run:
+  Best ELBO: -2491398748152.47
+  Best parameters: weight_dis=1.0000, weight_noise=3.4820, s=0.3742
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 2 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.5874, s=0.4200
+  Final ELBO: 36626307.36
+  --> New best so far!
+
+--- Restart 2 of 2 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.8904, s=0.4099
+  Final ELBO: 26074064.54
+
+Summary of best run:
+  Best ELBO: 36626307.36
+  Best parameters: weight_dis=1.0000, weight_noise=3.5874, s=0.4200
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.5212, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.6246, s=0.1000
+  Final ELBO: 24346401.69
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 24346401.69
+  Best parameters: weight_dis=1.0000, weight_noise=3.6246, s=0.1000
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.1239, s=0.1000
+  Final ELBO: 24095027.37
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 24095027.37
+  Best parameters: weight_dis=1.0000, weight_noise=4.1239, s=0.1000
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.0541, s=0.1000
+  Final ELBO: 24173116.41
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 24173116.41
+  Best parameters: weight_dis=1.0000, weight_noise=3.0541, s=0.1000
+============================================================
+
