@@ -152,7 +152,7 @@ print('Observed number of labelled data points:',len(Y_tilde))
 # # Infer the prior parameters from the processed pretraining data, and estimate Lambda.
 
 # %%
-from prior_estimation import *
+from prior_estimations import *
 
 # %%
 '''Define initialisations'''
@@ -193,7 +193,7 @@ Lambda_test = 0* np.eye(K_tilde)
 
 # %%
 load_Lambda = False
-Lambda_name = 'Lambda_Glensaugh.npy'
+Lambda_name = 'Lambda_Glensaugh_newPotts.npy'
 
 if load_Lambda:
     try:
@@ -207,21 +207,13 @@ else:
         f.write('\n' + '='*60 + '\n')
         f.write('Lambda estimation with different starting points \n\n')
     
-        coeff_1 = np.random.uniform(0.5,2)
-        Lambda_init = coeff_1*np.ones((K_tilde, K_tilde))
-        # for k in range(K):
-        #     Lambda_init[k,k]=0
-        Lambda = pretrain_Lambda_est(coords_tilde, Y_tilde, Lambda_init, target_variable_name, Lambda_name,K_tilde,n_init = 5, maxiter = 50)
+        Lambda_init = 0.05*np.ones((K, K))   
+        np.fill_diagonal(Lambda_init, 0)
+        
+        Lambda = pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, n_init = 1000, maxiter = 100)
         
         f.write("\n Done! Print Lambda to check the optimal value now \n")
         f.write(f" Optimal Lambda:\n{Lambda}\n")
-
-# %%
-print(Lambda)
-Lambda_scaled = Lambda/10
-
-# %%
-print(Lambda_scaled)
 
 # %% [markdown]
 # ## Training data
@@ -244,12 +236,7 @@ X, N1, N2 = test_parameters(stac_client,
                            filters, 
                            test_months, 
                            selected_bands)
-#N = N1 * N2 
 
-# %%
-# X_tilde.iloc[0]
-# X_tilde.iloc[1]
-# X_tilde.iloc[2]
 
 print("Start running algorithm")
 
@@ -257,22 +244,7 @@ print("Start running algorithm")
 from c_initialisation import * 
 
 # %%
-# '''
-# The following is just for checking what the initialization looks like, can ignore: 
-# '''
-
-# max_probs = np.max(c_0, axis=1)         # Maximum probability in each row
-# max_indices = np.argmax(c_0, axis=1)    # Index of the max (most likely cluster) in each row
-
-# plt.figure(figsize=(6, 4))
-# plt.hist(max_probs, bins=30, edgecolor='black')
-# plt.xlabel('Maximum Probability')
-# plt.ylabel('Frequency')
-# plt.title('Histogram of Maximum Probabilities per Row')
-# plt.show()
-
-# %%
-from CAVI_alg import *
+from CAVI_alg_new_Potts import *
 
 # %%
 ''' Run CAVI with different starting points '''
@@ -285,19 +257,19 @@ c_best_file = f'c_best_Glensaugh_Glensaugh_{task_id}.npy'
 def run_single_restart(seed):
     np.random.seed(seed)
     w1 = 1
-    w2 = np.random.uniform(1, 5)
-    s = np.random.uniform(0.3, 0.5)
+    w2 = np.random.uniform(1,3)
+    s = np.random.uniform(0.1, 0.3)
 
     c_0 = c_initialisation(X, w1, w2, K, K_tilde, eta_k_tilde, s)
     elbo, a_t, c_t, m_t, b_t, v_t, C_t = cavi_alg(
         X, c_0,
         alpha,
         beta_k_tilde, eta_k_tilde, nu_k_tilde_prime, psi_k_tilde_prime, Lambda_test,
-        n_iterations=100, tol=1e-2, seed=None)
+        n_iterations=100, tol=1e-3, seed=None)
     return elbo, a_t, c_t, m_t, b_t, v_t, C_t, (w1, w2, s)
 
 # Run Parallel for n_restarts
-n_restarts = 5
+n_restarts = 10   #number of restart per 1 job (If we do 10 jobs, then we have 5x10 = 50 starting points)
 n_jobs = 16   #number of cores in each task
 base_seed = 42 + task_id * 1000
 seeds = [base_seed + i for i in range(n_restarts)]
