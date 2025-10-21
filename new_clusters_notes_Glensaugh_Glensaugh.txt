@@ -1,0 +1,379 @@
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.8615, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.0416, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.0810, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.6083, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.6027, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.0598, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.3491, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.0505, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.4724, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.4662, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.5597, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.7525, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.4660, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.1345, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.5960, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.6731, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.5775, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.4021, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.9573, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.9115, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.8267, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.7790, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.6200, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.4333, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.1168, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.9717, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.1401, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.6887, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.1630, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.4048, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.1529, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.9862, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.4468, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.1527, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.6467, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.4738, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.4301, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.2778, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.5221, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.9643, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.6832, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.2090, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=3.9025, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.9674, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.0115, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.8104, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.9143, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=1.1627, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.7935, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.5682, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=4.4231, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.0097, s=0.1000
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight_dis=1.0000, weight_noise=2.9062, s=0.1000
+  Final ELBO: -6519557708.20
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: -6519557708.20
+  Best parameters: weight_dis=1.0000, weight_noise=2.9062, s=0.1000
+============================================================
+
