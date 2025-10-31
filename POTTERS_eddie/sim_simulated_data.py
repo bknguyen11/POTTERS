@@ -25,15 +25,36 @@ import pandas as pd
 from matplotlib.colors import BoundaryNorm
 
 # %%
-import numpy as np
+def make_labels(N1, N2, K):
+    labels = np.zeros((N2, N1), dtype=int)
+    for i in range(N2):
+        shift = np.random.randint(0, K)   
+        for j in range(N1):
+            labels[i, j] = (i + j + shift) % K
+    return labels
 
-def sim_data(N1, N2, K, D, row_blocks, col_blocks, mean, sigma_coefficient):
+# def make_labels(N1, N2, K, block_size=5):
+#     labels_small = np.zeros((N2, N1), dtype=int)
+#     for i in range(N2):
+#         shift = np.random.randint(0, K)
+#         for j in range(N1):
+#             labels_small[i, j] = (i + j + shift) % K
+    
+#     labels_big = np.repeat(np.repeat(labels_small, block_size, axis=0), block_size, axis=1)
+#     return labels_big
+
+
+
+# %%
+def sim_data(N1, N2, K, D, row_blocks, col_blocks, mean, sigma_coefficient, color_map):
     """
     Generate label matrix with custom block sizes.
     
     row_blocks, col_blocks : lists of integers summing to N2 and N1 respectively.
                              Example: row_blocks = [20, 30, 50]
-    """
+    """ 
+    
+    ''' ----- Original code --------'''
     labels = np.zeros((N2, N1), dtype=int)  # N2 rows, N1 columns
 
     # Validate input
@@ -56,7 +77,12 @@ def sim_data(N1, N2, K, D, row_blocks, col_blocks, mean, sigma_coefficient):
             cluster_id += 1
             col_start = col_end
         row_start = row_end
-
+    '''-----------------------------------------'''
+    
+    # ''' test'''
+    # labels = make_labels(N1, N2, K)
+    # ''''''
+    
     x_vals = np.tile(np.arange(N1), N2)
     y_vals = np.repeat(np.arange(N2), N1)
     coords = pd.DataFrame({"x_val": x_vals, "y_val": y_vals})
@@ -73,8 +99,9 @@ def sim_data(N1, N2, K, D, row_blocks, col_blocks, mean, sigma_coefficient):
 
     '''PLOT THE DATA '''
     n_clusters = K
-    cmap = plt.get_cmap('tab10', n_clusters)
-    norm = BoundaryNorm(np.arange(-0.5, n_clusters + 0.5, 1), n_clusters)
+    colors = [color_map[k] for k in range(K)]
+    cmap = ListedColormap(colors)
+    norm = BoundaryNorm(np.arange(-0.5, K + 0.5, 1), K)
 
     plt.figure()
     im = plt.imshow(labels, cmap=cmap, norm=norm)
@@ -92,12 +119,13 @@ def sim_data(N1, N2, K, D, row_blocks, col_blocks, mean, sigma_coefficient):
     ax.axis('off')
     plt.show()
     
+    # Scatter plot with fixed colors
     plt.figure(figsize=(6, 6))
     for k in range(K):
         idx = np.where(z == k)[0]
-        plt.scatter(X_sim[idx, 0], X_sim[idx, 1], label=f'Class {k}', alpha=0.7)
+        plt.scatter(X_sim[idx, 0], X_sim[idx, 1], color=color_map[k], label=f'Class {k}', alpha=0.7)
     plt.legend()
-    plt.title(f"Sampled Data with K ={K} Clusters")
+    plt.title(f"Sampled Data with K={K} Clusters")
     plt.xlabel('Feature 1')
     plt.ylabel('Feature 2')
     plt.grid(True)
