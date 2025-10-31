@@ -52,7 +52,7 @@ target_variable_name = 'UKHAB_L4_Name'
 # Run the Pretraining files and preprocess the sentinel images
 
 # %%
-%run pretrain_image_processing.ipynb
+from pretrain_image_processing.ipynb
 
 # %%
 class_color_dict_Glensaugh = {
