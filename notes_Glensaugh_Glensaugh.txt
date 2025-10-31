@@ -3801,3 +3801,97 @@ Summary of best run:
   Best parameters: weight_dis=1.0000, weight_noise=2.8789, s=0.1000
 ============================================================
 
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 0.      0.0423 -0.0807 ...  0.0281  0.0494  0.0421]
+ [-0.8025  0.     -0.0542 ...  0.041   0.024   0.0078]
+ [-0.8094  0.0161  0.     ...  0.04    0.0395  0.023 ]
+ ...
+ [-0.7706  0.0284 -0.0482 ...  0.      0.0401  0.0418]
+ [-0.7749  0.0168 -0.0611 ...  0.0402  0.      0.0162]
+ [-0.8126  0.0251 -0.098  ...  0.0329  0.0003  0.    ]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[0. 0. 0. ... 0. 0. 0.]
+ [0. 0. 0. ... 0. 0. 0.]
+ [0. 0. 0. ... 0. 0. 0.]
+ ...
+ [0. 0. 0. ... 0. 0. 0.]
+ [0. 0. 0. ... 0. 0. 0.]
+ [0. 0. 0. ... 0. 0. 0.]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[0. 0. 0. ... 0. 0. 0.]
+ [0. 0. 0. ... 0. 0. 0.]
+ [0. 0. 0. ... 0. 0. 0.]
+ ...
+ [0. 0. 0. ... 0. 0. 0.]
+ [0. 0. 0. ... 0. 0. 0.]
+ [0. 0. 0. ... 0. 0. 0.]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 0.      0.5    -0.3923 ...  0.5    -0.7958 -2.5605]
+ [-0.1854  0.     -1.97   ...  0.5    -1.7014 -1.7578]
+ [-0.2185  0.5     0.     ...  0.5    -0.6101 -0.6723]
+ ...
+ [ 0.1898  0.5    -1.5891 ...  0.     -1.4452 -1.4104]
+ [-0.3656  0.5    -0.923  ...  0.5     0.     -0.2682]
+ [ 0.4805  0.5    -0.5826 ...  0.5     0.2992  0.    ]]
