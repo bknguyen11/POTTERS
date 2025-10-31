@@ -1,6 +1,0 @@
-
-============================================================
-Weight search for the c_initialisation:
-
-
-Testing [weight_dis = 1, weight_noise = 1]
