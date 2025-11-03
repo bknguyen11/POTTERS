@@ -54,10 +54,10 @@ def pretrain_prior_est(X_tilde, Y_tilde,
         
         
     ''' Update the prior from pretraining data '''
-    eta_k_tilde = np.zeros((K_tilde,D))
+    eta_k_tilde = np.zeros((K_tilde,D_tilde))
     kappa_k_tilde = np.zeros(K_tilde)
     nu_k_tilde = np.zeros(K_tilde)
-    psi_k_tilde = np.zeros((K_tilde,D,D))
+    psi_k_tilde = np.zeros((K_tilde,D_tilde,D_tilde))
     beta_k_tilde= np.zeros(K_tilde)
     for k in range(K_tilde):
         eta_k_tilde[k,:] = (kappa_0_tilde[k]/(kappa_0_tilde[k] + n_k_tilde[k]) *eta_0_tilde[k,:] 
@@ -174,9 +174,9 @@ def pretrain_Lambda_est(Y_tilde, N1_tilde, N2_tilde, K_tilde, Lambda_init, n_ini
     for i in range(K_tilde):
         for j in range(K_tilde):
             if i == j:
-                bounds.append((0, 0))       # diagonal cố định = 0
+                bounds.append((0, 0))       
             else:
-                bounds.append((-2, 1))    # off-diagonal vẫn có bound
+                bounds.append((-2, 1))    
 
     #Run the optimisation
     Lambda = minimize(
@@ -304,7 +304,7 @@ def pretrain_Lambda_fixed_est(Y_tilde, K_tilde, N1_tilde, N2_tilde, n_init = 10,
     )
 
     Lambda_opt = Lambda.x[0] # K x K matrix
-    pseudo_ll_opt = pseudolikelihood_fixed_Lambda(Lambda_opt, Y_tilde, K, N1_tilde, N2_tilde)
+    pseudo_ll_opt = pseudolikelihood_fixed_Lambda(Lambda_opt, Y_tilde, K_tilde, N1_tilde, N2_tilde)
     print('pseudo_ll_opt:', pseudo_ll_opt)
     
     end = time.time()

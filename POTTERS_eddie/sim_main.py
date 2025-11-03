@@ -15,8 +15,6 @@ import matplotlib.pyplot as plt
 
 np.set_printoptions(threshold=50)
 
-# %%
-from plot_image.ipynb import *
 
 # %% [markdown]
 # # 1. Pretraining 
@@ -42,7 +40,7 @@ color_map = {
 }
 
 # %%
-from sim_simulated_data.ipynb import *
+from sim_simulated_data import *
 
 # %%
 N1_tilde, N2_tilde = 100, 80
@@ -57,7 +55,7 @@ X_tilde, Y_tilde, coords_tilde = sim_data(N1_tilde, N2_tilde, K_tilde, D_tilde, 
 # # Estimate the prior parameters from the processed pretraining data
 
 # %%
-from sim_prior_estimations.ipynb import *
+from sim_prior_estimations import *
 
 # %%
 '''Define prior values for old clusters '''
@@ -75,8 +73,9 @@ for k in range(K):
         alpha[k] = N_tilde   #N_tilde = 8000
     else:
         alpha[k] = 1      #or 1 
-''''''
-zeta = 1e1
+
+
+zeta = 1e2
 eta_0_tilde = 0*np.ones((K_tilde,D))
 kappa_0_tilde = 1e-3*np.ones(K_tilde)    #should be small 
 nu_0_tilde = (D+2)*np.ones(K_tilde)
@@ -111,7 +110,7 @@ psi_k_tilde_prime = zeta/(zeta+1)*psi_k_tilde
 # ## Estimate Lambda (pseudolikelihood)
 
 # %%
-from sim_prior_estimations.ipynb import *
+from sim_prior_estimations import *
 
 # %%
 ''' -----------------------''' 
@@ -191,9 +190,7 @@ Lambda_test_no_Potts = 0 * np.eye(K, K)
 Lambda_test_no_Potts[:K_tilde, :K_tilde] = 0   #the old cluster block
 
 print(Lambda_test_no_Potts)
-# %%
-''' -----------------------''' 
-''' Estimate Lambda with different initial points '''
+
 # %% [markdown]
 # # 2. Training
 
@@ -217,12 +214,12 @@ N = N1 * N2
 
 # %%
 # %run c_initialisation.ipynb 
-from new_clusters_c_initialisation.ipynb import *
+from new_clusters_c_initialisation import *
 
 # %%
 # %run CAVI_alg_new_Potts.ipynb 
 # %run CAVI_alg.ipynb 
-from new_clusters_CAVI_alg.ipynb import *
+from new_clusters_CAVI_alg import *
 
 # %%
 ''' Run CAVI with different starting points ''' 
@@ -254,8 +251,8 @@ with open('notes_sim_main.txt', 'a') as f:
         elbo, a_t, c_t, m_t, b_t, v_t, C_t = cavi_alg(X, c_0, alpha, 
                                                         beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, 
                                                         b_0_prime, eta_0_prime, nu_0_prime, psi_0_prime,
-                                                        Lambda/10,
-                                                        K_tilde, K_prime, D,
+                                                        Lambda,
+                                                        K_tilde, K_prime, D, N1, N2, 
                                                         n_iterations=1000, tol=1e-2, seed=None)
         print(elbo)
         f.write(f"  Final ELBO: {elbo:.2f}\n")

@@ -244,7 +244,7 @@ print("Start running algorithm")
 from c_initialisation import * 
 
 # %%
-from CAVI_alg_new_Potts import *
+from CAVI_alg import *
 
 # %%
 ''' Run CAVI with different starting points '''
