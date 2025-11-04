@@ -470,3 +470,70 @@ Summary of best run:
   Best parameters: weight=3.0000, s=0.3161
 ============================================================
 
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=3.0000, s=0.4888
+  Final ELBO: 699066748.99
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 699066748.99
+  Best parameters: weight=3.0000, s=0.4888
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=3.0000, s=0.4855
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=3.0000, s=0.3058
+  Final ELBO: -89422452.67
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: -89422452.67
+  Best parameters: weight=3.0000, s=0.3058
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=3.0000, s=0.3369
+  Final ELBO: -89453777.92
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: -89453777.92
+  Best parameters: weight=3.0000, s=0.3369
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=3.0000, s=0.4119
+  Final ELBO: 669090668.70
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 669090668.70
+  Best parameters: weight=3.0000, s=0.4119
+============================================================
+
