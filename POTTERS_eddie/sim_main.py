@@ -15,6 +15,8 @@ import matplotlib.pyplot as plt
 
 np.set_printoptions(threshold=50)
 
+# %%
+from plot_image import *
 
 # %% [markdown]
 # # 1. Pretraining 
@@ -34,8 +36,8 @@ color_map = {
     4: 'purple',
     5: 'brown',
     6: 'pink',
-    7: 'gray',
-    8: 'olive',
+    7: 'grey',
+    8: 'black',
     9: 'cyan'
 }
 
@@ -51,6 +53,49 @@ mean, sigma_coefficient = 3, 0.2
 
 X_tilde, Y_tilde, coords_tilde = sim_data(N1_tilde, N2_tilde, K_tilde, D_tilde, row_blocks, col_blocks, mean, sigma_coefficient, color_map)
 
+
+# %%
+# def class_neighbor_count( Z_grid, K, N1_tilde, N2_tilde):   #Z_grid is the Y_tilde in simulation data
+#     Z_grid = Z_grid.reshape(N1_tilde * N2_tilde)   
+#     count_matrix = np.zeros((K,K)) 
+    
+#     for i in range(N1_tilde*N2_tilde):
+#         if Z_grid[int(i)]!=K:   # Only consider labeled pixel. Z[i]=K indicates that this pixel is not labelled
+            
+#             # Determine local window bounds (for boundary handling)
+#             l_x_min, l_x_max = 0, 3
+#             l_y_min, l_y_max = 0, 3
+
+#             if i < N1_tilde:
+#                 l_y_min = 1  # bottom edge
+#             elif i >= N1_tilde * (N2_tilde-1):
+#                 l_y_max = 2  # top edge
+
+#             if i % N1_tilde == 0:
+#                 l_x_min = 1  # left edge
+#             elif (i + 1) % N1_tilde == 0:
+#                 l_x_max = 2  # right edge
+
+#             # Collect neighbors of i
+#             neighbors = []
+#             for l_x in range(l_x_min, l_x_max):
+#                 for l_y in range(l_y_min, l_y_max):
+#                     if l_x != 1 or l_y != 1:  # exclude center (i itself)
+#                         j = i + (-1 + l_x) + (-1 + l_y) * N1_tilde
+#                         neighbors.append(j)
+  
+#             k = Z_grid[i]
+#             for j in neighbors: 
+#                 h = Z_grid[j] 
+#                 count_matrix[k,h] += 1
+                
+#     count_matrix = count_matrix/2
+#     return count_matrix
+
+# count_matrix = class_neighbor_count(Y_tilde, K_tilde, N1_tilde, N2_tilde)
+# print(count_matrix)
+# # np.savetxt("count_matrix_sim.txt", count_matrix)
+
 # %% [markdown]
 # # Estimate the prior parameters from the processed pretraining data
 
@@ -60,22 +105,21 @@ from sim_prior_estimations import *
 # %%
 '''Define prior values for old clusters '''
 ''' ------------------------------ '''
-K_prime = 2
+K_prime = 1
 K = K_tilde + K_prime
 D = X_tilde.shape[1]
 N_tilde = N1_tilde *N2_tilde
-'''alpha with no new clusters'''
-alpha = 1/K*np.ones(K) # prior value
+# '''alpha with no new clusters'''
+# alpha = 1/K*np.ones(K) # prior value
 '''alpha with new clusters'''
 alpha = np.zeros(K)
 for k in range(K):
     if k < K_tilde:
-        alpha[k] = N_tilde   #N_tilde = 8000
+        alpha[k] = 0.8   #N_tilde = 8000
     else:
-        alpha[k] = 1      #or 1 
-
-
-zeta = 1e2
+        alpha[k] = 0.1    #or 1 
+''''''
+zeta = 1e3
 eta_0_tilde = 0*np.ones((K_tilde,D))
 kappa_0_tilde = 1e-3*np.ones(K_tilde)    #should be small 
 nu_0_tilde = (D+2)*np.ones(K_tilde)
@@ -86,7 +130,7 @@ for k in range(K_tilde):
 ''' Define prior for new clusters '''
 ''' ------------------------------ '''
 eta_0_prime = 0*np.ones((K_prime,D))
-b_0_prime = 1e-3*np.ones(K - K_tilde)  #should be similar to kappa
+kappa_0 = 1e-3*np.ones(K_prime)   #should be small 
 nu_0_prime = (D+2)*np.ones(K_prime)
 psi_0_prime = np.zeros((K_prime,D,D))
 for k in range(K_prime):
@@ -113,81 +157,82 @@ psi_k_tilde_prime = zeta/(zeta+1)*psi_k_tilde
 from sim_prior_estimations import *
 
 # %%
-''' -----------------------''' 
-''' Estimate Lambda with different initial points '''
-load_Lambda = False
-Lambda_name = 'Lambda_nonfixed_sim_data_newPotts.npy'
+# ''' -----------------------''' 
+#''' Estimate Lambda with different initial points '''
+#load_Lambda = False
+#Lambda_name = 'Lambda_nonfixed_sim_data_newPotts.npy'
 
-if load_Lambda:
-    try:
-        Lambda = np.load(Lambda_name)
-    except:
-        print("No file with the specified name found.")
+#if load_Lambda:
+#    try:
+#        Lambda = np.load(Lambda_name)
+#    except:
+#        print("No file with the specified name found.")
 
-else:
-    print('Recalcaulating Lambda!')
-    with open('notes_sim_data.txt', 'a') as f:
-        f.write('\n' + '='*60 + '\n')
-        f.write('NON-FIXED Lambda estimation with different starting points \n\n')
+#else:
+#    print('Recalcaulating Lambda!')
+#    with open('notes_sim_data.txt', 'a') as f:
+#        f.write('\n' + '='*60 + '\n')
+#        f.write('NON-FIXED Lambda estimation with different starting points \n\n')
     
-        Lambda_init = -0.5*np.ones((K_tilde, K_tilde))   
-        np.fill_diagonal(Lambda_init, 0)
+#        Lambda_init = -0.5*np.ones((K_tilde, K_tilde))   
+#        np.fill_diagonal(Lambda_init, 0)
 
-        Lambda_est = pretrain_Lambda_est(Y_tilde, N1_tilde, N2_tilde, K_tilde, Lambda_init, n_init = 100, maxiter = 1000)
+#        Lambda_est = pretrain_Lambda_est(Y_tilde, N1_tilde, N2_tilde, K_tilde, Lambda_init, n_init = 100, maxiter = 1000)
 
-        f.write("\n Done! Print NON-FIXED Lambda to check the optimal value now \n")
-        f.write(f" Optimal NON-FIXED Lambda:\n{Lambda_est}\n")
+#        f.write("\n Done! Print NON-FIXED Lambda to check the optimal value now \n")
+#        f.write(f" Optimal NON-FIXED Lambda:\n{Lambda_est}\n")
 
-print(Lambda_est)
-# np.save("Lambda_non_fixed.npy", Lambda_est)
+#print(Lambda_est)
+#np.save("Lambda_non_fixed_sim_data.npy", Lambda_est)
 
+# # %%
+#''' Estimate the fixed Lambda '''
+#load_Lambda = False
+#Lambda_name = 'Lambda_fixed_sim_data_newPotts.npy'
 
-# %%
-''' Estimate the fixed Lambda '''
-load_Lambda = False
-Lambda_name = 'Lambda_fixed_sim_data_newPotts.npy'
+#if load_Lambda:
+#    try:
+#        Lambda = np.load(Lambda_name)
+#    except:
+#        print("No file with the specified name found.")
 
-if load_Lambda:
-    try:
-        Lambda = np.load(Lambda_name)
-    except:
-        print("No file with the specified name found.")
-
-else:
-    print('Recalcaulating Lambda!')
-    with open('notes_sim_data.txt', 'a') as f:
-        f.write('\n' + '='*60 + '\n')
-        f.write('FIXED Lambda estimation with different starting points \n\n')
+#else:
+#    print('Recalcaulating Lambda!')
+#    with open('notes_sim_data.txt', 'a') as f:
+#        f.write('\n' + '='*60 + '\n')
+#        f.write('FIXED Lambda estimation with different starting points \n\n')
     
-        Lambda_fixed = pretrain_Lambda_fixed_est(Y_tilde, K_tilde, N1_tilde, N2_tilde, n_init = 100, maxiter = 1000)
+#        Lambda_fixed = pretrain_Lambda_fixed_est(Y_tilde, K_tilde, N1_tilde, N2_tilde, n_init = 100, maxiter = 1000)
 
-        f.write("\n Done! Print FIXED Lambda to check the optimal value now \n")
-        f.write(f" Optimal FIXED Lambda:\n{Lambda_est}\n")
+#        f.write("\n Done! Print FIXED Lambda to check the optimal value now \n")
+#        f.write(f" Optimal FIXED Lambda:\n{Lambda_est}\n")
+
+
+# %%
+#print(Lambda_fixed)
+#np.save("Lambda_fixed_sim_data.npy", Lambda_fixed)
 
 
 # %%
-print(Lambda_fixed)
-# np.save("Lambda_fixed.npy", Lambda_fixed)
+# ''' Combine Lambda '''
+#K = K_tilde + K_prime
+#Lambda = np.zeros((K,K))
+#Lambda[:K_tilde, :K_tilde] = Lambda_est
+#Lambda[:K_tilde, K_tilde:] = Lambda_fixed  #2nd block 
+#Lambda[K_tilde:, :K_tilde] = Lambda_fixed  #3rd block
+#Lambda[K_tilde:, K_tilde:] = Lambda_fixed  #4th block
+#np.fill_diagonal(Lambda, 0)
+#print(Lambda)
 
-# %%
-''' Combine Lambda '''
-K = K_tilde + K_prime
-Lambda = np.zeros((K,K))
-Lambda[:K_tilde, :K_tilde] = Lambda_est
-Lambda[:K_tilde, K_tilde:] = Lambda_fixed  #2nd block 
-Lambda[K_tilde:, :K_tilde] = Lambda_fixed  #3rd block
-Lambda[K_tilde:, K_tilde:] = Lambda_fixed  #4th block
-np.fill_diagonal(Lambda, 0)
-print(Lambda)
+#np.save("Lambda_sim_data.npy", Lambda)
 
-np.save("Lambda.npy", Lambda)
 
 # %% [markdown]
 # ## Non-Potts model
 
 # %%
-Lambda_test_no_Potts = 0 * np.eye(K, K)
-Lambda_test_no_Potts[:K_tilde, :K_tilde] = 0   #the old cluster block
+Lambda_test_no_Potts = 0 * np.eye(K)
+np.fill_diagonal(Lambda_test_no_Potts, 0)
 
 print(Lambda_test_no_Potts)
 
@@ -200,10 +245,9 @@ print(Lambda_test_no_Potts)
 # %%
 N1, N2 = 500, 1000
 D = D_tilde
-row_blocks = [200, 350, 450]   #=N2
-col_blocks = [150, 250, 100]    #=N1
-# row_blocks = [300,300,400]
-# col_blocks = [250,150,100]
+# row_blocks = [200, 350, 450]   #=N2
+col_blocks = [200, 200, 100]    #=N1
+row_blocks = [450,350,200]
 mean, sigma_coefficient = 3, 0.2
 
 X, Y, coords = sim_data(N1, N2, K_tilde + 1, D, row_blocks, col_blocks, mean, sigma_coefficient, color_map)
@@ -222,14 +266,13 @@ from new_clusters_c_initialisation import *
 from new_clusters_CAVI_alg import *
 
 # %%
-''' Run CAVI with different starting points ''' 
+''' Run CAVI with different starting points '''    
 with open('notes_sim_main.txt', 'a') as f:
     f.write('\n' + '='*60 + '\n')
     f.write('Running CAVI with random starting points each iteration\n\n')
        
-    n_restarts = 1
+    n_restarts = 100
     # np.random.seed(42)
-    N = N1 * N2
 
     best_elbo = -np.inf
     a_best = c_best = m_best = b_best = v_best = C_best = None
@@ -239,7 +282,6 @@ with open('notes_sim_main.txt', 'a') as f:
         w = np.random.uniform(1,3)
         s = np.random.uniform(0.3, 0.5)
         noise = 5
-        N = N1 * N2
         
         f.write(f"\nTesting [weight = {w}, s = {s}]\n")
         print(f"Testing [weight = {w}, s = {s}]")
@@ -250,10 +292,10 @@ with open('notes_sim_main.txt', 'a') as f:
         # Run CAVI
         elbo, a_t, c_t, m_t, b_t, v_t, C_t = cavi_alg(X, c_0, alpha, 
                                                         beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, 
-                                                        b_0_prime, eta_0_prime, nu_0_prime, psi_0_prime,
-                                                        Lambda,
-                                                        K_tilde, K_prime, D, N1, N2, 
-                                                        n_iterations=1000, tol=1e-2, seed=None)
+                                                        kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
+                                                        Lambda_test_no_Potts,
+                                                        K_tilde, K_prime, D,N1, N2,
+                                                        n_iterations=100, tol=1e-7, seed=None)
         print(elbo)
         f.write(f"  Final ELBO: {elbo:.2f}\n")
                                                 
@@ -272,3 +314,9 @@ with open('notes_sim_main.txt', 'a') as f:
         f.write(f"  Best parameters: weight={best_weights_and_s[0]:.4f}, s={best_weights_and_s[1]:.4f}\n")
         f.write('='*60 + '\n\n')
 
+np.save("c_best_sim_data_without_Lambda.npy", c_best)
+np.save("m_best_sim_data_without_Lambda.npy", m_best)
+
+# %%
+cluster_assignment = np.argmax(c_best, axis = 1) 
+print(np.where(cluster_assignment == 7))  #check if new clusters really exists 
