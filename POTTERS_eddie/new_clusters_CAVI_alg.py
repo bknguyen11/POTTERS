@@ -110,7 +110,7 @@ def log_B(psi_k, nu_k):
 @nb.njit
 def H(nu_k, psi_k, D, expect_log_det_Sigma_k):
     log_B_nu_psi = log_B(psi_k, nu_k)
-    # Compute the entropy H[Lambda]
+    # Compute the entropy H[Sigma]
     H_sigma = log_B_nu_psi + (nu_k + D + 1) / 2 * expect_log_det_Sigma_k + (nu_k * D) / 2
     return H_sigma 
 
@@ -205,64 +205,26 @@ def common_terms(X, c, K_tilde, K_prime):
     K = K_tilde + K_prime
     D = X.shape[1]
     
-    N_k_tilde = np.sum(c[:, :K_tilde], axis=0)
-    N_k_prime = np.sum(c[:, K_tilde:], axis=0)
+    N_k = np.sum(c, axis=0)
     
-    x_bar_tilde = np.zeros((K_tilde, D))
-    x_bar_prime = np.zeros((K_prime, D))
-    S_k_tilde = np.zeros((K_tilde, D, D))
-    S_k_prime = np.zeros((K_prime, D, D))
-    
-    # # Existing clusters
-    # for k in range(K_tilde):
-    #     if N_k_tilde[k] > 1e-8:
-    #         x_bar_tilde[k,:] = np.sum(c[:, k][:, None] * X, axis=0) / N_k_tilde[k]
-    #         diff = X - x_bar_tilde[k,:]
-    #         S_k_tilde[k] = (c[:, k][:, None] * diff).T @ diff / N_k_tilde[k]           
-    
-    x_bar_tilde = np.zeros((K_tilde, D))
-    for k in range(K_tilde):
+    x_bar = np.zeros((K, D))
+    S_k = np.zeros((K, D, D))
+        
+    x_bar = np.zeros((K, D))
+    for k in range(K):
         for i in range(X.shape[0]):
-            x_bar_tilde[k,:] += c[i, k]* X[i,:]
-        x_bar_tilde[k,:] = x_bar_tilde[k,:]/ N_k_tilde[k]
+            x_bar[k,:] += c[i, k]* X[i,:]
+        x_bar[k,:] = x_bar[k,:]/ N_k[k]
 
 
-    S_k_tilde = np.zeros((K_tilde, D, D))
-    for k in range(K_tilde):
+    S_k= np.zeros((K, D, D))
+    for k in range(K):
         for i in range(X.shape[0]):
-            diff = X[i,:] - x_bar_tilde[k,:]
-            S_k_tilde[k] += c[i,k]*np.outer(diff,diff)
-        S_k_tilde[k] = S_k_tilde[k] / N_k_tilde[k]
-    
-    # New clusters
-    # for k in range(K_prime):
-    #     idx = K_tilde + k
-    #     if N_k_prime[k] > 1e-8:
-    #         x_bar_prime[k,:] = np.sum(c[:, idx][:, None] * X, axis=0) / N_k_prime[k]
-    #         diff = X - x_bar_prime[k,:]
-    #         S_k_prime[k] = (c[:, idx][:, None] * diff).T @ diff / N_k_prime[k]    
-    
-    x_bar_prime = np.zeros((K_prime, D))
-    for k in range(K_prime):
-        for i in range(X.shape[0]):
-            x_bar_prime[k,:] += c[i, k + K_tilde]* X[i,:]
-        if N_k_prime[k] > 1e-8:
-            x_bar_prime[k, :] /= N_k_prime[k]
-        else:
-            x_bar_prime[k, :] = 0
+            diff = X[i,:] - x_bar[k,:]
+            S_k[k] += c[i,k]*np.outer(diff,diff)
+        S_k[k] = S_k[k] / N_k[k]
 
-
-    S_k_prime = np.zeros((K_prime, D, D))
-    for k in range(K_prime):
-        for i in range(X.shape[0]):
-            diff = X[i,:] - x_bar_prime[k,:]
-            S_k_prime[k] += c[i,k + K_tilde]*np.outer(diff,diff)
-        if N_k_prime[k] > 1e-8:
-            S_k_prime[k] = S_k_prime[k]/ N_k_prime[k]
-        else:
-            S_k_prime[k] = np.eye(D)
-
-    return N_k_tilde, N_k_prime, x_bar_tilde, x_bar_prime, S_k_tilde, S_k_prime
+    return N_k, x_bar, S_k
 
 
 ''' Update parameters '''
@@ -291,48 +253,48 @@ def update_c(X, M_term, m_0, a_0, b_0, v_0, C_0, K_tilde, K_prime):
 
 #Update parameters for mu_k
 @nb.njit
-def update_mu(N_k_tilde, N_k_prime, x_bar_tilde, x_bar_prime, 
+def update_mu(N_k, x_bar, 
               beta_k_tilde, eta_k_tilde, 
               kappa_0, eta_0_prime, 
               K_tilde, K_prime):    
     K = K_tilde + K_prime
-    D = x_bar_tilde.shape[1]
+    D = x_bar.shape[1]
     m_t = np.zeros((K, D)) 
     #old clusters
     for k in range(K_tilde):
-        m_t[k,:] = (beta_k_tilde[k] * eta_k_tilde[k,:] + N_k_tilde[k] * x_bar_tilde[k,:]) / (beta_k_tilde[k] + N_k_tilde[k])
+        m_t[k,:] = (beta_k_tilde[k] * eta_k_tilde[k,:] + N_k[k] * x_bar[k,:]) / (beta_k_tilde[k] + N_k[k])
     
     # new clusters
     for k in range(K_tilde, K):
         idx = k - K_tilde
-        m_t[k,:] = (kappa_0[idx] * eta_0_prime[idx,:] + N_k_prime[idx] * x_bar_prime[idx,:]) / (kappa_0[idx] + N_k_prime[idx])
+        m_t[k,:] = (kappa_0[idx] * eta_0_prime[idx,:] + N_k[k] * x_bar[k,:]) / (kappa_0[idx] + N_k[k])
     return m_t
 
 
 #Update parameters for Sigma_k 
 @nb.njit
-def update_Sigma(N_k_tilde, N_k_prime, x_bar_tilde, x_bar_prime, S_k_tilde, S_k_prime,
+def update_Sigma(N_k,  x_bar, S_k, 
                  beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, 
                  kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
                  K_tilde, K_prime):
     K = K_tilde + K_prime 
-    D = x_bar_tilde.shape[1]
+    D = x_bar.shape[1]
     v_t = np.zeros(K) 
     C_t = np.zeros((K,D,D))
     for k in range(K_tilde): 
-        v_t[k] = nu_k_tilde[k] + N_k_tilde[k]
+        v_t[k] = nu_k_tilde[k] + N_k[k]
         
-        diff = x_bar_tilde[k] - eta_k_tilde[k,:]
-        coeff = (N_k_tilde[k]* beta_k_tilde[k])/(N_k_tilde[k] + beta_k_tilde[k])
-        C_t[k] = psi_k_tilde[k] + N_k_tilde[k]*S_k_tilde[k] + coeff* np.outer(diff,diff)
+        diff = x_bar[k] - eta_k_tilde[k,:]
+        coeff = (N_k[k]* beta_k_tilde[k])/(N_k[k] + beta_k_tilde[k])
+        C_t[k] = psi_k_tilde[k] + N_k[k]*S_k[k] + coeff* np.outer(diff,diff)
         
     for k in range(K_tilde, K): 
         idx = k - K_tilde  
-        v_t[k] = nu_0_prime[idx] + N_k_prime[idx]
+        v_t[k] = nu_0_prime[idx] + N_k[k]
         
-        diff = x_bar_prime[idx] - eta_0_prime[idx,:]
-        coeff = (N_k_prime[idx]* kappa_0[idx])/(N_k_prime[idx] + kappa_0[idx])
-        C_t[k] = psi_0_prime[idx] + N_k_prime[idx]*S_k_prime[idx] + coeff* np.outer(diff,diff)
+        diff = x_bar[idx] - eta_0_prime[idx,:]
+        coeff = (N_k[k]* kappa_0[idx])/(N_k[k] + kappa_0[idx])
+        C_t[k] = psi_0_prime[idx] + N_k[k]*S_k[k] + coeff* np.outer(diff,diff)
         
     return v_t, C_t
 '''End define update functions '''
@@ -436,9 +398,13 @@ def cavi_alg(X, c_0, alpha,
              beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, #Initialisation for old clusters
              kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,    #Initialisation for new clusters 
              Lambda,
-             K_tilde, K_prime, D,
+             K_tilde, K_prime, D, N1, N2, 
              n_iterations=51, tol=1e-6, seed=None):
     K= K_tilde + K_prime
+    prev_elbo = -np.inf
+    # best_elbo = -np.inf
+    elbo_history = []
+    
     ''' Starting points '''
     a_0 = alpha
         
@@ -446,8 +412,7 @@ def cavi_alg(X, c_0, alpha,
     b_0 = np.concatenate([beta_k_tilde,kappa_0])
     v_0 = np.concatenate([nu_k_tilde,nu_0_prime])
     C_0 = np.concatenate([psi_k_tilde, psi_0_prime],axis=0)
-
-    prev_elbo = -np.inf
+   
     a_t = np.zeros(K)         
     b_t = np.zeros(K)
     m_t = np.zeros((K,D))                   
@@ -460,28 +425,21 @@ def cavi_alg(X, c_0, alpha,
     cluster_assignments_0 = np.argmax(c_0, axis=1)
     print("Cluster assignment (before updated)", cluster_assignments_0)
 
-    N_k_t_tilde, N_k_t_prime, x_bar_t_tilde, x_bar_t_prime, S_k_t_tilde, S_k_t_prime = common_terms(X, c_t, K_tilde, K_prime)
-    
-    N_k_t = np.concatenate([N_k_t_tilde, N_k_t_prime])
-    x_bar_t = np.vstack([x_bar_t_tilde, x_bar_t_prime])
-    S_k_t = np.concatenate([S_k_t_tilde, S_k_t_prime], axis=0)
-      
+    N_k_t, x_bar_t, S_k_t  = common_terms(X, c_t, K_tilde, K_prime)
+          
     for k in range(K):
-        if k < K_tilde: 
-            a_t[k] = a_0[k] + N_k_t_tilde[k]
-            b_t[k] = b_0[k] + N_k_t_tilde[k]
-        else:
-            a_t[k] = a_0[k] + N_k_t_prime[k-K_tilde]
-            b_t[k] = b_0[k] + N_k_t_prime[k-K_tilde]
-    m_t = update_mu(N_k_t_tilde, N_k_t_prime, x_bar_t_tilde, x_bar_t_prime, 
-                                beta_k_tilde, eta_k_tilde, 
-                                kappa_0, eta_0_prime, 
+        a_t[k] = a_0[k] + N_k_t[k]
+        b_t[k] = b_0[k] + N_k_t[k]
+        
+    m_t = update_mu(N_k_t, x_bar_t, 
+                        beta_k_tilde, eta_k_tilde, 
+                        kappa_0, eta_0_prime, 
+                        K_tilde, K_prime)
+    v_t, C_t = update_Sigma(N_k_t,  x_bar_t, S_k_t,
+                                beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, 
+                                kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
                                 K_tilde, K_prime)
-    v_t, C_t = update_Sigma(N_k_t_tilde, N_k_t_prime, x_bar_t_tilde, x_bar_t_prime, S_k_t_tilde, S_k_t_prime,
-                                        beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, 
-                                        kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
-                                        K_tilde, K_prime)
-    
+
     ''' CAVI Loops'''
     for iteration in range(n_iterations): 
         M_term = M_under_expectation(c_0, Lambda, N1, N2, K)
@@ -490,27 +448,20 @@ def cavi_alg(X, c_0, alpha,
         cluster_assignments = np.argmax(c_t, axis=1)
         print("cluster assignment", cluster_assignments)
         
-        N_k_t_tilde, N_k_t_prime, x_bar_t_tilde, x_bar_t_prime, S_k_t_tilde, S_k_t_prime  = common_terms(X, c_t, K_tilde, K_prime)
-        N_k_t = np.concatenate([N_k_t_tilde, N_k_t_prime])
-        x_bar_t = np.vstack([x_bar_t_tilde, x_bar_t_prime])
-        S_k_t = np.concatenate([S_k_t_tilde, S_k_t_prime], axis=0)
+        N_k_t, x_bar_t, S_k_t  = common_terms(X, c_t, K_tilde, K_prime)
         
         for k in range(K):
-            if k < K_tilde: 
-                a_t[k] = a_0[k] + N_k_t_tilde[k]
-                b_t[k] = b_0[k] + N_k_t_tilde[k]
-            else:
-                a_t[k] = a_0[k] + N_k_t_prime[k-K_tilde]
-                b_t[k] = b_0[k] + N_k_t_prime[k-K_tilde]
+            a_t[k] = a_0[k] + N_k_t[k]
+            b_t[k] = b_0[k] + N_k_t[k]
 
-        m_t = update_mu(N_k_t_tilde, N_k_t_prime, x_bar_t_tilde, x_bar_t_prime, 
-                                beta_k_tilde, eta_k_tilde, 
-                                kappa_0, eta_0_prime, 
-                                K_tilde, K_prime)
-        v_t, C_t = update_Sigma(N_k_t_tilde, N_k_t_prime, x_bar_t_tilde, x_bar_t_prime, S_k_t_tilde, S_k_t_prime,
-                                        beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, 
-                                        kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
-                                        K_tilde, K_prime)
+        m_t = update_mu(N_k_t, x_bar_t, 
+                            beta_k_tilde, eta_k_tilde, 
+                            kappa_0, eta_0_prime, 
+                            K_tilde, K_prime)
+        v_t, C_t = update_Sigma(N_k_t,  x_bar_t, S_k_t,
+                                    beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, 
+                                    kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
+                                    K_tilde, K_prime)
     
 
         ''' ELBO Calculation'''
@@ -522,19 +473,27 @@ def cavi_alg(X, c_0, alpha,
                  v_t, C_t, b_t,
                  N_k_t, x_bar_t, S_k_t, M_elbo,
                  K_prime, K_tilde)
-
+        elbo_history.append(elbo)
+        
         # Convergence check
         if abs(elbo - prev_elbo) / (abs(prev_elbo)) < tol:
             print(f"Converged after {iteration + 1} iterations")
             break
 
         # Update
-        c_0, a_0, b_0, m_0, v_0, C_0 = c_t, a_t, b_t, m_t, v_t, C_t
+        c_0 = c_t.copy() 
         prev_elbo = elbo
-        print("ELBO value is",elbo)
-        # m_history = np.array(m_history)
+        print("ELBO value is",elbo)        
+        
+    #     ''' Track best run '''
+    #     if elbo > best_elbo:
+    #         best_elbo = elbo
+    #         a_best, c_best, m_best, b_best, v_best, C_best = a_t, c_t, m_t, b_t, v_t, C_t
+    #     print(f"[Restart {n_iterations+1}] ELBO: {elbo:,.4f}")
 
-    return elbo, a_t, c_t, m_t, b_t, v_t, C_t
+    # print(f"Best ELBO across {n_iterations} restarts: {best_elbo:,.4f}")
+
+    return elbo, a_t, c_t, m_t, b_t, v_t, C_t, elbo_history
 
 
 
