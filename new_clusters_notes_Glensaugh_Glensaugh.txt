@@ -537,3 +537,147 @@ Summary of best run:
   Best parameters: weight=3.0000, s=0.4119
 ============================================================
 
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.9855, s=0.1464
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.0884, s=0.1299
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.6356, s=0.1523
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.6526, s=0.1216
+ Final ELBO: 126036257.82
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 126036257.82
+  Best parameters: weight=1.6526, s=0.1216, coef = 4.5622 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.3926, s=0.1551
+ Final ELBO: 130565018.57
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 130565018.57
+  Best parameters: weight=1.3926, s=0.1551, coef = 4.3964 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.4346, s=0.1964
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.3713, s=0.1135
+ Final ELBO: 130427268.18
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 130427268.18
+  Best parameters: weight=1.3713, s=0.1135, coef = 4.8872 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.1129, s=0.1420
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.6109, s=0.1182
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.4126, s=0.1373
+ Final ELBO: 130388374.82
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 130388374.82
+  Best parameters: weight=1.4126, s=0.1373, coef = 4.0614 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.4890, s=0.2296
+ Final ELBO: 130652591.36
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 130652591.36
+  Best parameters: weight=1.4890, s=0.2296, coef = 4.1386 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Random parameters: weight=1.6920, s=0.1773
+ Final ELBO: 132699872.82
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 132699872.82
+  Best parameters: weight=1.6920, s=0.1773, coef = 4.8886 
+============================================================
+

@@ -3909,3 +3909,85 @@ Lambda estimation with different starting points
  [-1.9974 -1.1306 -0.5    ...  0.     -1.5428 -0.5   ]
  [-0.7601 -1.6124 -0.5    ... -0.5     0.     -0.5   ]
  [-0.3423 -1.9716 -0.5    ... -0.5    -3.6315  0.    ]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 0.  -0.5 -0.5 ... -0.5 -0.5 -0.5]
+ [-0.5  0.  -0.5 ... -0.5 -0.5 -0.5]
+ [-0.5 -0.5  0.  ... -0.5 -0.5 -0.5]
+ ...
+ [-0.5 -0.5 -0.5 ...  0.  -0.5 -0.5]
+ [-0.5 -0.5 -0.5 ... -0.5  0.  -0.5]
+ [-0.5 -0.5 -0.5 ... -0.5 -0.5  0. ]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 0.     -5.     -5.     ... -5.     -5.     -5.    ]
+ [-5.      0.     -5.0009 ... -5.     -1.115  -5.8245]
+ [-0.658  -5.      0.     ... -5.     -3.6942 -1.926 ]
+ ...
+ [-0.3632 -5.     -5.     ...  0.     -5.     -5.    ]
+ [-5.     -1.6061 -3.6631 ... -5.      0.     -0.3543]
+ [-0.631  -5.8321 -5.7803 ... -5.     -1.0717  0.    ]]
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+============================================================
+Lambda estimation with different starting points 
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 0.     -0.9571 -0.9074 ...  0.0167 -1.1336 -1.4225]
+ [-2.2441  0.     -0.947  ...  0.0354 -1.4342 -2.5749]
+ [-0.5584 -0.9763  0.     ...  0.0294 -1.6448 -1.0937]
+ ...
+ [-0.3476 -0.9614 -0.9308 ...  0.     -1.1364 -1.4149]
+ [-2.2467 -1.1965 -0.7148 ...  0.0074  0.     -0.2804]
+ [-0.6328 -2.4991 -0.0541 ...  0.0218 -1.0164  0.    ]]
