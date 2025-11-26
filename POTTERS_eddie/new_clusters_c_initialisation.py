@@ -15,37 +15,53 @@ import time
 # ## Estimate c
 
 # %%
+
 ''' Estimate Prior for c using eta_k_tilde ''' 
-def c_initialisation(X, weight, s, noise, K_tilde,K_prime, N, eta_k_tilde):
-    X_np = np.array(X)
+def c_initialisation(X, weight1, s, noise, K_tilde,K_prime, N, eta_k_tilde, coeff_c_prime = 1):
+    X_np = np.array(X) 
+    N = X_np.shape[0]
+    print(X_np.shape)
+    K_tilde = int(K_tilde)
+    N = int(N)
     K = K_tilde + K_prime
     
-    c_tilde = np.zeros((N, K_tilde))
-    c_prime = np.zeros((N,K_prime))
+    # c_tilde = np.zeros((N, K_tilde))
+    # c_prime = np.zeros((N,K_prime))
     c_random = np.zeros((N,K_tilde))
     
     #old clusters
-    dists_sq = np.zeros((N,K_tilde))
+    dist_sq = np.zeros((N,K_tilde))
+    dist_sq_prime = np.zeros((N,K_prime))
     for k in range(K_tilde):
         for i in range(N):
-            dists_sq[i,k] =  np.linalg.norm(X_np[i,:]-eta_k_tilde[k,:])  # ||x_i - eta_k||^2
-    c_tilde = softmax(-dists_sq / (s ** 2 + 1e-8), axis=1)
+            dist_sq[i,k] = np.linalg.norm(X_np[i,:]-eta_k_tilde[k,:])**2  # ||x_i - eta_k||^2
+    #new clusters
+    dist_sq_prime = coeff_c_prime* np.ones((N,K_prime)) * np.quantile(np.min(dist_sq, axis = 1),0.75)
+        
+    dist = np.concatenate([dist_sq, dist_sq_prime], axis = 1)
     
-    epsilon = noise * np.ones(K_tilde)
-    c_random = np.zeros((N,K_tilde))
+    c = softmax(- dist/ (s ** 2 + 1e-8), axis=1)
+    
+    #adding noises 
+    epsilon = noise * np.ones(K)
+    c_random = np.zeros((N,K))
     for i in range(N):
         c_random[i,:] = np.random.dirichlet(epsilon)
     
-    for k in range(K_tilde):
-        c_tilde[:,k] = (c_tilde[:,k] + weight *c_random[:,k])
+    # for k in range(K):
+    #     c[:,k] = (c[:,k] + weight1 *c_random[:,k])
+    
+    c = c + weight1 * c_random 
      
-    #new clusters 
-    coeff_c_prime = 0.05
-    c_prime = coeff_c_prime * np.ones((N, K_prime))
+    # #new clusters 
+    # coeff_c_prime = 0.01
+    # c_prime = coeff_c_prime * np.ones((N, K_prime))
     
     #combine old and new clusters
-    c = np.concatenate([c_tilde, c_prime], axis=1)   
-    c_normalised = c / np.sum(c, axis=1, keepdims=True) 
+    # c = np.concatenate([c_tilde, c_prime], axis=1)   
+    # c_normalised = c / np.sum(c, axis=1, keepdims=True) 
+    
+    c_normalised = c/np.sum(c, axis=1, keepdims=True) 
     
     return c_normalised
 
