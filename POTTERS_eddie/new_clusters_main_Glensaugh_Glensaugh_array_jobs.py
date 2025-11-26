@@ -107,26 +107,36 @@ print('Observed number of labelled data points:',len(Y_tilde))
 # %%
 from prior_estimations import *
 
-# %%
-'''Define initialisations for pretrain estimation '''
-D = X_tilde.shape[1]
-zeta= 1e3
-eta_0_tilde = 0.05*np.ones((K_tilde,D))
-kappa_0_tilde = 1e-3*np.ones(K_tilde)    #should be small 
-nu_0_tilde = (D+2)*np.ones(K_tilde)
-psi_0_tilde = np.zeros((K_tilde,D,D))
-for k in range(K_tilde):
-    psi_0_tilde[k] = np.eye(D)
-
 K_prime = 5
-K = K_tilde + K_prime 
+K = K_tilde + K_prime
+D = X_tilde.shape[1]
 N_tilde = N1_tilde *N2_tilde
+# '''alpha with new clusters'''
 alpha = np.zeros(K)
 for k in range(K):
     if k < K_tilde:
-        alpha[k] = N_tilde   #or N/K_tilde 1/K_tilde  
+        alpha[k] = 1   # 1
     else:
-        alpha[k] = 1       #or 1 or 1/K 
+        alpha[k] = 0.00001  #or 1/K
+
+zeta = 1e3 #or 1e2,..
+eta_0_tilde = mean_matrix
+# eta_0_tilde = 0.07*np.ones((K_tilde,D))
+kappa_0_tilde = 1e-3*np.ones(K_tilde)    #should be small 
+nu_0_tilde = (D+2)*np.ones(K_tilde)
+# psi_0_tilde = np.zeros((K_tilde,D,D))
+# for k in range(K_tilde):
+#     psi_0_tilde[k] = 0.2*np.eye(D)
+psi_0_tilde = cov_matrices 
+    
+# ''' Define prior for new clusters '''
+# ''' ------------------------------ '''
+eta_0_prime = 0.07*np.ones((K_prime,D))
+kappa_0 = 1e-3*np.ones(K_prime)   #should be small 
+nu_0_prime = (D+2)*np.ones(K_prime)
+psi_0_prime = np.zeros((K_prime,D,D))
+for k in range(K_prime):
+    psi_0_prime[k] = 0.001*np.eye(D)   #shoudn't be too small.
 
 
 # %%
@@ -154,8 +164,9 @@ Lambda_test_prime = 0 * np.eye(K_prime, K_prime)
 
 # %%
 load_Lambda = False
-Lambda_name = 'Lambda_nonfixed_Glensaugh.npy'
+Lambda_name = 'Lambda_Glensaugh.npy'
 
+# %%
 if load_Lambda:
     try:
         Lambda = np.load(Lambda_name)
@@ -165,58 +176,31 @@ if load_Lambda:
 else:
     print('Recalcaulating Lambda!')
     with open('notes_Glensaugh_Glensaugh.txt', 'a') as f:
+        lower_bound, upper_bound = -1,0
+        
         f.write('\n' + '='*60 + '\n')
-        f.write('Lambda estimation with different starting points \n\n')
+        f.write(f'Lambda estimation with different starting points with {lower_bound} and {upper_bound}\n\n')
     
         Lambda_init = -0.5*np.ones((K_tilde, K_tilde))   
         np.fill_diagonal(Lambda_init, 0)
         
-        Lambda_est = pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, n_init = 2, maxiter = 100)
+        #Lambda for old clusters
+        Lambda_est = pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, lower_bound, upper_bound, n_init = 1, maxiter = 100)
+        #Estimate the fixed Lambda
+        Lambda_fixed = pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_name, Lambda_name, lower_bound, upper_bound, n_init = 10, maxiter = 100)
+        #Combine Lambda
+        Lambda = np.zeros((K,K))
+        Lambda[:K_tilde, :K_tilde] = Lambda_est
+        Lambda[:K_tilde, K_tilde:] = Lambda_fixed  #2nd block 
+        Lambda[K_tilde:, :K_tilde] = Lambda_fixed  #3rd block
+        Lambda[K_tilde:, K_tilde:] = Lambda_fixed  #4th block
+        np.fill_diagonal(Lambda, 0)
         
         f.write("\n Done! Print Lambda to check the optimal value now \n")
-        f.write(f" Optimal Lambda:\n{Lambda_est}\n")
-        
-print(Lambda_est)
-np.save("Lambda_nonfixed_Glensaugh.npy", Lambda_est)
+        f.write(f" Optimal Lambda:\n{Lambda}\n")
 
+np.save("Lambda_Glensaugh.npy", Lambda)
 
-# %%
-from prior_estimations import *
-
-# %%
-''' Estimate the fixed Lambda '''
-load_Lambda = False
-Lambda_name = 'Lambda_fixed_Glensaugh.npy'
-
-if load_Lambda:
-    try:
-        Lambda = np.load(Lambda_name)
-    except:
-        print("No file with the specified name found.")
-
-else:
-    print('Recalcaulating Lambda!')
-    with open('notes_Glensaugh_Glensaugh.txt', 'a') as f:
-        f.write('\n' + '='*60 + '\n')
-        f.write('Lambda estimation with different starting points \n\n')
-        
-        Lambda_fixed = pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_name, Lambda_name, n_init = 10, maxiter = 100)
-        
-        f.write("\n Done! Print Lambda to check the optimal value now \n")
-        f.write(f" Optimal Lambda:\n{Lambda_est}\n")
-        
-print(Lambda_est)
-np.save("Lambda_fixed_Glensaugh.npy", Lambda_fixed)
-
-# %%
-''' Combine Lambda '''
-Lambda = np.zeros((K,K))
-Lambda[:K_tilde, :K_tilde] = Lambda_est
-Lambda[:K_tilde, K_tilde:] = Lambda_fixed  #2nd block 
-Lambda[K_tilde:, :K_tilde] = Lambda_fixed  #3rd block
-Lambda[K_tilde:, K_tilde:] = Lambda_fixed  #4th block
-np.fill_diagonal(Lambda, 0)
-print(Lambda)
 
 # %% [markdown]
 # ## Target data
@@ -265,20 +249,21 @@ c_best_file = f'c_best_Glensaugh_Glensaugh_{task_id}.npy'
 
 
 def run_single_restart(seed):
-    np.random.seed(seed)
-    w = np.random.uniform(1,3)
-    s = np.random.uniform(0.1, 0.3)
-    noise = np.random.uniform(0.1, 5)
+    w_noise = np.random.uniform(0.25,1)
+    s = np.random.uniform(0.01, 0.1)       #try to set small 
+    noise = np.random.uniform(5,20)
+    coeff_c_prime = np.random.uniform(4,5)
 
-    c_0 = c_initialisation(X, w, s, noise, K_tilde,K_prime, N, eta_k_tilde)
-    
-    elbo, a_t, c_t, m_t, b_t, v_t, C_t = cavi_alg(X, c_0, alpha, 
-                                                        beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, #Initialisation for old clusters
-                                                        b_0_prime, eta_0_prime, nu_0_prime, psi_0_prime,    #Initialisation for new clusters 
-                                                        Lambda,
-                                                        K_tilde, K_prime, D, N1, N2,
-                                                        n_iterations=100, tol=1e-2, seed=None)
-    return elbo, a_t, c_t, m_t, b_t, v_t, C_t, (w, s, noise)
+    c_0 = c_initialisation(X, w_noise, s, noise, K_tilde,K_prime, N, eta_k_tilde, coeff_c_prime) 
+
+    # Run CAVI
+    elbo, a_t, c_t, m_t, b_t, v_t, C_t, elbo_history = cavi_alg(X, c_0, alpha, 
+                                                    beta_k_tilde, eta_k_tilde, nu_k_tilde_prime, psi_k_tilde_prime, 
+                                                    kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
+                                                    Lambda,
+                                                    K_tilde, K_prime, D, N1, N2,
+                                                    n_iterations=1000, tol=1e-2, seed=None)
+    return elbo, a_t, c_t, m_t, b_t, v_t, C_t, (w_noise, s, noise, coeff_c_prime), elbo_history
 
 # Run Parallel for n_restarts
 n_restarts = 10   #number of restart per 1 job (If we do 10 jobs, then we have 5x10 = 50 starting points)
