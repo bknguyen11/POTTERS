@@ -45,7 +45,7 @@ def plot_map_with_legend(c_t, classes, class_color_dict, Y_tilde, target_variabl
     # 2. Clustered map,
     # im1 = axes[1].imshow(cluster_assignments_matrix, cmap=cmap, norm=norm, aspect='equal')\n",
     axes1 = fig.add_axes([0.28, 0.1, 0.28, 0.8]) 
-    im1 = axes1.imshow(cluster_assignments_matrix, cmap=cmap, norm=norm, aspect='equal')
+    im1 = axes1.imshow(cluster_assignments_matrix, cmap=cmap, norm=norm, aspect='equal',interpolation='nearest')
     axes1.set_title('Clustered map', fontsize = 18)
     # axes1.axis('off')
     
