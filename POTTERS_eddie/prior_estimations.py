@@ -138,7 +138,7 @@ def pretrain_prior_est(X_tilde, Y_tilde, target_variable_name,
 #NOTE: New!!
 '''---------------------------------------------------------------------------'''
 @njit
-def pseudolikelihood(Lambda_flat, Z_grid, K_tilde, N1_tilde, N2_tilde):
+def pseudolikelihood(Lambda_flat, rho, Z_grid, K_tilde, N1_tilde, N2_tilde):
     Lambda = Lambda_flat.reshape(K_tilde, K_tilde)
     log_pl = 0  # total log-pseudolikelihood
     Z_grid = Z_grid.reshape(N1_tilde * N2_tilde)   # ensure 1‑D
@@ -196,13 +196,13 @@ def pseudolikelihood(Lambda_flat, Z_grid, K_tilde, N1_tilde, N2_tilde):
             den_scores_max = np.max(den_scores)
             log_prob = num_score - (den_scores_max + np.log(np.sum(np.exp(den_scores - den_scores_max))))
             log_pl += log_prob
-            
-    return -log_pl  
+    neg_log_pl = -log_pl + rho * np.dot(Lambda_flat, Lambda_flat)
+    return neg_log_pl
 #---------------------------------------------------------------------------# 
 
 # %%
 ''' Estimate Lambda with Pseudolikelihood '''
-def pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, lower_bound, upper_bound, n_init = 10, maxiter = 100):
+def pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, lower_bound, upper_bound, rho, n_init = 10, maxiter = 100):
     
     classes = list(set(Y_tilde[target_variable_name]))
     
@@ -255,7 +255,7 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_vari
     #Run the optimisation
     
     Lambda = minimize(
-        lambda Lambda_flat: pseudolikelihood(Lambda_flat, Z_grid, K_tilde, N1_tilde, N2_tilde),
+        lambda Lambda_flat: pseudolikelihood(Lambda_flat, rho, Z_grid, K_tilde, N1_tilde, N2_tilde),
         Lambda_init.flatten(),
         method='L-BFGS-B',
         bounds = bounds,
@@ -263,7 +263,7 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_vari
     )
 
     Lambda_opt = Lambda.x.reshape(K_tilde, K_tilde)  # K x K matrix
-    pseudo_ll_opt = pseudolikelihood(Lambda_opt.flatten(), Z_grid, K_tilde, N1_tilde, N2_tilde)
+    pseudo_ll_opt = pseudolikelihood(Lambda_opt.flatten(),rho, Z_grid, K_tilde, N1_tilde, N2_tilde)
     print('pseudo_ll_opt:', pseudo_ll_opt)
     
     end = time.time()
@@ -278,7 +278,7 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_vari
         
         Lambda_init_sym = Lambda_init_non_sym.reshape(K_tilde, K_tilde) # K x K matrix
         Lambda = minimize(
-            lambda Lambda_flat: pseudolikelihood(Lambda_flat, Z_grid, K_tilde, N1_tilde, N2_tilde),
+            lambda Lambda_flat: pseudolikelihood(Lambda_flat, rho, Z_grid, K_tilde, N1_tilde, N2_tilde),
             Lambda_init_sym.flatten(),
             method='L-BFGS-B',
             bounds = bounds,
@@ -286,7 +286,7 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_vari
         )
 
         Lambda_current = Lambda.x.reshape(K_tilde, K_tilde)  # symmetric K x K matrix
-        pseudo_ll_current = pseudolikelihood(Lambda_current.flatten(), Z_grid, K_tilde, N1_tilde, N2_tilde)
+        pseudo_ll_current = pseudolikelihood(Lambda_current.flatten(), rho, Z_grid, K_tilde, N1_tilde, N2_tilde)
         print("pseudo_ll_current:", pseudo_ll_current)
         print(Lambda_init_sym)
         
@@ -315,7 +315,7 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_vari
 '''Define the Pseudolikelihood with fix lambda'''
 '''---------------------------------------------------------------------------'''
 @njit
-def pseudolikelihood_fixed_Lambda(lambda_val, Z_grid, K_tilde, N1_tilde, N2_tilde):
+def pseudolikelihood_fixed_Lambda(lambda_val, rho, Z_grid, K_tilde, N1_tilde, N2_tilde):
     log_pl = 0  # total log-pseudolikelihood
     Z_grid = Z_grid.reshape(N1_tilde * N2_tilde)   # ensure 1‑D
 
@@ -370,14 +370,17 @@ def pseudolikelihood_fixed_Lambda(lambda_val, Z_grid, K_tilde, N1_tilde, N2_tild
             
             # log-sum-exp trick
             den_scores_max = np.max(den_scores)
-            log_prob = num_score - (den_scores_max + np.log(np.sum(np.exp(den_scores - den_scores_max)) + 1e-12))
+            log_prob = num_score - (den_scores_max + np.log(np.sum(np.exp(den_scores - den_scores_max))))
             log_pl += log_prob
             
-    return -log_pl  
+            #adding a regularisation term 
+    neg_log_pl = -log_pl + rho * lambda_val * lambda_val
+            
+    return neg_log_pl  
 #---------------------------------------------------------------------------# 
 
 # %%
-def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_name, Lambda_name, lower_bound, upper_bound, n_init = 10, maxiter = 100):
+def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_name, Lambda_name, lower_bound, upper_bound, rho, n_init = 10, maxiter = 100):
     
     classes = list(set(Y_tilde[target_variable_name]))
     
@@ -390,7 +393,7 @@ def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_na
 
     if N1_tilde*N2_tilde > len(Z):
         print('Image not a perfect grid, creating Z_grid to estimate Lambda.')  #not perfect means some pixels are not labelled 
-        Z_grid = K*np.ones(N1_tilde*N2_tilde,dtype=np.int32)
+        Z_grid = K_tilde*np.ones(N1_tilde*N2_tilde,dtype=np.int32)
 
         Z_and_coords = np.zeros((len(Z),3))
         Z_and_coords[:,0] = coords_tilde[:,0]
@@ -421,8 +424,8 @@ def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_na
     #Run the optimisation
     
     Lambda = minimize(
-        lambda lambda_fixed: pseudolikelihood_fixed_Lambda(lambda_fixed[0], Z_grid, K_tilde, N1_tilde, N2_tilde),
-        x0 = [0.05],
+        lambda lambda_fixed: pseudolikelihood_fixed_Lambda(lambda_fixed[0], rho, Z_grid, K_tilde, N1_tilde, N2_tilde),
+        x0 = [-0.00001],
         method='L-BFGS-B',
         bounds = [(lower_bound, upper_bound)],
         # method='Nelder-Mead',
@@ -430,7 +433,7 @@ def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_na
     )
 
     Lambda_opt = Lambda.x[0] # K x K matrix
-    pseudo_ll_opt = pseudolikelihood_fixed_Lambda(Lambda_opt, Z_grid, K, N1_tilde, N2_tilde)
+    pseudo_ll_opt = pseudolikelihood_fixed_Lambda(Lambda_opt, rho, Z_grid, K_tilde, N1_tilde, N2_tilde)
     print('pseudo_ll_opt:', pseudo_ll_opt)
     
     end = time.time()
@@ -441,7 +444,7 @@ def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_na
         x_init_loop = np.random.uniform(3, 9)
         
         Lambda = minimize(
-            lambda lambda_fixed: pseudolikelihood_fixed_Lambda(lambda_fixed[0], Z_grid, K_tilde, N1_tilde, N2_tilde),
+            lambda lambda_fixed: pseudolikelihood_fixed_Lambda(lambda_fixed[0], rho, Z_grid, K_tilde, N1_tilde, N2_tilde),
             x0 = [x_init_loop],
             method='L-BFGS-B',
             bounds = [(lower_bound, upper_bound)],
@@ -450,7 +453,7 @@ def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_na
         )
 
         Lambda_current = Lambda.x[0]  # symmetric K x K matrix
-        pseudo_ll_current = pseudolikelihood_fixed_Lambda(Lambda_current, Z_grid, K_tilde, N1_tilde, N2_tilde)
+        pseudo_ll_current = pseudolikelihood_fixed_Lambda(Lambda_current, rho, Z_grid, K_tilde, N1_tilde, N2_tilde)
         print("pseudo_ll_current:", pseudo_ll_current)
         
         if pseudo_ll_current < pseudo_ll_opt:
