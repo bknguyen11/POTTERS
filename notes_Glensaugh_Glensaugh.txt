@@ -1757,3 +1757,39 @@ Lambda estimation with different starting points with -inf and 0
 ============================================================
 Lambda estimation with different starting points with -inf and 0
 
+
+============================================================
+Lambda estimation with different starting points with -inf and 0
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0854, s=0.0830, coeff_c_prime =4.2252
+ Final ELBO: 24496121.08
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 24496121.08
+  Best parameters: weight=0.0854, s=0.0830, noise = 0.1159, coef = 4.2252 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0854, s=0.0830, coeff_c_prime =4.2252
+ Final ELBO: 24538446.87
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 24538446.87
+  Best parameters: weight=0.0854, s=0.0830, noise = 0.1159, coef = 4.2252 
+============================================================
+
