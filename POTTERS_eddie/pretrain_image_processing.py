@@ -9,7 +9,7 @@
 # - `plot_labels_on_satellite` returns the labelled map on the satellite image
 
 # %%
-from pystac.client import Client
+from pystac_client import Client
 from odc.stac import load, configure_rio
 import xarray as xr
 import rioxarray
@@ -99,7 +99,8 @@ def get_labelled_pretraining_data(stac_client,
                test_months, 
                selected_bands,
                label_file_name, 
-               target_variable_name):
+               target_variable_name,
+               class_color_dict):
 
     D_tilde = len(selected_bands)-1
     dat, image_composite = pretraining_satellite_image_data(stac_client, collection, bbox_Borders, filters, test_months, selected_bands)
@@ -107,33 +108,43 @@ def get_labelled_pretraining_data(stac_client,
     ''' GET THE LABELS '''
     df = gpd.read_file(label_file_name)     #Load the labelled data 
     df_reprojected = df.to_crs(epsg=32630)
-    df_reprojected.plot(column = target_variable_name) # if you want to see the polygons
+    df_reprojected[target_variable_name] = (df_reprojected[target_variable_name]
+                                            .astype(str)
+                                            .str.strip())
+    colors = df_reprojected[target_variable_name].map(class_color_dict)
+    colors = colors.fillna("#cccccc") 
+    df_reprojected.plot(color=colors)
+    # df_reprojected.plot(column = target_variable_name) # PLOT: if you want to see the polygons
     
-    classes = list(set(df_reprojected[target_variable_name]))
+    # classes = list(set(df_reprojected[target_variable_name]))
+    classes = df_reprojected[target_variable_name].dropna().unique().tolist()
     print('\nClasses existing in labelled data: ',classes)
     
-    data_pd = dat.to_dataframe().reset_index().dropna()
-    # data_pd = dat.to_dataframe().reset_index()
+    # data_pd = dat.to_dataframe().reset_index().dropna()
+    data_pd = dat.to_dataframe().reset_index()
     data_pd['coords'] = list(zip(data_pd['x'],data_pd['y'])) #Creates a new column coords that contains a tuple of (x, y) for each row
     data_pd['coords'] = data_pd['coords'].apply(Point)  #make GeoDataFrame 
 
     data_gpd = gpd.GeoDataFrame(data_pd, geometry='coords', crs=df_reprojected.crs)
     
+    
     ''' Perform spatial join to match points and polygons, giving a dataframe with labelled coordinates '''
-    data_tilde = gpd.tools.sjoin(data_gpd, df_reprojected, predicate="within", how='inner')
+    data_tilde = gpd.tools.sjoin(data_gpd, df_reprojected, predicate="intersects", how='inner')   #first choice: predicate = "within"
     
     data_tilde = data_tilde.drop(columns=['index_right'])
     # data_tilde = data_tilde.dropna()
 
-    classes = list(set(data_tilde[target_variable_name]))
+    # classes = list(set(data_tilde[target_variable_name]))  
+    classes = df_reprojected[target_variable_name].dropna().unique().tolist()
     print('\nClasses used are after processing: ',classes)
+    class_to_idx = {cls: i for i, cls in enumerate(classes)}
+    print("Mapping:", class_to_idx)
 
     K=len(classes)
     if pd.isnull(classes).any():
         K -= 1
 
     # add a plot here
-
     Y_tilde = pd.DataFrame([])
     Y_tilde[target_variable_name] = data_tilde[target_variable_name]
     
@@ -146,13 +157,32 @@ def get_labelled_pretraining_data(stac_client,
     
     distinct_x_values = list(set(data_tilde['x']))  #set() removes duplicates, then list() converts to list
     distinct_x_values_sorted = sorted(distinct_x_values)
-    class_to_index = {name: idx for idx, name in enumerate(distinct_x_values_sorted)}  
-    coords_tilde['x_val'] = data_tilde['x'].map(class_to_index)  #replaces value x by applying a mapping to class_to_index
+    class_to_index_x = {name: idx for idx, name in enumerate(distinct_x_values_sorted)}  
+    coords_tilde['x_val'] = data_tilde['x'].map(class_to_index_x)  #replaces value x by applying a mapping to class_to_index
     
     distinct_y_values = list(set(data_tilde['y']))
     distinct_y_values_sorted = sorted(distinct_y_values)
-    class_to_index = {name: idx for idx, name in enumerate(distinct_y_values_sorted)}  
-    coords_tilde['y_val'] = data_tilde['y'].map(class_to_index)
+    class_to_index_y = {name: idx for idx, name in enumerate(distinct_y_values_sorted)}  
+    coords_tilde['y_val'] = data_tilde['y'].map(class_to_index_y)
+
+    # fig, ax = plt.subplots(figsize=(8,8))
+
+    # df_reprojected.plot(
+    #     ax=ax,
+    #     column=target_variable_name,
+    #     categorical=True,
+    #     legend=True
+    # )
+
+    # for idx, row in df_reprojected.iterrows():
+    #     ax.annotate(
+    #         row[target_variable_name],
+    #         xy=(row.geometry.centroid.x, row.geometry.centroid.y),
+    #         fontsize=6
+    #     )
+
+    # plt.show()
+
     
     return X_tilde, coords_tilde, Y_tilde, classes, K, data_tilde
 
@@ -180,7 +210,7 @@ def plot_labels_on_satellite(img_composite, data, data_tilde, target_variable_na
     xs = data_tilde['x'].map(x_to_idx).values
     ys = data_tilde['y'].map(y_to_idx).values
 
-    # --- Make overlay ---
+    # # --- Make overlay ---
     overlay = background.copy()
     for (x, y, col) in zip(xs, ys, colors):
         if pd.notna(x) and pd.notna(y):
