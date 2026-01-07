@@ -271,9 +271,9 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_vari
     print('\n\nFirst iteration done! Estimated time for all iterations: ' + str(round((end-start)*n_init/60,2)) + ' minutes.')
 
     for i in range(n_init):
-        off_diag_coeff = np.random.choice(np.arange(0.03, 0.09, 0.01))
+        # off_diag_coeff = np.random.choice(np.arange(-0.2, -0.1, -0.01))
         diag_coeff = 0
-        Lambda_init_non_sym = off_diag_coeff*np.random.rand(K_tilde,K_tilde)
+        Lambda_init_non_sym = -1*np.random.rand(K_tilde,K_tilde)
         np.fill_diagonal(Lambda_init_non_sym, diag_coeff*np.random.rand(K_tilde))
         
         Lambda_init_sym = Lambda_init_non_sym.reshape(K_tilde, K_tilde) # K x K matrix
@@ -441,7 +441,7 @@ def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_na
     print('\n\nFirst iteration done! Estimated time for all iterations: ' + str(round((end-start)*n_init/60,2)) + ' minutes.')
 
     for i in range(n_init):
-        x_init_loop = np.random.uniform(3, 9)
+        x_init_loop = -1*np.random.uniform(0.03, 0.09)
         
         Lambda = minimize(
             lambda lambda_fixed: pseudolikelihood_fixed_Lambda(lambda_fixed[0], rho, Z_grid, K_tilde, N1_tilde, N2_tilde),
