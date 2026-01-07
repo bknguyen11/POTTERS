@@ -7,7 +7,7 @@
 # %pip install pystac-client odc-stac xarray rioxarray numpy cartopy odc-algo matplotlib
 
 # %%
-from pystac.client import Client
+from pystac_client import Client
 from odc.stac import load, configure_rio
 import xarray as xr
 import rioxarray
@@ -15,7 +15,6 @@ import numpy as np
 import cartopy.crs as ccrs
 from odc.algo import to_rgba
 import matplotlib.pyplot as plt 
-import pandas as pd
 
 # %%
 #filters: filter cloud percentage
