@@ -1976,3 +1976,7 @@ Lambda estimation with different starting points with -inf and 0
  [-0.7479 -0.7479 -0.7479 ...  0.     -0.7479 -0.7479]
  [-0.7479 -0.7479 -0.7479 ... -0.7479  0.     -0.7479]
  [-0.7479 -0.7479 -0.7479 ... -0.7479 -0.7479  0.    ]]
+
+============================================================
+Lambda estimation with different starting points with -inf and 0
+
