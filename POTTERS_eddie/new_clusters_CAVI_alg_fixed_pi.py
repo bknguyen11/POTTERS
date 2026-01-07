@@ -502,4 +502,3 @@ def cavi_alg(X, c_0, pi,
     return elbo, c_t, m_t, b_t, v_t, C_t, elbo_history
 
 
-
