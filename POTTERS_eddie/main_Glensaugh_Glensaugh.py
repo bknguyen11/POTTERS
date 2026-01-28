@@ -10,9 +10,13 @@ import rioxarray
 import numpy as np
 import cartopy.crs as ccrs
 from odc.algo import to_rgba
-#%matplotlib inline
 import matplotlib.pyplot as plt 
 import matplotlib.patches as mpatches
+from scipy.optimize import minimize
+from numba import njit
+
+np.set_printoptions(precision=4, suppress=True)  #Set correct to 4 decimals
+np.set_printoptions(threshold=20) #show 20 elements of a vector
 
 # %% [markdown]
 # ## Initialisation of global parameters for Sentinel imagery
@@ -52,7 +56,7 @@ target_variable_name = 'UKHAB_L4_Name'
 # Run the Pretraining files and preprocess the sentinel images
 
 # %%
-from pretrain_image_processing.ipynb
+%run pretrain_image_processing.ipynb
 
 # %%
 class_color_dict_Glensaugh = {
@@ -88,52 +92,38 @@ X_tilde, coords_tilde, Y_tilde, classes, K_tilde, data_tilde = get_labelled_pret
 
 
 # %%
-# data, img_composite = pretraining_satellite_image_data(stac_client, 
-#                            collection, 
-#                            bbox_pretrain, 
-#                            filters, 
-#                            pretrain_months, 
-#                            selected_bands)
-# #Plot the labelled image
-# plot_labels_on_satellite(img_composite, data, data_tilde, target_variable_name, class_color_dict_Glensaugh)
+# cols_to_avg = [
+#     'red_0', 'green_0', 'blue_0', 'nir_0',
+#     'swir22_0', 'swir16_0',
+#     'red_1', 'green_1', 'blue_1', 'nir_1',
+#     'swir22_1', 'swir16_1'
+# ]
+# D = X_tilde.shape[1]
 
-# %%
-''' Do PCA '''
-from sklearn.decomposition import PCA
-from matplotlib.lines import Line2D
+# channels = [c for c in cols_to_avg if c != "UKHAB_L4_Name"]
+# clusters = sorted(data_tilde["UKHAB_L4_Name"].unique())
 
-#Convert the Y_tilde to array 
-labels = Y_tilde.iloc[:, 0].values
-#Convert string to numeric values 
-class_to_num = {cls_name: i for i, cls_name in enumerate(classes)}
-numeric_labels = np.array([class_to_num[label] for label in labels])
+# mean_matrix = np.zeros((K_tilde, D))   # (cluster, channel)
 
-# Step 1: Fit PCA to reduce to 2D
-pca = PCA(n_components=2)
-X_pca = pca.fit_transform(X_tilde)
+# for j, cluster in enumerate(clusters):
+#     df_cluster = data_tilde[data_tilde["UKHAB_L4_Name"] == cluster]
+    
+#     for i, ch in enumerate(channels):
+#         mean_matrix[j, i] = df_cluster[ch].mean()
 
-# Step 2: Plot
-plt.figure(figsize=(10,6))
-scatter = plt.scatter(X_pca[:,0], X_pca[:,1], c=numeric_labels, cmap='tab20', s=50, alpha=0.7)
-plt.xlabel('PCA 1')
-plt.ylabel('PCA 2')
-plt.title('PCA of X_tilde colored by clusters')
-plt.colorbar(scatter, label='Cluster label')
-plt.grid(True)
+# # print(mean_matrix)
 
-handles = [Line2D([0], [0], marker='o', color='w', markerfacecolor=plt.cm.tab20(i / len(classes)), markersize=8)
-           for i in range(len(classes))]
-plt.legend(handles, classes, title='Cluster', loc='center left', bbox_to_anchor=(1.2, 0.5))
-plt.tight_layout()
 
-plt.show()
+# cov_matrices = np.zeros((K_tilde, D, D))
+
+# for j, cluster in enumerate(clusters):
+#     df_cluster = data_tilde[data_tilde["UKHAB_L4_Name"] == cluster]
+#     X = df_cluster[channels].values
+#     cov_matrices[j] = np.cov(X, rowvar=False)    # covariance D x D
+
 
 # %% [markdown]
 # We would expect an image made of a full grid, however, some pixels may not be observed due to removal by the cloud cover algorithm. This may impact the estimation of Lambda below, so we check the values here:
-
-# %%
-N1_tilde, N2_tilde = np.array(coords_tilde).max(axis=0)  #N1 is x-axis, N2 is y-axis
-print(N1_tilde, N2_tilde)
 
 # %%
 N1_tilde, N2_tilde = np.array(coords_tilde).max(axis=0)
@@ -147,19 +137,44 @@ print('Observed number of labelled data points:',len(Y_tilde))
 %run prior_estimations.ipynb 
 
 # %%
-'''Define initialisations'''
-K = K_tilde
+'''Define initialisations for pretrain estimation '''
+'''--------------------------------------------------'''
+mean = X_tilde.mean(axis=0)
+cov = np.cov(X_tilde, rowvar=False)
+'''Define prior values for old clusters '''
+''' ------------------------------ '''
+K_prime = 5
+K = K_tilde + K_prime
 D = X_tilde.shape[1]
-alpha = 1/K*np.ones(K) 
-zeta= 1e3
-eta_0_tilde = 0.05*np.ones((K,D))
-kappa_0_tilde = 1e-3*np.ones(K)    #should be small 
-nu_0_tilde = (D+1)*np.ones(K)
-psi_0_tilde = np.zeros((K,D,D))
+N_tilde = N1_tilde *N2_tilde
+'''alpha with new clusters'''
+alpha = np.zeros(K)
 for k in range(K):
-    for d in range(D):
-        psi_0_tilde[k,d,d]=0.01
-
+    if k < K_tilde:
+        alpha[k] = 1   # 1
+    else:
+        alpha[k] = 0.00001  #or 1/K
+''''''
+zeta = 1e5 #or 1e2,..
+# eta_0_tilde = 0.05*np.ones((K_tilde,D))
+eta_0_tilde = np.tile(mean, (K_tilde, 1))
+kappa_0_tilde = 1e-3*np.ones(K_tilde)    #should be small 
+nu_0_tilde = (D+2)*np.ones(K_tilde)
+# psi_0_tilde = np.zeros((K_tilde,D,D))
+# for k in range(K_tilde):
+#     psi_0_tilde[k] = 0.5*np.eye(D)
+psi_0_tilde = np.tile(cov, (K_tilde, 1, 1))/(K**(2/D))
+    
+''' Define prior for new clusters '''
+''' ------------------------------ '''
+# eta_0_prime = 0.05*np.ones((K_prime,D))
+eta_0_prime = np.tile(mean, (K_prime, 1))
+kappa_0 = 1e-3*np.ones(K_prime)   #should be small 
+nu_0_prime = (D+2)*np.ones(K_prime)
+# psi_0_prime = np.zeros((K_prime,D,D))
+# for k in range(K_prime):
+#     psi_0_prime[k] = 0.5*np.eye(D)   #shoudn't be too small.
+psi_0_prime = np.tile(cov, (K_prime, 1, 1))/(K**(2/D))
 
 # %%
 ''' Estimate the prior from pretraining data'''
@@ -172,21 +187,29 @@ eta_k_tilde, kappa_k_tilde, nu_k_tilde, psi_k_tilde, beta_k_tilde= pretrain_prio
 nu_k_tilde_prime = (zeta*nu_k_tilde + D + 1)/(zeta +1)
 psi_k_tilde_prime = zeta/(zeta+1)*psi_k_tilde
 
-# %%
-# k=8
-# print(X_tilde.loc[Y_tilde[target_variable_name]==classes[k]])
-# np.shape(X)
-# np.shape(X_tilde)
-# np.cov(X.loc[Y_tilde[target_variable_name]==classes[k]].T)
-# print(Y_tilde.loc[Y_tilde[target_variable_name]==classes[k]])
+# %% [markdown]
+# # Estimate Lambda
+
+# %% [markdown]
+# ## Without Lambda
 
 # %%
-Lambda_test = 0* np.eye(K_tilde)
+Lambda_test_no_Potts = 0 * np.eye(K)
+np.fill_diagonal(Lambda_test_no_Potts, 0)
+
+print(Lambda_test_no_Potts.shape)
+
+# %% [markdown]
+# ## Lambda estimated from Pseudolikelihood Estimation
+
+# %%
+%run prior_estimations.ipynb 
 
 # %%
 load_Lambda = False
 Lambda_name = 'Lambda_Glensaugh.npy'
 
+# %%
 if load_Lambda:
     try:
         Lambda = np.load(Lambda_name)
@@ -196,28 +219,41 @@ if load_Lambda:
 else:
     print('Recalcaulating Lambda!')
     with open('notes_Glensaugh_Glensaugh.txt', 'a') as f:
-        f.write('\n' + '='*60 + '\n')
-        f.write('Lambda estimation with different starting points \n\n')
-    
-        coeff_1 = np.random.uniform(0.5,2)
-        Lambda_init = coeff_1*np.ones((K_tilde, K_tilde))
-        # for k in range(K):
-        #     Lambda_init[k,k]=0
+        lower_bound, upper_bound = float('-inf'),0
+        rho1 = 10
+        rho2 = 10
         
-        Lambda = pretrain_Lambda_est(coords_tilde, Y_tilde, Lambda_init, target_variable_name, Lambda_name,n_init = 5, maxiter = 50)
+        f.write('\n' + '='*60 + '\n')
+        f.write(f'Lambda estimation with different starting points with {lower_bound} and {upper_bound}\n\n')
+    
+        Lambda_init = -0.5*np.ones((K_tilde, K_tilde))   
+        np.fill_diagonal(Lambda_init, 0)
+        
+        #Lambda for old clusters
+        Lambda_est = pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, lower_bound, upper_bound, rho1, n_init = 1, maxiter = 100)
+        #Estimate the fixed Lambda
+        Lambda_fixed = pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_name, Lambda_name, lower_bound, upper_bound, rho2, n_init = 1, maxiter = 100)
+        #Combine Lambda
+        Lambda = np.zeros((K,K))
+        Lambda[:K_tilde, :K_tilde] = Lambda_est
+        Lambda[:K_tilde, K_tilde:] = Lambda_fixed  #2nd block 
+        Lambda[K_tilde:, :K_tilde] = Lambda_fixed  #3rd block
+        Lambda[K_tilde:, K_tilde:] = Lambda_fixed  #4th block
+        np.fill_diagonal(Lambda, 0)
         
         f.write("\n Done! Print Lambda to check the optimal value now \n")
         f.write(f" Optimal Lambda:\n{Lambda}\n")
+        
+        print(Lambda) 
 
 # %%
 print(Lambda)
-Lambda_scaled = Lambda/10
 
 # %%
-print(Lambda_scaled)
+print(Lambda)
 
 # %% [markdown]
-# ## Training data
+# # Target data
 # 
 # ### Preprocess the satellite images in the test area
 
@@ -239,25 +275,11 @@ X, N1, N2 = test_parameters(stac_client,
                            selected_bands)
 N = N1 * N2 
 
-# %%
-X_rows = set(map(tuple, X))
-different_indices = [i for i, row in enumerate(X_tilde_array) if tuple(row) not in X_rows]
-print(different_indices)
+# %% [markdown]
+# # Fit the CAVI
 
 # %%
-# X_tilde.iloc[0]
-# X_tilde.iloc[1]
-# X_tilde.iloc[2]
-
-# %%
-%run c_initialisation.ipynb 
-
-# %%
-# np.random.seed(42)
-# weight_dist = 5
-# weight_noise = 1
-# s = 2
-# c_0 = c_initialisation(X, weight_dist, weight_noise, K, K_tilde, eta_k_tilde,s)
+%run new_clusters_c_initialisation.ipynb 
 
 # %%
 # '''
@@ -275,7 +297,10 @@ print(different_indices)
 # plt.show()
 
 # %%
-%run CAVI_alg.ipynb 
+%run new_clusters_CAVI_alg.ipynb 
+
+# %%
+Lambda = np.load("Lambda_Glensaugh_smaller_bounds.npy")
 
 # %%
 ''' Run CAVI with different starting points '''
@@ -283,51 +308,75 @@ with open('notes_Glensaugh_Glensaugh.txt', 'a') as f:
     f.write('\n' + '='*60 + '\n')
     f.write('Running CAVI with random starting points each iteration\n\n')
     
-    n_restarts = 2
-    np.random.seed(42)
+    n_restarts = 1
+    # np.random.seed(42)
 
     best_elbo = -np.inf
+    best_elbo_history = None
     a_best = c_best = m_best = b_best = v_best = C_best = elbos_best = None
 
     for restart in range(n_restarts):
         # Draw random parameters for this restart
-        w1 = np.random.uniform(9, 10)        # weight_distance
-        w2 = np.random.uniform(1, 1.5)        # weight_noise
-        s = np.random.uniform(0.1, 0.3)       # s
+        w_noise = np.random.uniform(0.25,1)
+        s = np.random.uniform(0.01, 0.1)       #should be small => better
+        # noise = np.random.uniform(5,20)
+        # noise = np.random.uniform(0,10)
+        noise = 5
+        coeff_c_prime = np.random.uniform(4,5)
 
         f.write(f"\n--- Restart {restart+1} of {n_restarts} ---\n")
-        f.write(f"  Random parameters: weight_dis={w1:.4f}, weight_noise={w2:.4f}, s={s:.4f}\n")
+        f.write(f"  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median\n")
+        f.write(f"  Random parameters: weight={w_noise:.4f}, s={s:.4f}, coeff_c_prime ={coeff_c_prime:.4f}\n")
+        
         print(f"\n--- Restart {restart+1} of {n_restarts} ---")
-        print(f"  Random parameters: weight_dis={w1:.4f}, weight_noise={w2:.4f}, s={s:.4f}")
+        print(f"  Random parameters: weight={w_noise:.4f}, s={s:.4f}, noise={noise:.4f}, coeff_c_prime={coeff_c_prime:.4f}")
 
         # Different starting point for each restart
-        c_0 = c_initialisation(X, w1, w2, K, K_tilde, eta_k_tilde, s)
+        c_0 = c_initialisation(X, w_noise, s, noise, K_tilde,K_prime, N, eta_k_tilde, coeff_c_prime) 
 
         # Run CAVI
-        elbo, a_t, c_t, m_t, b_t, v_t, C_t = cavi_alg(
-            X, c_0,
-            alpha,
-            beta_k_tilde, eta_k_tilde, nu_k_tilde_prime, psi_k_tilde_prime, Lambda_test,
-            n_iterations=100, tol=1e-3, seed=None
-        )
+        elbo, a_t, c_t, m_t, b_t, v_t, C_t, elbo_history = cavi_alg(X, c_0, alpha, 
+                                                        beta_k_tilde, eta_k_tilde, nu_k_tilde_prime, psi_k_tilde_prime, 
+                                                        kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
+                                                        Lambda,
+                                                        K_tilde, K_prime, D, N1, N2,
+                                                        n_iterations=1000, tol=1e-3, seed=None)
+
         print(elbo)
-        f.write(f"  Final ELBO: {elbo:.2f}\n")
+        f.write(f" Final ELBO: {elbo:.2f}\n")
 
         # Save best results overall
         if elbo > best_elbo:
             best_elbo = elbo
+            best_elbo_history = elbo_history
             a_best, c_best, m_best = a_t, c_t, m_t
             b_best, v_best, C_best = b_t, v_t, C_t
             elbos_best = elbo
-            best_weights_and_s = (w1, w2, s)
+            best_weights_and_s_and_noise_and_coeff = (w_noise, s, noise, coeff_c_prime)
             f.write("  --> New best so far!\n")
 
     # Final summary
     f.write('\nSummary of best run:\n')
     f.write(f"  Best ELBO: {best_elbo:.2f}\n")
-    f.write(f"  Best parameters: weight_dis={best_weights_and_s[0]:.4f}, weight_noise={best_weights_and_s[1]:.4f}, s={best_weights_and_s[2]:.4f}\n")
+    f.write(f"  Best parameters: weight={best_weights_and_s_and_noise_and_coeff[0]:.4f}, s={best_weights_and_s_and_noise_and_coeff[1]:.4f}, noise = {best_weights_and_s_and_noise_and_coeff[2]:.4f}, coef = {best_weights_and_s_and_noise_and_coeff[3]:.4f} \n")
     f.write('='*60 + '\n\n')
 
+print("Best ELBO:", best_elbo)
+print("Best weight noise and s and coeff", best_weights_and_s_and_noise_and_coeff)
+
+# %%
+#Plot the ELBO history
+plt.figure(figsize=(8,5))
+plt.plot(range(len(best_elbo_history)), best_elbo_history, marker='o')
+plt.xlabel('Iteration')
+plt.ylabel('ELBO value')
+plt.title('ELBO Convergence over Iterations')
+plt.grid(True)
+plt.show()
+
+
+# %% [markdown]
+# # Plot the result
 
 # %%
 %run plot_image.ipynb
@@ -353,153 +402,37 @@ class_color_dict = {
     'Gorse scrub': '#80b1d3'                 # soft blue
 }
 
-
-
-plot_map_with_legend(c_best, classes, class_color_dict, Y_tilde, target_variable_name, X)
-
 # %%
-np.random.seed(42)
-weight_dist = 10
-weight_noise = 0
-s = 0.2
-c_0 = c_initialisation(X, weight_dist, weight_noise, K, K_tilde, eta_k_tilde, s)
-
-# %%
-plot_map_with_legend(c_0, classes, class_color_dict, Y_tilde, target_variable_name, X)
-
-# %% [markdown]
-# Check with different starting points for c_0
-
-# %%
-''' Test which weight we should include for the c_initialisation and SAVE in the notes_Glensaugh.txt file '''
-
-with open('/Users/nguyenbaokhanh/Library/CloudStorage/OneDrive-UniversityofEdinburgh/POTTERS/notes_Glensaugh.txt', 'a') as f:    #the function with does open and close automatically
-    f.write('\n' + '='*60 + '\n')
-    f.write('Weight search for the c_initialisation:\n\n')
-
-    np.random.seed(42)
-    weight_dis = [1, 5, 10]
-    weight_noise = [1, 5, 10]
-    best_elbo = -np.inf
-
-    a_best = c_best = m_best = b_best = v_best = C_best = elbos_best = None
-
-    for w1 in weight_dis:
-        for w2 in weight_noise:
-            f.write(f"\nTesting [weight_dis = {w1}, weight_noise = {w2}]\n")
-            print(f"Testing [weight_dis = {w1}, weight_noise = {w2}]")
-
-            # Generate initial responsibilities
-            c_0 = c_initialisation(X, w1, w2, K, K_tilde, eta_k_tilde)
-
-            # Run CAVI
-            elbo, a_t, c_t, m_t, b_t, v_t, C_t, elbos = cavi_alg(
-                X, c_0,
-                alpha,
-                beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, Lambda_scaled,
-                n_iterations=30, n_restarts=2, tol=1e-6, seed=None
-            )
-
-            f.write(f"  Final ELBO: {elbo:.2f}\n")
-
-            # Save best results
-            if elbo > best_elbo:
-                best_elbo = elbo
-                a_best, c_best, m_best = a_t, c_t, m_t
-                b_best, v_best, C_best = b_t, v_t, C_t
-                elbos_best = elbos
-                best_weights = (w1, w2)
-                f.write("  <-- Best so far\n")
-
-    # Final summary
-    f.write('\nOverall:\n')
-    f.write(f"  Best ELBO: {best_elbo:.2f}\n")
-    f.write(f"  Best weights: weight_dis = {best_weights[0]}, weight_noise = {best_weights[1]}\n")
-    f.write('='*60 + '\n\n')  #write = 60 times and \n is a space 
-
-
-# %%
-from datetime import datetime
-print(datetime.now().time())
-
-import os
-os.system('say "done"')
+plot_map_with_legend(c_best, classes, class_color_dict, Y_tilde, target_variable_name,K, X)
 
 # %% [markdown]
 # # Check using Package
 
 # %% [markdown]
-# # K-Means
-
-# %%
-from sklearn.cluster import KMeans
-
-kmeans = KMeans(n_clusters=K, random_state=0)
-labels = kmeans.fit_predict(X)
-centroids = kmeans.cluster_centers_
-
-print(centroids)
-
-# %%
-D = X.shape[1]
-S_k = np.zeros((K, D, D))
-x_bar = np.zeros((K, D))
-
-for k in range(K):
-    X_k = X[labels == k]
-    if X_k.shape[0] > 0:
-        x_bar[k] = X_k.mean(axis=0)
-        diff = X_k - x_bar[k]
-        S_k[k] = (diff.T @ diff) / X_k.shape[0]
-    else:
-        # If empty cluster, assign identity covariance
-        x_bar[k] = np.zeros(D)
-        S_k[k] = np.eye(D)
-
-# %%
-psi = np.zeros((K,D,D))
-for k in range(K):
-    psi[k] = S_k[k] * (nu_0_tilde[k] - D- 1)
-
-print(psi)
-
-# %%
-kmeans_image = labels.reshape(N1,N2)
-
-plt.figure(figsize=(6, 6))
-plt.imshow(kmeans_image, cmap='tab10')  # tab10 for up to 10 classes
-plt.title("K-Means Clustered Image")
-plt.axis('off')
-plt.colorbar(label='Cluster ID')
-plt.tight_layout()
-plt.show()
-
-# %% [markdown]
 # # BayesianGaussianMixture
 
 # %%
-from sklearn.mixture import BayesianGaussianMixture
+# from sklearn.mixture import BayesianGaussianMixture
 
-# %%
-# Create the model
-bgmm = BayesianGaussianMixture(
-    n_components=7,              # max number of components
-    covariance_type='full',       # or 'tied', 'diag', 'spherical'
-    weight_concentration_prior_type='dirichlet_process',  # nonparametric Bayesian prior
-    max_iter=1000,
-    random_state=42
-)
+# # Create the model
+# bgmm = BayesianGaussianMixture(
+#     n_components=7,              # max number of components
+#     covariance_type='full',       # or 'tied', 'diag', 'spherical'
+#     weight_concentration_prior_type='dirichlet_process',  # nonparametric Bayesian prior
+#     max_iter=1000,
+#     random_state=42
+# )
 
-# Fit the model to your data
-bgmm.fit(X)
+# # Fit the model to your data
+# bgmm.fit(X)
 
-# Predict the cluster assignments
-labels = bgmm.predict(X)
+# # Predict the cluster assignments
+# labels = bgmm.predict(X)
 
-# Get responsibilities (posterior probabilities)
-responsibilities = bgmm.predict_proba(X)
+# # Get responsibilities (posterior probabilities)
+# responsibilities = bgmm.predict_proba(X)
 
 
-# %%
-plot_map(X, responsibilities, N1, N2)
+# plot_map(X, responsibilities, N1, N2)
+
 

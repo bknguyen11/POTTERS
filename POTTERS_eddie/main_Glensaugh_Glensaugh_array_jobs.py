@@ -12,10 +12,15 @@ import cartopy.crs as ccrs
 from odc.algo import to_rgba
 import matplotlib.pyplot as plt 
 import matplotlib.patches as mpatches
+from scipy.optimize import minimize
+from numba import njit
 import pandas as pd
 import joblib
 from joblib import Parallel, delayed 
 import os
+
+np.set_printoptions(precision=4, suppress=True)  #Set correct to 4 decimals
+np.set_printoptions(threshold=20) #show 20 elements of a vector
 
 # %% [markdown]
 # ## Initialisation of global parameters for Sentinel imagery
@@ -51,8 +56,6 @@ label_file_name_pretrain = "Glensaugh_UKHAB_ReclassYoungWoodland.gpkg"
 ''' Specifiy the name of the target variable, which contains the classes in the file specified above. '''
 target_variable_name = 'UKHAB_L4_Name'
 
-print("Done")
-
 # %% [markdown]
 # Run the Pretraining files and preprocess the sentinel images
 
@@ -80,8 +83,6 @@ class_color_dict_Glensaugh = {
     'Gorse scrub': '#80b1d3'                 # soft blue
 }
 
-print("Done")
-
 # %%
 X_tilde, coords_tilde, Y_tilde, classes, K_tilde, data_tilde = get_labelled_pretraining_data(stac_client,
                                                                                             collection, 
@@ -93,55 +94,7 @@ X_tilde, coords_tilde, Y_tilde, classes, K_tilde, data_tilde = get_labelled_pret
                                                                                             target_variable_name,
                                                                                             )
 
-print("Done")
-print('K_tilde'+str(K_tilde))
-# %%
-# data, img_composite = pretraining_satellite_image_data(stac_client, 
-#                            collection, 
-#                            bbox_pretrain, 
-#                            filters, 
-#                            pretrain_months, 
-#                            selected_bands)
-# #Plot the labelled image
-# plot_labels_on_satellite(img_composite, data, data_tilde, target_variable_name, class_color_dict_Glensaugh)
-
-# %%
-''' Do PCA '''
-from sklearn.decomposition import PCA
-from matplotlib.lines import Line2D
-
-#Convert the Y_tilde to array 
-labels = Y_tilde.iloc[:, 0].values
-#Convert string to numeric values 
-class_to_num = {cls_name: i for i, cls_name in enumerate(classes)}
-numeric_labels = np.array([class_to_num[label] for label in labels])
-
-# Step 1: Fit PCA to reduce to 2D
-pca = PCA(n_components=2)
-X_pca = pca.fit_transform(X_tilde)
-
-# Step 2: Plot
-plt.figure(figsize=(10,6))
-scatter = plt.scatter(X_pca[:,0], X_pca[:,1], c=numeric_labels, cmap='tab20', s=50, alpha=0.7)
-plt.xlabel('PCA 1')
-plt.ylabel('PCA 2')
-plt.title('PCA of X_tilde colored by clusters')
-plt.colorbar(scatter, label='Cluster label')
-plt.grid(True)
-
-handles = [Line2D([0], [0], marker='o', color='w', markerfacecolor=plt.cm.tab20(i / len(classes)), markersize=8)
-           for i in range(len(classes))]
-plt.legend(handles, classes, title='Cluster', loc='center left', bbox_to_anchor=(1.2, 0.5))
-plt.tight_layout()
-
-plt.show()
-
-# %% [markdown]
-# We would expect an image made of a full grid, however, some pixels may not be observed due to removal by the cloud cover algorithm. This may impact the estimation of Lambda below, so we check the values here:
-
-# %%
-N1_tilde, N2_tilde = np.array(coords_tilde).max(axis=0)  #N1 is x-axis, N2 is y-axis
-print(N1_tilde, N2_tilde)
+print("Done getting pretraining image")
 
 # %%
 N1_tilde, N2_tilde = np.array(coords_tilde).max(axis=0)
@@ -154,19 +107,36 @@ print('Observed number of labelled data points:',len(Y_tilde))
 # %%
 from prior_estimations import *
 
-# %%
-'''Define initialisations'''
-K = K_tilde
+K_prime = 5
+K = K_tilde + K_prime
 D = X_tilde.shape[1]
-alpha = 1/K*np.ones(K) 
-zeta= 1e3
-eta_0_tilde = 0.05*np.ones((K,D))
-kappa_0_tilde = 1e-3*np.ones(K)    #should be small 
-nu_0_tilde = (D+1)*np.ones(K)
-psi_0_tilde = np.zeros((K,D,D))
+N_tilde = N1_tilde *N2_tilde
+# '''alpha with new clusters'''
+alpha = np.zeros(K)
 for k in range(K):
-    for d in range(D):
-        psi_0_tilde[k,d,d]=0.01
+    if k < K_tilde:
+        alpha[k] = 1   # 1
+    else:
+        alpha[k] = 0.00001  #or 1/K
+
+zeta = 1e3 #or 1e2,..
+eta_0_tilde = mean_matrix
+# eta_0_tilde = 0.07*np.ones((K_tilde,D))
+kappa_0_tilde = 1e-3*np.ones(K_tilde)    #should be small 
+nu_0_tilde = (D+2)*np.ones(K_tilde)
+# psi_0_tilde = np.zeros((K_tilde,D,D))
+# for k in range(K_tilde):
+#     psi_0_tilde[k] = 0.2*np.eye(D)
+psi_0_tilde = cov_matrices 
+    
+# ''' Define prior for new clusters '''
+# ''' ------------------------------ '''
+eta_0_prime = 0.07*np.ones((K_prime,D))
+kappa_0 = 1e-3*np.ones(K_prime)   #should be small 
+nu_0_prime = (D+2)*np.ones(K_prime)
+psi_0_prime = np.zeros((K_prime,D,D))
+for k in range(K_prime):
+    psi_0_prime[k] = 0.001*np.eye(D)   #shoudn't be too small.
 
 
 # %%
@@ -180,21 +150,23 @@ eta_k_tilde, kappa_k_tilde, nu_k_tilde, psi_k_tilde, beta_k_tilde= pretrain_prio
 nu_k_tilde_prime = (zeta*nu_k_tilde + D + 1)/(zeta +1)
 psi_k_tilde_prime = zeta/(zeta+1)*psi_k_tilde
 
-# %%
-# k=8
-# print(X_tilde.loc[Y_tilde[target_variable_name]==classes[k]])
-# np.shape(X)
-# np.shape(X_tilde)
-# np.cov(X.loc[Y_tilde[target_variable_name]==classes[k]].T)
-# print(Y_tilde.loc[Y_tilde[target_variable_name]==classes[k]])
+# %% [markdown]
+# Without Lambda
 
 # %%
-Lambda_test = 0* np.eye(K_tilde)
+Lambda_test_tilde = 0 * np.eye(K_tilde,K_tilde)
+Lambda_test_prime = 0 * np.eye(K_prime, K_prime)
+
+# Lambda_test = 0* np.eye((K_tilde,K_tilde))
+
+# %% [markdown]
+# Lambda estimated from Pseudolikelihood Estimation
 
 # %%
 load_Lambda = False
-Lambda_name = 'Lambda_Glensaugh_newPotts.npy'
+Lambda_name = 'Lambda_Glensaugh.npy'
 
+# %%
 if load_Lambda:
     try:
         Lambda = np.load(Lambda_name)
@@ -204,24 +176,39 @@ if load_Lambda:
 else:
     print('Recalcaulating Lambda!')
     with open('notes_Glensaugh_Glensaugh.txt', 'a') as f:
+        lower_bound, upper_bound = -1,0
+        
         f.write('\n' + '='*60 + '\n')
-        f.write('Lambda estimation with different starting points \n\n')
+        f.write(f'Lambda estimation with different starting points with {lower_bound} and {upper_bound}\n\n')
     
-        Lambda_init = 0.05*np.ones((K, K))   
+        Lambda_init = -0.5*np.ones((K_tilde, K_tilde))   
         np.fill_diagonal(Lambda_init, 0)
         
-        Lambda = pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, n_init = 1000, maxiter = 100)
+        #Lambda for old clusters
+        Lambda_est = pretrain_Lambda_est(coords_tilde, Y_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, lower_bound, upper_bound, n_init = 1, maxiter = 100)
+        #Estimate the fixed Lambda
+        Lambda_fixed = pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_name, Lambda_name, lower_bound, upper_bound, n_init = 10, maxiter = 100)
+        #Combine Lambda
+        Lambda = np.zeros((K,K))
+        Lambda[:K_tilde, :K_tilde] = Lambda_est
+        Lambda[:K_tilde, K_tilde:] = Lambda_fixed  #2nd block 
+        Lambda[K_tilde:, :K_tilde] = Lambda_fixed  #3rd block
+        Lambda[K_tilde:, K_tilde:] = Lambda_fixed  #4th block
+        np.fill_diagonal(Lambda, 0)
         
         f.write("\n Done! Print Lambda to check the optimal value now \n")
         f.write(f" Optimal Lambda:\n{Lambda}\n")
 
+np.save("Lambda_Glensaugh.npy", Lambda)
+
+
 # %% [markdown]
-# ## Training data
+# ## Target data
 # 
 # ### Preprocess the satellite images in the test area
 
 # %%
-from train_image_processing import * 
+from train_image_processing import *
 
 # %%
 ''' Load the test data '''
@@ -236,37 +223,47 @@ X, N1, N2 = test_parameters(stac_client,
                            filters, 
                            test_months, 
                            selected_bands)
-
-
-print("Start running algorithm")
+N = N1 * N2 
 
 # %%
-from c_initialisation import * 
+from POTTERS_eddie.c_initialisation import *
+
+from new_clusters_CAVI_alg import *
 
 # %%
-from CAVI_alg import *
+''' Initialisation for new clusters' parameters '''
+
+eta_0_prime = 0.05*np.ones((K_prime,D))
+b_0_prime = 1e-3*np.ones(K - K_tilde)  #should be similar to kappa 
+nu_0_prime = (D+2)*np.ones(K_prime)
+psi_0_prime = np.zeros((K_prime,D,D))
+for k in range(K_prime):
+    psi_0_prime[k] = np.eye(D)
 
 # %%
 ''' Run CAVI with different starting points '''
 #Define link to saved file 
 task_id = int(os.environ.get('SGE_TASK_ID', 1))
-note_file = f'notes_Glensaugh_Glensaugh_{task_id}.tex'
+note_file = f'new_clusters_notes_Glensaugh_Glensaugh_{task_id}.tex'
 c_best_file = f'c_best_Glensaugh_Glensaugh_{task_id}.npy'
 
-# Run for 1 restart
-def run_single_restart(seed):
-    np.random.seed(seed)
-    w1 = 1
-    w2 = np.random.uniform(1,3)
-    s = np.random.uniform(0.1, 0.3)
 
-    c_0 = c_initialisation(X, w1, w2, K, K_tilde, eta_k_tilde, s)
-    elbo, a_t, c_t, m_t, b_t, v_t, C_t = cavi_alg(
-        X, c_0,
-        alpha,
-        beta_k_tilde, eta_k_tilde, nu_k_tilde_prime, psi_k_tilde_prime, Lambda_test,
-        n_iterations=100, tol=1e-3, seed=None)
-    return elbo, a_t, c_t, m_t, b_t, v_t, C_t, (w1, w2, s)
+def run_single_restart(seed):
+    w_noise = np.random.uniform(0.25,1)
+    s = np.random.uniform(0.01, 0.1)       #try to set small 
+    noise = np.random.uniform(5,20)
+    coeff_c_prime = np.random.uniform(4,5)
+
+    c_0 = c_initialisation(X, w_noise, s, noise, K_tilde,K_prime, N, eta_k_tilde, coeff_c_prime) 
+
+    # Run CAVI
+    elbo, a_t, c_t, m_t, b_t, v_t, C_t, elbo_history = cavi_alg(X, c_0, alpha, 
+                                                    beta_k_tilde, eta_k_tilde, nu_k_tilde_prime, psi_k_tilde_prime, 
+                                                    kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
+                                                    Lambda,
+                                                    K_tilde, K_prime, D, N1, N2,
+                                                    n_iterations=1000, tol=1e-2, seed=None)
+    return elbo, a_t, c_t, m_t, b_t, v_t, C_t, (w_noise, s, noise, coeff_c_prime), elbo_history
 
 # Run Parallel for n_restarts
 n_restarts = 10   #number of restart per 1 job (If we do 10 jobs, then we have 5x10 = 50 starting points)
@@ -295,33 +292,3 @@ with open(note_file, 'a') as f:
 
 np.save(c_best_file, c_best)
 print(f"[Task {task_id}] Saved c_best to {c_best_file}")
-
-
-# %%
-from plot_image import *
-
-# %%
-class_color_dict = {
-    'Native pine woodlands': '#1b9e77',      # deep green
-    'Upland acid grassland': '#d95f02',      # burnt orange
-    'Upland heathland': '#7570b3',           # muted purple
-    'Eutrophic standing waters': '#1f78b4',  # teal
-    'Aquatic marginal vegetation': '#fc8d62', # coral orange
-    'Other coniferous woodland': '#8da0cb',  # soft blue-purple
-    'Upland birchwoods': '#e78ac3',          # pink
-    'Bracken': '#a6d854',                    # light green
-    'Inland Rock Outcrop and Scree Habitats': '#ffd92f', # bright yellow
-    'Willow scrub': '#e5c494',               # beige
-    'Other woodland; mixed': '#b3b3b3',      # gray
-    'Wet woodland': '#66c2a5',               # teal (same tone as water)
-    'Blanket Bog': '#fc8d62',                # coral orange
-    'Modified Grassland': '#8dd3c7',         # aqua
-    'Other broadleaved woodland': '#bebada', # light lilac
-    'Other neutral grassland': '#fb8072',    # salmon 
-    'Gorse scrub': '#80b1d3'                 # soft blue
-}
-
-
-
-plot_map_with_legend(c_t, classes, class_color_dict, Y_tilde, target_variable_name, X)
-

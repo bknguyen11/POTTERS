@@ -258,7 +258,7 @@ N = N1 * N2
 
 # %%
 # %run c_initialisation.ipynb 
-from new_clusters_c_initialisation import *
+from POTTERS_eddie.c_initialisation import *
 
 # %%
 # %run CAVI_alg_new_Potts.ipynb 
