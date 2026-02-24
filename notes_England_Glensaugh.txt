@@ -4512,3 +4512,11 @@ Summary of best run:
   Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
 ============================================================
 
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737

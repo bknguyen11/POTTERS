@@ -4676,3 +4676,19 @@ Summary of best run:
   Best parameters: weight=0.0250, s=0.2951, noise = 0.0160, coef = 3.3946 
 ============================================================
 
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0250, s=0.2951, coeff_c_prime =3.3946
+ Final ELBO: -17343621.40
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: -17343621.40
+  Best parameters: weight=0.0250, s=0.2951, noise = 0.0160, coef = 3.3946 
+============================================================
+
