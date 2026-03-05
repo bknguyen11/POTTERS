@@ -5070,3 +5070,607 @@ Summary of best run:
   Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
 ============================================================
 
+
+============================================================
+Lambda estimation with different starting points with -inf and 0
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 0.     -0.2329 -0.2483 ... -0.0825 -0.0277 -0.0094]
+ [-0.6378  0.     -0.2457 ... -0.0838 -0.0827 -0.0094]
+ [-0.2867  0.      0.     ...  0.      0.     -0.0094]
+ ...
+ [-0.7242 -0.179  -0.3938 ...  0.     -0.0816 -0.0094]
+ [-0.6    -0.1566 -0.4253 ... -0.0641  0.     -0.0094]
+ [-0.8983 -0.1599 -0.652  ... -0.0652 -0.0828  0.    ]]
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 33678294.75
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 33678294.75
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 35945982.04
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 35945982.04
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 34227140.22
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 34227140.22
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 36174363.85
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 36174363.85
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Lambda estimation with different starting points with -inf and 0
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 0.     -0.2329 -0.2483 ... -0.0825 -0.0277 -0.0094]
+ [-0.6378  0.     -0.2457 ... -0.0838 -0.0827 -0.0094]
+ [-0.2867  0.      0.     ...  0.      0.     -0.0094]
+ ...
+ [-0.7242 -0.179  -0.3938 ...  0.     -0.0816 -0.0094]
+ [-0.6    -0.1566 -0.4253 ... -0.0641  0.     -0.0094]
+ [-0.8983 -0.1599 -0.652  ... -0.0652 -0.0828  0.    ]]
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+
+============================================================
+Lambda estimation with different starting points with -inf and 0
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 0.     -0.2329 -0.2483 ... -0.0825 -0.0277 -0.0094]
+ [-0.6378  0.     -0.2457 ... -0.0838 -0.0827 -0.0094]
+ [-0.2867  0.      0.     ...  0.      0.     -0.0094]
+ ...
+ [-0.7242 -0.179  -0.3938 ...  0.     -0.0816 -0.0094]
+ [-0.6    -0.1566 -0.4253 ... -0.0641  0.     -0.0094]
+ [-0.8983 -0.1599 -0.652  ... -0.0652 -0.0828  0.    ]]
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 33168810.35
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 33168810.35
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 32602080.69
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 32602080.69
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 35486197.86
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 35486197.86
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 29146611.68
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 29146611.68
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 28795237.15
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 28795237.15
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 33792807.46
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 33792807.46
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 32165741.49
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 32165741.49
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Lambda estimation with different starting points with -inf and 0
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+
+============================================================
+Lambda estimation with different starting points with -inf and 0
+
+
+ Done! Print Lambda to check the optimal value now 
+ Optimal Lambda:
+[[ 0.     -0.2329 -0.2483 ... -0.7253 -0.7253 -0.7253]
+ [-0.6378  0.     -0.2457 ... -0.7253 -0.7253 -0.7253]
+ [-0.2867  0.      0.     ... -0.7253 -0.7253 -0.7253]
+ ...
+ [-0.7253 -0.7253 -0.7253 ...  0.     -0.7253 -0.7253]
+ [-0.7253 -0.7253 -0.7253 ... -0.7253  0.     -0.7253]
+ [-0.7253 -0.7253 -0.7253 ... -0.7253 -0.7253  0.    ]]
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 32585785.29
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 32585785.29
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 37428420.39
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 37428420.39
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 32325540.18
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 32325540.18
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 32325540.18
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 32325540.18
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 32325540.18
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 32325540.18
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 37428420.39
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 37428420.39
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 33649721.17
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 33649721.17
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 34592088.04
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 34592088.04
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 34513769.27
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 34513769.27
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 34151496.64
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 34151496.64
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 34286323.41
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 34286323.41
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 34522709.98
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 34522709.98
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 35266690.86
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 35266690.86
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 35163773.14
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 35163773.14
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 36138245.52
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 36138245.52
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 35833651.32
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 35833651.32
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 35902114.42
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 35902114.42
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 35964387.16
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 35964387.16
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
+
+============================================================
+Running CAVI with random starting points each iteration
+
+
+--- Restart 1 of 1 ---
+  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median
+  Random parameters: weight=0.0440, s=0.2480, coeff_c_prime =2.5737
+ Final ELBO: 35835702.03
+  --> New best so far!
+
+Summary of best run:
+  Best ELBO: 35835702.03
+  Best parameters: weight=0.0440, s=0.2480, noise = 0.1679, coef = 2.5737 
+============================================================
+
