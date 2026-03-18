@@ -51,6 +51,7 @@ def gammaln_nr(z):
 ''' Define useful functions '''
 #Define E(ln\pi) 
 # @nb.njit
+
 # expectation_log_pi_k = np.zeros(K)
 # for k in range(K):
 #     if k < K_tilde:
@@ -234,7 +235,7 @@ def common_terms(X, c, K_tilde, K_prime):
 ''' Update parameters '''
 #Update parameters c_ik 
 # @nb.njit
-def update_c(X, M_term, pi_k, m_0, b_0, v_0, C_0, K_tilde, K_prime):
+def update_c(X, pi_k, M_term, m_0, b_0, v_0, C_0, K_tilde, K_prime):
     K = K_tilde + K_prime
     D = m_0.shape[1]
     N = X.shape[0]
@@ -247,7 +248,7 @@ def update_c(X, M_term, pi_k, m_0, b_0, v_0, C_0, K_tilde, K_prime):
         log_c_t[:,k] = -1/2* expect_log_det_Sigma[k] + (
                 -1/2 * expect_difference[:,k]
                 - D/2 * np.log(2*np.pi)
-                # + expect_log_pi_k[k]
+                #+ expect_log_pi_k[k]
                 + M_term[:,k])
     log_sum = logsumexp(log_c_t, axis=1, keepdims=True)  #take exponential, then sum, then log
     log_c_t -= log_sum   #c'_ik = exp(log_c_t - log_sum)
@@ -304,6 +305,88 @@ def update_Sigma(N_k,  x_bar, S_k,
 '''End define update functions '''
 
 # %%
+# ''' Calculate the ELBO for each clusters'''
+# # @nb.njit
+# def compute_elbo(beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde,
+#                  kappa_0, eta_0_prime, nu_0_prime, psi_0_prime, 
+#                  m_t, c_t,
+#                  v_t, C_t, b_t,
+#                  expect_log_pi_k,
+#                  N_k, x_bar, S_k, M_elbo,
+#                  K_prime, K_tilde):
+#     K = K_prime + K_tilde
+#     D = m_t.shape[1]
+#     C_t_inv = np.linalg.inv(C_t)
+#     #Some common functions
+#     expect_log_det_Sigma= expectation_log_det_Sigma(v_t, C_t, K_tilde, K_prime) 
+#     elbo_k = np.zeros(K)
+    
+#     #TERM 1: E(p(x|z,pi,mu,Sigma) 
+#     for k in range(K):
+#         diff = x_bar[k] - m_t[k,:]   
+#         elbo_k[k] += 0.5 * (
+#             N_k[k] * (-D*np.log(2*np.pi)
+#                       - expect_log_det_Sigma[k]
+#                       - D/b_t[k]
+#                       - v_t[k] * (diff.T @ C_t_inv[k] @ diff)
+#                       - v_t[k] * np.trace(S_k[k] @ C_t_inv[k]))
+#         )
+#     # print("term1",term1)
+
+#     #TERM 2: E(p(z|pi))  
+#     for k in range(K):
+#         elbo_k[k] += np.sum(c_t[:, k] * expect_log_pi_k[k])
+    
+#     #TERM 4: E(p(mu, Sigma))
+#     for k in range(K_tilde):
+#         trace_term = v_t[k] * np.trace(np.dot(psi_k_tilde[k], C_t_inv[k]))
+#         diff = m_t[k,:] - eta_k_tilde[k,:]
+#         quadratic_term_term4 = beta_k_tilde[k] * v_t[k] * np.dot(diff.T, np.dot(C_t_inv[k], diff))
+#         B_term = log_B(psi_k_tilde[k], nu_k_tilde[k])
+        
+#         elbo_k[k] += (
+#             -1/2 * (nu_k_tilde[k] + D + 2 )* expect_log_det_Sigma[k] 
+#             - 1/2 * trace_term
+#             + D/2*np.log(beta_k_tilde[k]/ (2* np.pi))
+#             - 1/2 *quadratic_term_term4 
+#             - D* beta_k_tilde[k]/ (2*b_t[k])  
+#             + B_term  
+#         )
+    
+#     for k in range(K_tilde, K):
+#         trace_term = v_t[k] * np.trace(np.dot(psi_0_prime[k-K_tilde], C_t_inv[k]))
+#         diff = m_t[k,:] - eta_0_prime[k-K_tilde,:]
+#         quadratic_term_term4 = kappa_0[k-K_tilde]* v_t[k] * np.dot(diff.T, np.dot(C_t_inv[k], diff))
+#         B_term = log_B(psi_0_prime[k-K_tilde], nu_0_prime[k-K_tilde])
+        
+#         elbo_k[k] += (
+#             -1/2 * (nu_0_prime[k-K_tilde] + D + 2 )* expect_log_det_Sigma[k] 
+#             - 1/2 * trace_term
+#             + D/2*np.log(kappa_0[k-K_tilde]/ (2* np.pi))
+#             - 1/2 *quadratic_term_term4 
+#             - D* kappa_0[k-K_tilde]/ (2*b_t[k])  
+#             + B_term  
+#         )
+    
+#     #TERM 5: E(q(z))
+#     term5_k = np.sum(
+#         np.where(c_t > 0, c_t * np.log(c_t), 0.0),axis=0)
+#     elbo_k -= term5_k
+
+
+#     #TERM 7: E(q(mu, Sigma))
+#     for k in range(K):
+#         elbo_k[k] -= (
+#             H(v_t[k], C_t[k], D, expect_log_det_Sigma[k]) 
+#             - 0.5 * expect_log_det_Sigma[k]
+#             + D/2 * np.log(b_t[k]/2*np.pi)
+#             - D/2 
+#             )
+#     elbo = np.sum(elbo_k)
+#     return elbo_k, elbo
+# ''' End calculating ELBO '''
+
+# %%
 ''' Calculate the ELBO '''
 # @nb.njit
 def compute_elbo(beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde,
@@ -355,6 +438,7 @@ def compute_elbo(beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde,
             - D* beta_k_tilde[k]/ (2*b_t[k])  
             + B_term  
         )
+    #new clusters
     for k in range(K_tilde, K):
         trace_term = v_t[k] * np.trace(np.dot(psi_0_prime[k-K_tilde], C_t_inv[k]))
         diff = m_t[k,:] - eta_0_prime[k-K_tilde,:]
@@ -398,7 +482,7 @@ def compute_elbo(beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde,
 
 # %%
 """Run CAVI multiple times with random initialisation and return best ELBO and parameters."""
-def cavi_alg(X, c_0, pi,
+def cavi_alg(X, c_0, pi_k,
              beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde, #Initialisation for old clusters
              kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,    #Initialisation for new clusters 
              Lambda,
@@ -425,7 +509,7 @@ def cavi_alg(X, c_0, pi,
     
     ''' CAVI step 1'''
     cluster_assignments_0 = np.argmax(c_0, axis=1)
-    print("Cluster assignment (before updated)", cluster_assignments_0)
+    # print("Cluster assignment (before updated)", cluster_assignments_0)
 
     N_k_t, x_bar_t, S_k_t  = common_terms(X, c_0, K_tilde, K_prime)
     print("N_k",N_k_t)
@@ -446,9 +530,9 @@ def cavi_alg(X, c_0, pi,
     ''' CAVI Loops'''
     for iteration in range(n_iterations): 
         M_term = M_under_expectation(c_0, Lambda, N1, N2, K)
-        c_t = update_c(X, M_term, m_t, b_t, v_t, C_t,K_tilde, K_prime)
+        c_t = update_c(X, pi_k, M_term, m_t, b_t, v_t, C_t,K_tilde, K_prime)
         cluster_assignments = np.argmax(c_t, axis=1)
-        print("cluster assignment", cluster_assignments)
+        # print("cluster assignment", cluster_assignments)
         
         N_k_t, x_bar_t, S_k_t  = common_terms(X, c_t, K_tilde, K_prime)
         print("N_k",N_k_t)
@@ -469,7 +553,7 @@ def cavi_alg(X, c_0, pi,
                                     K_tilde, K_prime)
 
         ''' ELBO Calculation'''
-        expect_log_pi_k = np.log(pi)
+        expect_log_pi_k = np.log(pi_k)
         M_elbo = M_under_expectation_elbo(c_t, Lambda, N1, N2, K_tilde, K_prime)  
         elbo = compute_elbo(beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde,
                  kappa_0, eta_0_prime, nu_0_prime, psi_0_prime, 
@@ -489,7 +573,7 @@ def cavi_alg(X, c_0, pi,
         # Update
         c_0 = c_t.copy() 
         prev_elbo = elbo
-        print("ELBO value is",elbo)        
+        print("ELBO value is",elbo)       
         
     #     ''' Track best run '''
     #     if elbo > best_elbo:
@@ -500,5 +584,6 @@ def cavi_alg(X, c_0, pi,
     # print(f"Best ELBO across {n_iterations} restarts: {best_elbo:,.4f}")
 
     return elbo, c_t, m_t, b_t, v_t, C_t, elbo_history
+
 
 
