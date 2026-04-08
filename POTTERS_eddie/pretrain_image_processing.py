@@ -9,7 +9,7 @@
 # - `plot_labels_on_satellite` returns the labelled map on the satellite image
 
 # %%
-from pystac_client import Client
+from pystac.client import Client
 from odc.stac import load, configure_rio
 import xarray as xr
 import rioxarray
@@ -116,8 +116,8 @@ def get_labelled_pretraining_data(stac_client,
     df_reprojected.plot(color=colors)
     # df_reprojected.plot(column = target_variable_name) # PLOT: if you want to see the polygons
     
-    # classes = list(set(df_reprojected[target_variable_name]))
-    classes = df_reprojected[target_variable_name].dropna().unique().tolist()
+    classes = list(set(df_reprojected[target_variable_name]))
+    # classes = sorted(list(set(df_reprojected[target_variable_name])))
     print('\nClasses existing in labelled data: ',classes)
     
     # data_pd = dat.to_dataframe().reset_index().dropna()
@@ -127,21 +127,26 @@ def get_labelled_pretraining_data(stac_client,
 
     data_gpd = gpd.GeoDataFrame(data_pd, geometry='coords', crs=df_reprojected.crs)
     
-    
     ''' Perform spatial join to match points and polygons, giving a dataframe with labelled coordinates '''
     data_tilde = gpd.tools.sjoin(data_gpd, df_reprojected, predicate="intersects", how='inner')   #first choice: predicate = "within"
+    ''' ################## '''
+    data_tilde = data_tilde.drop_duplicates(subset=['x', 'y'], keep='first')  #deduplicate 
+    ''' ################# '''
+    data_tilde = data_tilde.sort_values(by=['x','y']).reset_index(drop=True)
     
     data_tilde = data_tilde.drop(columns=['index_right'])
     # data_tilde = data_tilde.dropna()
 
-    # classes = list(set(data_tilde[target_variable_name]))  
-    classes = df_reprojected[target_variable_name].dropna().unique().tolist()
-    print('\nClasses used are after processing: ',classes)
-    class_to_idx = {cls: i for i, cls in enumerate(classes)}
+    classes_used = list(set(data_tilde[target_variable_name]))  
+    # classes_used = sorted(list(set(data_tilde[target_variable_name])))
+    if "Unclassified" in classes_used:
+        classes_used.remove("Unclassified")
+    print('\nClasses used are after processing: ',classes_used)
+    class_to_idx = {cls: i for i, cls in enumerate(classes_used)}
     print("Mapping:", class_to_idx)
 
-    K=len(classes)
-    if pd.isnull(classes).any():
+    K=len(classes_used)
+    if pd.isnull(classes_used).any():
         K -= 1
 
     # add a plot here
@@ -153,38 +158,30 @@ def get_labelled_pretraining_data(stac_client,
         for i in range(len(selected_bands)-1):
             X_tilde[selected_bands[i]+'_'+str(j)] = data_tilde[selected_bands[i]+'_'+str(j)]
 
+    # coords_tilde = pd.DataFrame([])
+    
+    # distinct_x_values = list(set(data_tilde['x']))  #set() removes duplicates, then list() converts to list
+    # distinct_x_values_sorted = sorted(distinct_x_values)
+    # class_to_index_x = {name: idx for idx, name in enumerate(distinct_x_values_sorted)}  
+    # coords_tilde['x_val'] = data_tilde['x'].map(class_to_index_x)  #replaces value x by applying a mapping to class_to_index
+    
+    # distinct_y_values = list(set(data_tilde['y']))
+    # distinct_y_values_sorted = sorted(distinct_y_values)
+    # class_to_index_y = {name: idx for idx, name in enumerate(distinct_y_values_sorted)}  
+    # coords_tilde['y_val'] = data_tilde['y'].map(class_to_index_y)
+    
     coords_tilde = pd.DataFrame([])
     
-    distinct_x_values = list(set(data_tilde['x']))  #set() removes duplicates, then list() converts to list
-    distinct_x_values_sorted = sorted(distinct_x_values)
-    class_to_index_x = {name: idx for idx, name in enumerate(distinct_x_values_sorted)}  
-    coords_tilde['x_val'] = data_tilde['x'].map(class_to_index_x)  #replaces value x by applying a mapping to class_to_index
+    distinct_x_values_sorted = sorted(list(set(data_pd['x'])))      # Dùng toàn bộ ảnh để tạo mapping nhất quán
+    distinct_y_values_sorted = sorted(list(set(data_pd['y'])))
+    class_to_index_x = {name: idx for idx, name in enumerate(distinct_x_values_sorted)}
+    class_to_index_y = {name: idx for idx, name in enumerate(distinct_y_values_sorted)}
     
-    distinct_y_values = list(set(data_tilde['y']))
-    distinct_y_values_sorted = sorted(distinct_y_values)
-    class_to_index_y = {name: idx for idx, name in enumerate(distinct_y_values_sorted)}  
+    # Map labeled pixels theo index của toàn ảnh
+    coords_tilde['x_val'] = data_tilde['x'].map(class_to_index_x)
     coords_tilde['y_val'] = data_tilde['y'].map(class_to_index_y)
 
-    # fig, ax = plt.subplots(figsize=(8,8))
-
-    # df_reprojected.plot(
-    #     ax=ax,
-    #     column=target_variable_name,
-    #     categorical=True,
-    #     legend=True
-    # )
-
-    # for idx, row in df_reprojected.iterrows():
-    #     ax.annotate(
-    #         row[target_variable_name],
-    #         xy=(row.geometry.centroid.x, row.geometry.centroid.y),
-    #         fontsize=6
-    #     )
-
-    # plt.show()
-
-    
-    return X_tilde, coords_tilde, Y_tilde, classes, K, data_tilde
+    return X_tilde, coords_tilde, Y_tilde, classes_used, K, data_tilde
 
 # %% [markdown]
 # # 3.
@@ -216,7 +213,7 @@ def plot_labels_on_satellite(img_composite, data, data_tilde, target_variable_na
         if pd.notna(x) and pd.notna(y):
             xi, yi = int(x), int(y)
             if 0 <= yi < H and 0 <= xi < W:
-                overlay[yi, xi, :] = np.array(colors.to_rgb(col)) * 255
+                overlay[yi, xi, :] = np.array(colors.to_rgb(col))
 
     # --- Plot ---
     fig, ax = plt.subplots(figsize=(12, 8))
@@ -234,90 +231,90 @@ def plot_labels_on_satellite(img_composite, data, data_tilde, target_variable_na
 
 
 # %%
-# ''' NOTE: This is the version when we need to cut some part of the satellite image that only in the labelled polygon - version 2'''
+''' NOTE: This is the version when we need to cut some part of the satellite image that only in the labelled polygon - version 2'''
 
-# def get_to_plot_labelled_pretraining_data(stac_client, collection, bbox_Borders, filters, test_months, selected_bands,
-#                                  label_file_name, target_variable_name):
-#     # Import the satellite image
-#     data = pretraining_satellite_image_data(stac_client, collection, bbox_Borders, filters, test_months, selected_bands)
-#     # Flatten satellite data to dataframe
-#     data_pd = data.to_dataframe().reset_index()
-#     # Xóa dòng thiếu dữ liệu theo các band hiện có (bỏ band cuối cùng nếu là thời gian, target,...)
-#     bands_for_check = [b for b in selected_bands if b in data_pd.columns]
-#     data_pd = data_pd.dropna(subset=bands_for_check)
-#     data_pd = data_pd.drop_duplicates(subset=['x','y'])
+def get_to_plot_labelled_pretraining_data(stac_client, collection, bbox_Borders, filters, test_months, selected_bands,
+                                 label_file_name, target_variable_name):
+    # Import the satellite image
+    data = pretraining_satellite_image_data(stac_client, collection, bbox_Borders, filters, test_months, selected_bands)
+    # Flatten satellite data to dataframe
+    data_pd = data.to_dataframe().reset_index()
+    # Xóa dòng thiếu dữ liệu theo các band hiện có (bỏ band cuối cùng nếu là thời gian, target,...)
+    bands_for_check = [b for b in selected_bands if b in data_pd.columns]
+    data_pd = data_pd.dropna(subset=bands_for_check)
+    data_pd = data_pd.drop_duplicates(subset=['x','y'])
     
     
-#     # Import the labeled data (shapefile, geojson...)
-#     df = gpd.read_file(label_file_name)
-#     # Convert to satellite data coordiate system 
-#     try:
-#         df_reprojected = df.to_crs(data.crs)
-#     except Exception:
-#         df_reprojected = df.to_crs(epsg=32630)  
-#     print('\nClasses existing in labelled data: ', sorted(df_reprojected[target_variable_name].unique()))
+    # Import the labeled data (shapefile, geojson...)
+    df = gpd.read_file(label_file_name)
+    # Convert to satellite data coordiate system 
+    try:
+        df_reprojected = df.to_crs(data.crs)
+    except Exception:
+        df_reprojected = df.to_crs(epsg=32630)  
+    print('\nClasses existing in labelled data: ', sorted(df_reprojected[target_variable_name].unique()))
     
     
-#     # Creat 'coords' column 
-#     data_pd['coords'] = data_pd.apply(lambda r: Point(r['x'], r['y']), axis=1)
-#     data_gpd = gpd.GeoDataFrame(data_pd, geometry='coords', crs=df_reprojected.crs)
+    # Creat 'coords' column 
+    data_pd['coords'] = data_pd.apply(lambda r: Point(r['x'], r['y']), axis=1)
+    data_gpd = gpd.GeoDataFrame(data_pd, geometry='coords', crs=df_reprojected.crs)
     
-#     # Spatial join between satellite image vs labeled data
-#     labelled = gpd.sjoin(data_gpd, df_reprojected, predicate="within", how='inner')  #inner -> only take the points also in the labeled data
+    # Spatial join between satellite image vs labeled data
+    labelled = gpd.sjoin(data_gpd, df_reprojected, predicate="within", how='inner')  #inner -> only take the points also in the labeled data
     
-#     # Determine min/max of x,y coordiate that has label to create bounding box
-#     min_x, max_x = labelled['x'].min(), labelled['x'].max()
-#     min_y, max_y = labelled['y'].min(), labelled['y'].max()
+    # Determine min/max of x,y coordiate that has label to create bounding box
+    min_x, max_x = labelled['x'].min(), labelled['x'].max()
+    min_y, max_y = labelled['y'].min(), labelled['y'].max()
     
-#     # List all the satisfied x,y inside the bounding box label
-#     sat_x_vals = np.sort(data_pd['x'].unique())
-#     sat_y_vals = np.sort(data_pd['y'].unique())
+    # List all the satisfied x,y inside the bounding box label
+    sat_x_vals = np.sort(data_pd['x'].unique())
+    sat_y_vals = np.sort(data_pd['y'].unique())
     
-#     x_vals = sat_x_vals[(sat_x_vals >= min_x) & (sat_x_vals <= max_x)]
-#     y_vals = sat_y_vals[(sat_y_vals >= min_y) & (sat_y_vals <= max_y)]
+    x_vals = sat_x_vals[(sat_x_vals >= min_x) & (sat_x_vals <= max_x)]
+    y_vals = sat_y_vals[(sat_y_vals >= min_y) & (sat_y_vals <= max_y)]
     
-#     # Create full grid (x,y) that is inside bounding box
-#     full_grid = pd.DataFrame([(x, y) for x in x_vals for y in y_vals], columns=['x', 'y'])
+    # Create full grid (x,y) that is inside bounding box
+    full_grid = pd.DataFrame([(x, y) for x in x_vals for y in y_vals], columns=['x', 'y'])
     
-#     # Map the coordiate to index 0,1,..,N-1
-#     x_to_idx = {x_val: idx for idx, x_val in enumerate(x_vals)}
-#     y_to_idx = {y_val: idx for idx, y_val in enumerate(y_vals)}
+    # Map the coordiate to index 0,1,..,N-1
+    x_to_idx = {x_val: idx for idx, x_val in enumerate(x_vals)}
+    y_to_idx = {y_val: idx for idx, y_val in enumerate(y_vals)}
     
-#     full_grid['x_val'] = full_grid['x'].map(x_to_idx)
-#     full_grid['y_val'] = full_grid['y'].map(y_to_idx)
+    full_grid['x_val'] = full_grid['x'].map(x_to_idx)
+    full_grid['y_val'] = full_grid['y'].map(y_to_idx)
     
-#     # Combine full grid with label data ( NaN for points have no label) - prepare for creating coords_tilde and Y_tilde
-#     labelled_points = labelled[['x', 'y', target_variable_name]]  #label pixels in the grid with its label
-#     merged = pd.merge(full_grid, labelled_points, on=['x', 'y'], how='left')
-#     merged = merged.drop_duplicates(subset=['x', 'y'])
+    # Combine full grid with label data ( NaN for points have no label) - prepare for creating coords_tilde and Y_tilde
+    labelled_points = labelled[['x', 'y', target_variable_name]]  #label pixels in the grid with its label
+    merged = pd.merge(full_grid, labelled_points, on=['x', 'y'], how='left')
+    merged = merged.drop_duplicates(subset=['x', 'y'])
     
-#     # Create coords_tilde 
-#     coords_tilde = merged[['x_val', 'y_val']]
+    # Create coords_tilde 
+    coords_tilde = merged[['x_val', 'y_val']]
     
-#     # Create Y_tilde (with NaN)
-#     Y_tilde = pd.DataFrame({target_variable_name: merged[target_variable_name]})
+    # Create Y_tilde (with NaN)
+    Y_tilde = pd.DataFrame({target_variable_name: merged[target_variable_name]})
     
-#     # Create X_tilde by filter data_pd containing points inside the bounding box
-#     data_subset = data_pd[(data_pd['x'] >= min_x) & (data_pd['x'] <= max_x) & 
-#                           (data_pd['y'] >= min_y) & (data_pd['y'] <= max_y)]
-#     # Map x,y with x_val, y_val
-#     data_subset['x_val'] = data_subset['x'].map(x_to_idx)
-#     data_subset['y_val'] = data_subset['y'].map(y_to_idx)
+    # Create X_tilde by filter data_pd containing points inside the bounding box
+    data_subset = data_pd[(data_pd['x'] >= min_x) & (data_pd['x'] <= max_x) & 
+                          (data_pd['y'] >= min_y) & (data_pd['y'] <= max_y)]
+    # Map x,y with x_val, y_val
+    data_subset['x_val'] = data_subset['x'].map(x_to_idx)
+    data_subset['y_val'] = data_subset['y'].map(y_to_idx)
     
-#     # Combine satellite image vs full_grid (NaN if missing) -> để chắc chắn đủ dữ liệu 
-#     full_grid_coords = full_grid[['x_val','y_val']]
-#     merged_features = pd.merge(full_grid_coords, data_subset, on=['x_val','y_val'], how='left')
+    # Combine satellite image vs full_grid (NaN if missing) -> để chắc chắn đủ dữ liệu 
+    full_grid_coords = full_grid[['x_val','y_val']]
+    merged_features = pd.merge(full_grid_coords, data_subset, on=['x_val','y_val'], how='left')
     
-#     # Select feature columns needed to put in the X_tilde
-#     feature_cols = [col for col in selected_bands if col in merged_features.columns]
-#     X_tilde = merged_features[feature_cols]
+    # Select feature columns needed to put in the X_tilde
+    feature_cols = [col for col in selected_bands if col in merged_features.columns]
+    X_tilde = merged_features[feature_cols]
     
-#     # Classes after processing
-#     classes = sorted(labelled[target_variable_name].dropna().unique())
-#     print('\nClasses used are after processing: ',classes)
-#     K_tilde = len(classes)
+    # Classes after processing
+    classes = sorted(labelled[target_variable_name].dropna().unique())
+    print('\nClasses used are after processing: ',classes)
+    K_tilde = len(classes)
         
-#     return X_tilde, coords_tilde, Y_tilde, classes, K_tilde
+    return X_tilde, coords_tilde, Y_tilde, classes, K_tilde
 
 
 
