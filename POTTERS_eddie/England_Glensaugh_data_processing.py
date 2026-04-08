@@ -128,7 +128,8 @@ from train_image_processing import *
 # %%
 ''' Load the test data '''
 
-bbox_target = [-2.60, 56.85, -2.50, 56.95]   # Glensaugh
+# bbox_target = [-2.60, 56.85, -2.50, 56.95]   # Glensaugh
+bbox_target = [-2.58, 56.884 , -2.51, 56.928]
 test_months = ['2023-09-01/2023-11-30', '2024-03-01/2024-05-31', '2024-06-01/2024-08-31']
 
 np.random.seed(42)
