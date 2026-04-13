@@ -229,7 +229,7 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, N1_tilde, N2_tilde, K_tilde, Lamb
     for i in range(n_init):
         # off_diag_coeff = np.random.choice(np.arange(-0.2, -0.1, -0.01))
         diag_coeff = 0
-        Lambda_init_non_sym = -1*np.random.rand(K_tilde,K_tilde)
+        Lambda_init_non_sym = -0.1*np.random.rand(K_tilde,K_tilde)
         # np.fill_diagonal(Lambda_init_non_sym, diag_coeff*np.random.rand(K_tilde))  #just need a vector of K-tilde dimension
         np.fill_diagonal(Lambda_init_non_sym, np.zeros(K_tilde))
         
@@ -269,8 +269,8 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, N1_tilde, N2_tilde, K_tilde, Lamb
 # # 3. Estimate fixed Lambda
 
 # %%
-'''Define the Pseudolikelihood with fix lambda'''
-'''---------------------------------------------------------------------------'''
+#'''Define the Pseudolikelihood with fix lambda'''
+#'''---------------------------------------------------------------------------'''
 @njit
 def pseudolikelihood_fixed_Lambda(lambda_val, rho, Z_grid, K_tilde, N1_tilde, N2_tilde):
     log_pl = 0  # total log-pseudolikelihood
@@ -305,6 +305,8 @@ def pseudolikelihood_fixed_Lambda(lambda_val, rho, Z_grid, K_tilde, N1_tilde, N2
             num_score = 0
             for j in neighbors:
                 h = Z_grid[j]
+                if h == K_tilde: #don't consider unlabelled neighbour 
+                    continue
                 if zi != h:
                     num_score += lambda_val
 
@@ -313,6 +315,8 @@ def pseudolikelihood_fixed_Lambda(lambda_val, rho, Z_grid, K_tilde, N1_tilde, N2
             for k in range(K_tilde):
                 for j in neighbors:
                     h = Z_grid[j]
+                    if h == K_tilde: #don't consider unlabelled neighbour 
+                        continue
                     if h != k:
                         den_scores[k] += lambda_val
 
@@ -346,31 +350,41 @@ def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_na
     Z = np.array(Y_tilde[target_variable_name].map(class_to_index),dtype=np.int32)
 
     ''' Create a matrix of size N1_tilde x N2_tilde for fast calculation of neighbours, only needed if gaps in the Sentinel image exist '''
-    coords_tilde = np.array(coords_tilde)
-    N1_tilde, N2_tilde = coords_tilde.max(axis=0)
+    coords_arr = np.array(coords_tilde)
+    N1_tilde, N2_tilde = coords_tilde.max(axis=0) + 1
 
-    if N1_tilde*N2_tilde > len(Z):
-        print('Image not a perfect grid, creating Z_grid to estimate Lambda.')  #not perfect means some pixels are not labelled 
-        Z_grid = K_tilde*np.ones(N1_tilde*N2_tilde,dtype=np.int32)
+    # if N1_tilde*N2_tilde > len(Z):
+    #     print('Image not a perfect grid, creating Z_grid to estimate Lambda.')  #not perfect means some pixels are not labelled 
+    #     Z_grid = K_tilde*np.ones(N1_tilde*N2_tilde,dtype=np.int32)
 
-        Z_and_coords = np.zeros((len(Z),3))
-        Z_and_coords[:,0] = coords_tilde[:,0]
-        Z_and_coords[:,1] = coords_tilde[:,1]
-        Z_and_coords[:,2] = Z
-        Z_and_coords = Z_and_coords[Z_and_coords[:, 0].argsort(kind='mergesort')]
-        Z_and_coords = Z_and_coords[Z_and_coords[:, 1].argsort(kind='mergesort')]
-        l = 0
-        for j in range(N2_tilde):
-            for i in range(N1_tilde):
-                if (i==Z_and_coords[l,0] and j==Z_and_coords[l,1]):
-                    Z_grid[i+j*N2_tilde] = Z_and_coords[l,2]
-                    l+=1
+    #     Z_and_coords = np.zeros((len(Z),3))
+    #     Z_and_coords[:,0] = coords_tilde[:,0]
+    #     Z_and_coords[:,1] = coords_tilde[:,1]
+    #     Z_and_coords[:,2] = Z
+    #     Z_and_coords = Z_and_coords[Z_and_coords[:, 0].argsort(kind='mergesort')]
+    #     Z_and_coords = Z_and_coords[Z_and_coords[:, 1].argsort(kind='mergesort')]
+    #     l = 0
+    #     for j in range(N2_tilde):
+    #         for i in range(N1_tilde):
+    #             if (i==Z_and_coords[l,0] and j==Z_and_coords[l,1]):
+    #                 Z_grid[i+j*N2_tilde] = Z_and_coords[l,2]
+    #                 l+=1
             
-    elif N1_tilde*N2_tilde < len(Z):   
-        print('Error, check Z_grid.')
-        Z_grid = Z
-    else:
-        Z_grid = Z
+    # elif N1_tilde*N2_tilde < len(Z):   
+    #     print('Error, check Z_grid.')
+    #     Z_grid = Z
+    # else:
+    #     Z_grid = Z
+    
+    ''' Create Z_grid with all labelled images '''    
+    Z_grid = K_tilde * np.ones(N1_tilde * N2_tilde, dtype=np.int32)
+    for idx in range(len(Z)):
+        x, y = coords_arr[idx, 0], coords_arr[idx, 1]
+        Z_grid[x + y * N1_tilde] = Z[idx]
+    # ────────────────────────────────────────────
+
+    print(f"Z_grid created: {np.sum(Z_grid != K_tilde)} labeled pixels")
+    ''' '''
     
     print('Preparation done, commencing the optimisation routine to estimate Lambda!')
 
@@ -383,7 +397,7 @@ def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_na
     
     Lambda = minimize(
         lambda lambda_fixed: pseudolikelihood_fixed_Lambda(lambda_fixed[0], rho, Z_grid, K_tilde, N1_tilde, N2_tilde),
-        x0 = [-0.00001],
+        x0 = [-0.1],
         method='L-BFGS-B',
         bounds = [(lower_bound, upper_bound)],
         # method='Nelder-Mead',
