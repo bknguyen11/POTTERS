@@ -16,6 +16,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 import random 
 import time
+from sklearn.preprocessing import MinMaxScaler
 
 np.set_printoptions(precision=4, suppress=True)  #Set correct to 4 decimals
 np.set_printoptions(threshold=20) #show 20 elements of a vector
@@ -112,13 +113,15 @@ X_tilde = np.load("X_tilde.npy")
 coords_tilde = np.load("coords_tilde.npy")
 Y_tilde = np.load("Y_tilde.npy", allow_pickle=True)
 data_tilde = np.load("data_tilde.npy", allow_pickle=True)
-classes = np.load("classes.npy")
-K_tilde = 12
+#classes = np.load("classes.npy")
+classes = np.load('classes.npy', allow_pickle=True).tolist()
+K_tilde = len(classes)
 Y_tilde_df = pd.DataFrame(Y_tilde, columns=["A_pred"])
 
 N1_tilde, N2_tilde = np.array(coords_tilde).max(axis=0)
 print("N1_tilde:", N1_tilde)
 print("N2_tilde:", N2_tilde)
+
 
 # %% [markdown]
 # ## Training data
@@ -161,44 +164,38 @@ print("N2_tilde:", N2_tilde)
 
 X = np.load("X.npy")
 N1 = 1118
-N2 = 617 
+N2 = 617
 N = N1 * N2 
 
 
 # %% [markdown]
 # # PCA 
 
-# %%
-#Combine 2 data sets
-# combined_data = np.concatenate([X_tilde, X], axis=0)
-# print(combined_data.shape)
+#scaler = StandardScaler()
+#scaler = MinMaxScaler()
+#X_tilde_scaled = scaler.fit_transform(X_tilde)
+#X_scaled = scaler.transform(X)
 
-# # %%
-# scaler = StandardScaler()
-# combined_data_scaled = scaler.fit_transform(combined_data)
-# X_tilde_scaled = scaler.fit_transform(X_tilde)
-# X_scaled = scaler.fit_transform(X)
+#pca = PCA(n_components=0.95, svd_solver='full', random_state=42)
+#pca.fit(X_tilde_scaled)
+#X_tilde_pca = pca.transform(X_tilde_scaled)
+#X_pca = pca.transform(X_scaled)
 
-# pca = PCA(n_components=0.95, svd_solver='full', random_state=42)
-# pca.fit(combined_data_scaled)
+#print(X_tilde_pca.shape)
 
-# combined_data_pca = pca.transform(combined_data_scaled)
-# X_tilde_pca = pca.transform(X_tilde_scaled)
-# X_pca = pca.transform(X_scaled)
+#X_tilde_pca_df = pd.DataFrame(X_tilde_pca, columns=[f'PC{i+1}' for i in range(X_tilde_pca.shape[1])])
+#Y_tilde_df = pd.DataFrame(Y_tilde, columns=[target_variable_name])
 
-# print(combined_data_pca.shape)
-# print(X_tilde_pca.shape)
 
-# # %%
-# X_tilde_pca_df = pd.DataFrame(X_tilde_pca, columns=[f'PC{i+1}' for i in range(X_tilde_pca.shape[1])])
-
-combined_data = np.load("combined_data.npy")
 X_tilde_pca = np.load("X_tilde_pca.npy")
 X_pca = np.load("X_pca.npy")
 X_tilde_pca_df = pd.DataFrame(
     X_tilde_pca,
     columns=[f"PC{i+1}" for i in range(X_tilde_pca.shape[1])]
 )
+
+print("PCA pretrain data shape:", X_tilde_pca.shape)
+print("PCA train data shape:", X_pca.shape)
 
 # %% [markdown]
 # # Estimate Prior parameters and Lambda from Pretraining data
@@ -208,7 +205,7 @@ from prior_estimations import *
 
 # %%
 # FOR PCA DATA 
-K_prime = 2
+K_prime = 5
 K = K_tilde + K_prime
 D = X_tilde_pca.shape[1]
 N_tilde = N1_tilde *N2_tilde
@@ -216,14 +213,14 @@ N_tilde = N1_tilde *N2_tilde
 '''Define initialisations for pretrain estimation '''
 '''--------------------------------------------------'''
 mean = X_tilde_pca.mean(axis=0)
-cov = np.cov(X_tilde_pca, rowvar=False)
+cov = np.cov(X_tilde_pca, rowvar=False) 
 
 
 '''Define prior values for old clusters '''
 ''' ------------------------------ '''
 ''' Fix pi_k with new clusters'''
 pi_k = np.zeros(K)
-epsilon = 0.99999999
+epsilon = 0.99999
 for k in range(K):
     if k < K_tilde:
         pi_k[k] = epsilon*(np.sum(Y_tilde == k) / N_tilde) + (1-epsilon)*1/K
@@ -231,7 +228,10 @@ for k in range(K):
         pi_k[k] = (1-epsilon)*1/K
         
 
-zeta = 1e-2 #or 1e2,..
+zeta = 1e2*np.ones(K_tilde)
+#zeta = np.array([1e-1, 1e-1, 1e-1, 1e2, 1e-1, 1e-1, 1e-1, 1e-1, 1e2, 1e-1, 1e-1])
+print(zeta)
+
 eta_0_tilde = np.tile(mean, (K_tilde, 1))
 kappa_0_tilde = 1e-2*np.ones(K_tilde)    #should be small 
 nu_0_tilde = (D+2)*np.ones(K_tilde)
@@ -249,14 +249,19 @@ Y_tilde_df = pd.DataFrame(Y_tilde, columns=["A_pred"])
 
 # %%
 ''' Estimate the prior from pretraining data'''
-eta_k_tilde, kappa_k_tilde, nu_k_tilde, psi_k_tilde, beta_k_tilde= pretrain_prior_est(X_tilde_pca_df, Y_tilde_df, target_variable_name, 
+eta_k_tilde, kappa_k_tilde, nu_k_tilde, psi_k_tilde, beta_k_tilde= pretrain_prior_est(X_tilde_pca_df, Y_tilde_df, classes,
+                                                                                      target_variable_name, 
                                                                                       zeta,
                                                                                       eta_0_tilde, 
                                                                                       kappa_0_tilde, 
                                                                                       nu_0_tilde, 
                                                                                       psi_0_tilde)
-nu_k_tilde_prime = (zeta*nu_k_tilde + D + 1)/(zeta +1)
-psi_k_tilde_prime = zeta/(zeta+1)*psi_k_tilde
+
+nu_k_tilde_adj = np.zeros(K_tilde)
+psi_k_tilde_adj = np.zeros((K_tilde,D,D))
+for k in range(K_tilde): 
+    nu_k_tilde_adj[k] = (zeta[k]*nu_k_tilde[k] + D + 1)/(zeta[k] +1)
+    psi_k_tilde_adj[k] = zeta[k]/(zeta[k]+1)*psi_k_tilde[k]
 
 # %% [markdown]
 # ## Estimate Lambda
@@ -277,7 +282,7 @@ print(Lambda_test_no_Potts.shape)
 load_Lambda = False
 job_id = os.environ.get('JOB_ID', f"{int(time.time())}_{random.randint(0,999)}")
 Lambda_name = f"Lambda_England_{job_id}.npy"
-np.random.seed(42)
+#np.random.seed(42)
 
 # %%
 if load_Lambda:
@@ -290,19 +295,20 @@ else:
     print('Recalcaulating Lambda!')
     with open('notes_England_Glensaugh.txt', 'a') as f:
         lower_bound, upper_bound = float('-inf'),0
-        rho1 = 0.01
-        rho2 = 0.01
-        
+        rho1 = 1e4  
+        rho2 = 1e4
+        print("rho:", rho1)        
+
         f.write('\n' + '='*60 + '\n')
         f.write(f'Lambda estimation with different starting points with {lower_bound} and {upper_bound}\n\n')
-    
-        Lambda_init = -0.01*np.ones((K_tilde, K_tilde))   
+        Lambda_init = -0.1*np.ones((K_tilde, K_tilde))    #-0.001
+        print("Lmabda_init", Lambda_init)#
         np.fill_diagonal(Lambda_init, 0)
         
         #Lambda for old clusters
-        Lambda_est = pretrain_Lambda_est(coords_tilde, Y_tilde_df, K_tilde, Lambda_init, target_variable_name, Lambda_name, lower_bound, upper_bound, rho1, n_init = 10, maxiter = 20)
+        Lambda_est = pretrain_Lambda_est(coords_tilde, Y_tilde_df,classes, N1_tilde, N2_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, lower_bound, upper_bound, rho1, n_init = 1, maxiter = 1000) #10, 20
         #Estimate the fixed Lambda
-        Lambda_fixed = pretrain_Lambda_fixed_est(coords_tilde, Y_tilde_df, K_tilde, target_variable_name, Lambda_name, lower_bound, upper_bound, rho2, n_init = 20, maxiter = 100)
+        Lambda_fixed = pretrain_Lambda_fixed_est(coords_tilde, Y_tilde_df,classes, K_tilde, target_variable_name, Lambda_name, lower_bound, upper_bound, rho2, n_init = 20, maxiter = 100)
         #Combine Lambda
         Lambda = np.zeros((K,K))
         Lambda[:K_tilde, :K_tilde] = Lambda_est
@@ -316,7 +322,7 @@ else:
         
         print(Lambda) 
 
-# %%
+# %%#
 np.save(Lambda_name, Lambda)
 print(Lambda.shape)
 
@@ -328,6 +334,13 @@ from c_initialisation import *
 
 # %%
 from CAVI_alg import *
+
+#Lambda = np.load("Lambda_England_55109820.npy") #rho=1e3, nonsymmetric, 1000 iters
+#Lambda = np.load("Lambda_England_55109487.npy") #rho=1e3, nonsymmetric, 100 iters 
+#Lambda = np.load("Lambda_England_55131230.npy") #rho=1e3, symmetric
+#Lambda = np.load("Lambda_England_55141578.npy") #rho=1e4
+print("Lambda shape:", Lambda.shape)
+print("Lambda:", Lambda)
 
 job_id = os.environ.get('JOB_ID', f"{int(time.time())}_{random.randint(0,999)}")
 c_best_file = f"c_best_England_Glensaugh_{job_id}.npy"
@@ -343,8 +356,9 @@ with open('notes_Glensaugh_Glensaugh.txt', 'a') as f:
     f.write('\n' + '='*60 + '\n')
     f.write('Running CAVI with random starting points each iteration\n\n')
     
-    n_restarts = 50
-    np.random.seed(42)
+    n_restarts = 1
+    print(n_restarts)
+    #np.random.seed(42)
 
     best_elbo = -np.inf
     best_elbo_history = None
@@ -352,17 +366,16 @@ with open('notes_Glensaugh_Glensaugh.txt', 'a') as f:
 
     for restart in range(n_restarts):
         #Search for the best params
-        w_noise= np.random.uniform(0.01,0.5)
-        s= np.random.uniform(0.03, 0.3) 
-        noise= np.random.uniform(0.01, 0.1)  
-        coeff_c_prime= np.random.uniform(4,5)
-        
+        w_noise= np.random.uniform(0.02,0.08)
+        s= np.random.uniform(0.02, 0.08) 
+        noise= np.random.uniform(0.01, 0.05)  
+        coeff_c_prime= np.random.uniform(1,3)
+
         #Best params for CAVI without Lambda
-        #w_noise= 0.056433934291366505
-        #s= 0.041382740722184175
-        #noise= 0.12029529780357043
-        #noise = 0.001  
-        #coeff_c_prime= 4.219340565745574      
+        #w_noise= 0.4587897339075579
+        #s= 0.2696714523537298
+        #noise= 0.00657182911998371
+        #coeff_c_prime= 1.2622549732651347
        
         f.write(f"\n--- Restart {restart+1} of {n_restarts} ---\n")
         f.write(f"  Prior: eta_0_tilde = mean of X, eta_0_prime = 0.1, nu = D+2, psi_0_tilde = cov of X, psi_0_prime = 0.02, alpha = (1, 0.00001), Lambda_bounds = (-1,0), c0: median\n")
@@ -375,11 +388,11 @@ with open('notes_Glensaugh_Glensaugh.txt', 'a') as f:
         c_0 = c_initialisation(X_pca, w_noise, s, noise, K_tilde, K_prime, N, eta_k_tilde, coeff_c_prime)
         # Run CAVI
         elbo, c_t, m_t, b_t, v_t, C_t, elbo_history = cavi_alg(X_pca, c_0, pi_k, 
-                                                        beta_k_tilde, eta_k_tilde, nu_k_tilde_prime, psi_k_tilde_prime,
+                                                        beta_k_tilde, eta_k_tilde, nu_k_tilde_adj, psi_k_tilde_adj,
                                                         kappa_0, eta_0_prime, nu_0_prime, psi_0_prime,
                                                         Lambda,
                                                         K_tilde, K_prime, D, N1, N2,
-                                                        n_iterations=10000, tol=1e-5, seed=None)
+                                                        n_iterations=10000, tol=1e-6, seed=None)
 
         print(elbo)
         f.write(f" Final ELBO: {elbo:.2f}\n")
