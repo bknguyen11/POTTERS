@@ -51,7 +51,6 @@ def gammaln_nr(z):
 ''' Define useful functions '''
 #Define E(ln\pi) 
 # @nb.njit
-
 # expectation_log_pi_k = np.zeros(K)
 # for k in range(K):
 #     if k < K_tilde:
@@ -95,7 +94,8 @@ def expectation_difference(X, m_0, b_0, v_0, C_0, K_tilde, K_prime):
 @nb.njit
 def log_B(psi_k, nu_k):
     D = psi_k.shape[0]
-    log_det_psi = np.log(np.linalg.det(psi_k)) 
+    sign, log_det_psi = np.linalg.slogdet(psi_k)
+    # log_det_psi = np.log(np.linalg.det(psi_k)) 
     log_term1 = 0.5 * nu_k * log_det_psi
     log_term2 = (nu_k * D / 2) * np.log(2) + (D * (D - 1) / 4) * np.log(np.pi)
     
@@ -155,7 +155,6 @@ def M_under_expectation(c_0, Lambda, N1, N2, K):
                         
                         # for h in range(K):
                         #     result[i,k] += Lambda[k,h] * c_0[j_neighbour, h]
-                        
                         result[i,k]+= np.dot(Lambda[k,:], c_0[j_neighbour,:])
     return result
 
@@ -187,14 +186,15 @@ def M_under_expectation_elbo(c_0, Lambda, N1, N2, K_tilde, K_prime):
             for l_y in range(l_y_min,l_y_max):
                 if l_x!=1 or l_y!=1:
                     j_neighbour = i+(-1+l_x)+(-1+l_y)*x_offset
-                    for k in range(K): 
-                        for h in range(K):
-                            # if k < K_tilde and h < K_tilde:
-                            #     result+=Lambda[k,h] * c_0[i,k] * c_0[j_neighbour,h]
-                            # elif k >= K_tilde and h >= K_tilde: 
-                            #     result+=Lambda[k,h] * c_0[i,k] * c_0[j_neighbour,h]
-                            # else: 
-                            result+=Lambda[k,h] * c_0[i,k] * c_0[j_neighbour,h]
+                    if j_neighbour > i:
+                        for k in range(K): 
+                            for h in range(K):
+                                # if k < K_tilde and h < K_tilde:
+                                #     result+=Lambda[k,h] * c_0[i,k] * c_0[j_neighbour,h]
+                                # elif k >= K_tilde and h >= K_tilde: 
+                                #     result+=Lambda[k,h] * c_0[i,k] * c_0[j_neighbour,h]
+                                # else: 
+                                result+=Lambda[k,h] * c_0[i,k] * c_0[j_neighbour,h]
     return result
 
 # %%
@@ -242,16 +242,16 @@ def update_c(X, pi_k, M_term, m_0, b_0, v_0, C_0, K_tilde, K_prime):
     log_c_t = np.zeros((N,K))
     expect_log_det_Sigma = expectation_log_det_Sigma(v_0, C_0, K_tilde, K_prime)
     expect_difference = expectation_difference(X, m_0, b_0, v_0, C_0, K_tilde, K_prime) 
-    # expect_log_pi_k = np.log(pi_k)
+    expect_log_pi_k = np.log(pi_k)
     
     for k in range(K):
         log_c_t[:,k] = -1/2* expect_log_det_Sigma[k] + (
                 -1/2 * expect_difference[:,k]
                 - D/2 * np.log(2*np.pi)
-                #+ expect_log_pi_k[k]
+                + expect_log_pi_k[k]
                 + M_term[:,k])
     log_sum = logsumexp(log_c_t, axis=1, keepdims=True)  #take exponential, then sum, then log
-    log_c_t -= log_sum   #c'_ik = exp(log_c_t - log_sum)
+    log_c_t -= log_sum   #log c'_ik = (log_c_t - log_sum)
     c_t = np.exp(log_c_t)
     return c_t
 
@@ -297,7 +297,7 @@ def update_Sigma(N_k,  x_bar, S_k,
         idx = k - K_tilde  
         v_t[k] = nu_0_prime[idx] + N_k[k]
         
-        diff = x_bar[idx] - eta_0_prime[idx,:]
+        diff = x_bar[k] - eta_0_prime[idx,:]
         coeff = (N_k[k]* kappa_0[idx])/(N_k[k] + kappa_0[idx])
         C_t[k] = psi_0_prime[idx] + N_k[k]*S_k[k] + coeff* np.outer(diff,diff)
         
@@ -398,7 +398,7 @@ def compute_elbo(beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde,
                  K_prime, K_tilde):
     K = K_prime + K_tilde
     D = m_t.shape[1]
-    C_t_inv = np.linalg.inv(C_t)
+    C_t_inv = np.array([np.linalg.inv(C_t[k]) for k in range(K)])
     #Some common functions
     expect_log_det_Sigma= expectation_log_det_Sigma(v_t, C_t, K_tilde, K_prime) 
     
@@ -472,7 +472,7 @@ def compute_elbo(beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde,
         term7 += (
             H(v_t[k], C_t[k], D, expect_log_det_Sigma[k]) 
             - 0.5 * expect_log_det_Sigma[k]
-            + D/2 * np.log(b_t[k]/2*np.pi)
+            + D/2 * np.log(b_t[k]/(2*np.pi))
             - D/2 
             )
     # print("term7", term7)
@@ -554,7 +554,7 @@ def cavi_alg(X, c_0, pi_k,
 
         ''' ELBO Calculation'''
         expect_log_pi_k = np.log(pi_k)
-        M_elbo = M_under_expectation_elbo(c_t, Lambda, N1, N2, K_tilde, K_prime)  
+        M_elbo = M_under_expectation_elbo(c_t, Lambda, N1, N2, K_tilde, K_prime)   #replace c_t with c_0
         elbo = compute_elbo(beta_k_tilde, eta_k_tilde, nu_k_tilde, psi_k_tilde,
                  kappa_0, eta_0_prime, nu_0_prime, psi_0_prime, 
                  m_t, c_t,
