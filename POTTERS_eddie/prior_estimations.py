@@ -19,7 +19,6 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 from numba import njit
-from scipy.optimize import minimize
 from scipy.spatial.distance import cdist
 from scipy.special import softmax
 import sys
@@ -68,10 +67,10 @@ def pretrain_prior_est(X_tilde, Y_tilde, classes,
         kappa_k_tilde[k] = kappa_0_tilde[k] + n_k_tilde[k]   
         nu_k_tilde[k] = nu_0_tilde[k] + n_k_tilde[k]
         diff = np.outer(class_means[k,:] - eta_0_tilde[k,:], class_means[k,:] - eta_0_tilde[k,:])
-        psi_k_tilde[k,:,:] = np.linalg.inv(np.linalg.inv(psi_0_tilde[k,:,:]) + n_k_tilde[k]*S_k_tilde[k,:,:] + 
-                ((kappa_0_tilde[k] * n_k_tilde[k])/(kappa_0_tilde[k] + n_k_tilde[k]))*diff)
+        psi_k_tilde[k,:,:] = (psi_0_tilde[k,:,:] 
+                    + n_k_tilde[k] * S_k_tilde[k,:,:] 
+                    + (kappa_0_tilde[k] * n_k_tilde[k])/(kappa_0_tilde[k] + n_k_tilde[k]) * diff)
         beta_k_tilde[k] = (1/kappa_k_tilde[k] + 1/zeta[k])**(-1)
-        # beta_k_tilde[k] = (zeta[k]/kappa_k_tilde[k] + (1-zeta[k])*kappa_0_tilde[k])**(-1)
     
     return eta_k_tilde, kappa_k_tilde, nu_k_tilde, psi_k_tilde, beta_k_tilde
         
@@ -125,7 +124,8 @@ def pseudolikelihood(Lambda_flat, rho, Z_grid, K_tilde, N1_tilde, N2_tilde):
                 if h == K_tilde: #don't consider unlabelled neighbour 
                     continue
                 if zi != h:
-                    num_score += Lambda[zi, h]
+                    num_score += Lambda[zi, h]  #non-symmetric
+                    # num_score += (Lambda[zi, h] + Lambda[h, zi]) / 2
 
             den_scores = np.zeros(K_tilde)
             for k in range(K_tilde):
@@ -135,6 +135,7 @@ def pseudolikelihood(Lambda_flat, rho, Z_grid, K_tilde, N1_tilde, N2_tilde):
                         continue
                     if h != k:
                         den_scores[k] += Lambda[k, h]
+                        # den_scores[k] += (Lambda[k, h] + Lambda[h, k]) / 2
 
             # log-sum-exp trick
             den_scores_max = np.max(den_scores)
@@ -148,41 +149,22 @@ def pseudolikelihood(Lambda_flat, rho, Z_grid, K_tilde, N1_tilde, N2_tilde):
 
 # %%
 ''' Estimate Lambda with Pseudolikelihood '''
-def pretrain_Lambda_est(coords_tilde, Y_tilde, N1_tilde, N2_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, lower_bound, upper_bound, rho, n_init = 10, maxiter = 100):
+def pretrain_Lambda_est(coords_tilde, Y_tilde, classes, N1_tilde, N2_tilde, K_tilde, Lambda_init, target_variable_name, Lambda_name, lower_bound, upper_bound, rho, n_init = 10, maxiter = 100):
     
-    classes = list(set(Y_tilde[target_variable_name]))
+    # classes = list(set(Y_tilde[target_variable_name]))
+    print(classes)
     
     class_to_index = {name: idx for idx, name in enumerate(classes)}  
-    Z = np.array(Y_tilde[target_variable_name].map(class_to_index),dtype=np.int32)
+    print(class_to_index)
+  
+    #Z = np.array(Y_tilde[target_variable_name].map(class_to_index),dtype=np.int32)
+    Z_mapped = Y_tilde[target_variable_name].map(class_to_index)
+    Z_mapped = Z_mapped.fillna(K_tilde) 
+    Z = np.array(Z_mapped, dtype=np.int32)
 
     coords_arr = np.array(coords_tilde)
-    N1_tilde, N2_tilde = coords_tilde.max(axis=0) + 1
+    N1_tilde, N2_tilde = coords_arr.max(axis=0) + 1
     
-    ''' Create a matrix of size N1_tilde x N2_tilde for fast calculation of neighbours, only needed if gaps in the Sentinel image exist '''
-
-    # if N1_tilde*N2_tilde > len(Z):
-    #     print('Image not a perfect grid, creating Z_grid to estimate Lambda.')  #not perfect means some pixels are not labelled 
-    #     Z_grid = K_tilde*np.ones(N1_tilde*N2_tilde,dtype=np.int32)
-
-    #     Z_and_coords = np.zeros((len(Z),3))
-    #     Z_and_coords[:,0] = coords_tilde[:,0]
-    #     Z_and_coords[:,1] = coords_tilde[:,1]
-    #     Z_and_coords[:,2] = Z
-    #     # Z_and_coords = Z_and_coords[Z_and_coords[:, 0].argsort(kind='mergesort')]
-    #     # Z_and_coords = Z_and_coords[Z_and_coords[:, 1].argsort(kind='mergesort')]
-    #     Z_and_coords = Z_and_coords[np.lexsort((Z_and_coords[:,1], Z_and_coords[:,0]))]
-    #     l = 0
-    #     for j in range(N2_tilde):
-    #         for i in range(N1_tilde):
-    #             if (i==Z_and_coords[l,0] and j==Z_and_coords[l,1]):
-    #                 Z_grid[i+j*N2_tilde] = Z_and_coords[l,2]
-    #                 l+=1
-            
-    # elif N1_tilde*N2_tilde < len(Z):   
-    #     print('Error, check Z_grid.')
-    #     Z_grid = Z
-    # else:
-    #     Z_grid = Z
     ''' Create Z_grid with all labelled images '''    
     Z_grid = K_tilde * np.ones(N1_tilde * N2_tilde, dtype=np.int32)
     for idx in range(len(Z)):
@@ -191,7 +173,6 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, N1_tilde, N2_tilde, K_tilde, Lamb
     # ────────────────────────────────────────────
 
     print(f"Z_grid created: {np.sum(Z_grid != K_tilde)} labeled pixels")
-    ''' '''
     print('Preparation done, commencing the optimisation routine to estimate Lambda!')
 
     start = time.time()
@@ -208,8 +189,11 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, N1_tilde, N2_tilde, K_tilde, Lamb
             else:
                 bounds.append((lower_bound, upper_bound))    # off-diagonal vẫn có bound
     
+    #Symmetry for initialisation 
+    # Lambda_init = (Lambda_init + Lambda_init.T) / 2
+    # np.fill_diagonal(Lambda_init, 0)
+ 
     #Run the optimisation
-    
     Lambda = minimize(
         lambda Lambda_flat: pseudolikelihood(Lambda_flat, rho, Z_grid, K_tilde, N1_tilde, N2_tilde),
         Lambda_init.flatten(),
@@ -217,8 +201,17 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, N1_tilde, N2_tilde, K_tilde, Lamb
         bounds = bounds,
         options={'disp': True, 'maxiter': maxiter} 
     )
+    
+    if Lambda.success:
+        print(f"First iteration: CONVERGED in {Lambda.nit} iterations")
+    else:
+        print(f"First iteration: NOT CONVERGED after {Lambda.nit} iterations — {Lambda.message}")
 
-    Lambda_opt = Lambda.x.reshape(K_tilde, K_tilde)  # K x K matrix
+    Lambda_opt = Lambda.x.reshape(K_tilde, K_tilde)  
+    # #symmetry
+    # Lambda_opt = (Lambda_opt + Lambda_opt.T) / 2        # enforce symmetry
+    # np.fill_diagonal(Lambda_opt, 0)
+    
     pseudo_ll_opt = pseudolikelihood(Lambda_opt.flatten(),rho, Z_grid, K_tilde, N1_tilde, N2_tilde)
     print('pseudo_ll_opt:', pseudo_ll_opt)
     
@@ -227,39 +220,43 @@ def pretrain_Lambda_est(coords_tilde, Y_tilde, N1_tilde, N2_tilde, K_tilde, Lamb
     print('\n\nFirst iteration done! Estimated time for all iterations: ' + str(round((end-start)*n_init/60,2)) + ' minutes.')
 
     for i in range(n_init):
-        # off_diag_coeff = np.random.choice(np.arange(-0.2, -0.1, -0.01))
-        diag_coeff = 0
-        Lambda_init_non_sym = -1*np.random.rand(K_tilde,K_tilde)
-        # np.fill_diagonal(Lambda_init_non_sym, diag_coeff*np.random.rand(K_tilde))  #just need a vector of K-tilde dimension
+        # Lambda_init_non_sym = -0.1*np.random.rand(K_tilde,K_tilde)
+        # np.fill_diagonal(Lambda_init_non_sym, np.zeros(K_tilde))
+        Lambda_init_non_sym = np.random.uniform(-0.7, -0.001, size=(K_tilde, K_tilde))
         np.fill_diagonal(Lambda_init_non_sym, np.zeros(K_tilde))
         
-        Lambda_init_sym = Lambda_init_non_sym.reshape(K_tilde, K_tilde) # K x K matrix
+        # #symmetric
+        # Lambda_init_sym = (Lambda_init_non_sym + Lambda_init_non_sym.T) / 2
+        # np.fill_diagonal(Lambda_init_sym, 0)
+        
+        # Lambda_init_sym = Lambda_init_non_sym.reshape(K_tilde, K_tilde) # K x K matrix
         Lambda = minimize(
             lambda Lambda_flat: pseudolikelihood(Lambda_flat, rho, Z_grid, K_tilde, N1_tilde, N2_tilde),
-            Lambda_init_sym.flatten(),
+            Lambda_init_non_sym.flatten(),
             method='L-BFGS-B',
             bounds = bounds,
             options={'disp': False, 'maxiter': maxiter}
         )
+        
+        if Lambda.success:
+            print(f"Iteration {i}: CONVERGED in {Lambda.nit} iterations")
+        else:
+            print(f"Iteration {i}: NOT CONVERGED after {Lambda.nit} iterations — {Lambda.message}")
 
         Lambda_current = Lambda.x.reshape(K_tilde, K_tilde)  # symmetric K x K matrix
+        # #symmetry 
+        # Lambda_current = (Lambda_current + Lambda_current.T) / 2    # enforce symmetry
+        # np.fill_diagonal(Lambda_current, 0)
+        
         pseudo_ll_current = pseudolikelihood(Lambda_current.flatten(), rho, Z_grid, K_tilde, N1_tilde, N2_tilde)
         print("pseudo_ll_current:", pseudo_ll_current)
-        print(Lambda_init_sym)
+        print(Lambda_init_non_sym)
         
         if pseudo_ll_current < pseudo_ll_opt:
             Lambda_opt = Lambda_current    # K x K matrix
             pseudo_ll_opt = pseudo_ll_current
         print("updated pseudo_ll_opt", pseudo_ll_opt)
-    # try:
-    #     Lambda_loaded = np.load(Lambda_name)
-    #     pseudo_ll_loaded = pseudolikelihood(Lambda_loaded.flatten(), Z_grid, K, N1_tilde, N2_tilde)
-    #     if pseudo_ll_loaded < pseudo_ll_opt:
-    #         Lambda_opt = Lambda_loaded    # K x K matrix
-    #         pseudo_ll_opt = pseudo_ll_loaded
-    # except:
-    #     print("Comparing with loaded Lambda did not succeed, either no Lambda was found or sizes incorrect.")
-    
+
     np.save(Lambda_name,Lambda_opt)
     print("Optimal Lambda stored.")
 
@@ -305,6 +302,8 @@ def pseudolikelihood_fixed_Lambda(lambda_val, rho, Z_grid, K_tilde, N1_tilde, N2
             num_score = 0
             for j in neighbors:
                 h = Z_grid[j]
+                if h == K_tilde: #don't consider unlabelled neighbour 
+                    continue
                 if zi != h:
                     num_score += lambda_val
 
@@ -313,6 +312,8 @@ def pseudolikelihood_fixed_Lambda(lambda_val, rho, Z_grid, K_tilde, N1_tilde, N2
             for k in range(K_tilde):
                 for j in neighbors:
                     h = Z_grid[j]
+                    if h == K_tilde: #don't consider unlabelled neighbour 
+                        continue
                     if h != k:
                         den_scores[k] += lambda_val
 
@@ -332,45 +333,61 @@ def pseudolikelihood_fixed_Lambda(lambda_val, rho, Z_grid, K_tilde, N1_tilde, N2
             
             #adding a regularisation term 
     # neg_log_pl = -log_pl + rho * lambda_val * lambda_val   #lambda*K*(1-K)
-    neg_log_pl = -log_pl + rho * rho * (K_tilde * (K_tilde - 1) * lambda_val**2)
+    neg_log_pl = -log_pl + rho * (K_tilde * (K_tilde - 1) * lambda_val**2)
             
     return neg_log_pl  
 #---------------------------------------------------------------------------# 
 
 # %%
-def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_name, Lambda_name, lower_bound, upper_bound, rho, n_init = 10, maxiter = 100):
+def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, classes, K_tilde, target_variable_name, Lambda_name, lower_bound, upper_bound, rho, n_init = 10, maxiter = 100):
     
-    classes = list(set(Y_tilde[target_variable_name]))
+    # classes = list(set(Y_tilde[target_variable_name]))
+    print(classes)
     
     class_to_index = {name: idx for idx, name in enumerate(classes)}  
-    Z = np.array(Y_tilde[target_variable_name].map(class_to_index),dtype=np.int32)
-
+    print(class_to_index)
+    
+    # Z = np.array(Y_tilde[target_variable_name].map(class_to_index),dtype=np.int32)
+    Z_mapped = Y_tilde[target_variable_name].map(class_to_index)
+    Z_mapped = Z_mapped.fillna(K_tilde) 
+    Z = np.array(Z_mapped, dtype=np.int32)
+    
     ''' Create a matrix of size N1_tilde x N2_tilde for fast calculation of neighbours, only needed if gaps in the Sentinel image exist '''
-    coords_tilde = np.array(coords_tilde)
-    N1_tilde, N2_tilde = coords_tilde.max(axis=0)
+    coords_arr = np.array(coords_tilde)
+    N1_tilde, N2_tilde = coords_arr.max(axis=0) + 1
 
-    if N1_tilde*N2_tilde > len(Z):
-        print('Image not a perfect grid, creating Z_grid to estimate Lambda.')  #not perfect means some pixels are not labelled 
-        Z_grid = K_tilde*np.ones(N1_tilde*N2_tilde,dtype=np.int32)
+    # if N1_tilde*N2_tilde > len(Z):
+    #     print('Image not a perfect grid, creating Z_grid to estimate Lambda.')  #not perfect means some pixels are not labelled 
+    #     Z_grid = K_tilde*np.ones(N1_tilde*N2_tilde,dtype=np.int32)
 
-        Z_and_coords = np.zeros((len(Z),3))
-        Z_and_coords[:,0] = coords_tilde[:,0]
-        Z_and_coords[:,1] = coords_tilde[:,1]
-        Z_and_coords[:,2] = Z
-        Z_and_coords = Z_and_coords[Z_and_coords[:, 0].argsort(kind='mergesort')]
-        Z_and_coords = Z_and_coords[Z_and_coords[:, 1].argsort(kind='mergesort')]
-        l = 0
-        for j in range(N2_tilde):
-            for i in range(N1_tilde):
-                if (i==Z_and_coords[l,0] and j==Z_and_coords[l,1]):
-                    Z_grid[i+j*N2_tilde] = Z_and_coords[l,2]
-                    l+=1
+    #     Z_and_coords = np.zeros((len(Z),3))
+    #     Z_and_coords[:,0] = coords_tilde[:,0]
+    #     Z_and_coords[:,1] = coords_tilde[:,1]
+    #     Z_and_coords[:,2] = Z
+    #     Z_and_coords = Z_and_coords[Z_and_coords[:, 0].argsort(kind='mergesort')]
+    #     Z_and_coords = Z_and_coords[Z_and_coords[:, 1].argsort(kind='mergesort')]
+    #     l = 0
+    #     for j in range(N2_tilde):
+    #         for i in range(N1_tilde):
+    #             if (i==Z_and_coords[l,0] and j==Z_and_coords[l,1]):
+    #                 Z_grid[i+j*N2_tilde] = Z_and_coords[l,2]
+    #                 l+=1
             
-    elif N1_tilde*N2_tilde < len(Z):   
-        print('Error, check Z_grid.')
-        Z_grid = Z
-    else:
-        Z_grid = Z
+    # elif N1_tilde*N2_tilde < len(Z):   
+    #     print('Error, check Z_grid.')
+    #     Z_grid = Z
+    # else:
+    #     Z_grid = Z
+    
+    ''' Create Z_grid with all labelled images '''    
+    Z_grid = K_tilde * np.ones(N1_tilde * N2_tilde, dtype=np.int32)
+    for idx in range(len(Z)):
+        x, y = coords_arr[idx, 0], coords_arr[idx, 1]
+        Z_grid[x + y * N1_tilde] = Z[idx]
+    # ────────────────────────────────────────────
+
+    print(f"Z_grid created: {np.sum(Z_grid != K_tilde)} labeled pixels")
+    ''' '''
     
     print('Preparation done, commencing the optimisation routine to estimate Lambda!')
 
@@ -383,7 +400,7 @@ def pretrain_Lambda_fixed_est(coords_tilde, Y_tilde, K_tilde, target_variable_na
     
     Lambda = minimize(
         lambda lambda_fixed: pseudolikelihood_fixed_Lambda(lambda_fixed[0], rho, Z_grid, K_tilde, N1_tilde, N2_tilde),
-        x0 = [-0.00001],
+        x0 = [-0.3],
         method='L-BFGS-B',
         bounds = [(lower_bound, upper_bound)],
         # method='Nelder-Mead',

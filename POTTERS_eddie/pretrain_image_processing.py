@@ -37,10 +37,15 @@ def pretraining_satellite_image_data(stac_client,
                            bbox_Borders, 
                            filters, 
                            test_months, 
-                           selected_bands):
+                           selected_bands,
+                           filename_output):
     
     month_datasets = []
-    fig = plt.figure(figsize=(12,8))
+    img_composites = []
+    season_map = {
+            test_months[0]: "spring",
+            test_months[1]: "summer",
+            test_months[2]: "autumn"}
     
     for test_month in test_months: 
         query = stac_client.search(collections=[collection], bbox=bbox_Borders, query=filters ,datetime=test_month)
@@ -70,18 +75,39 @@ def pretraining_satellite_image_data(stac_client,
         img_composite = np.zeros((red_one_img.shape[0],red_one_img.shape[1],3))
         for i in range(3):
             img_composite[:,:,i] = data_median[selected_bands[i]]
-        plt.subplot(1, len(test_months), test_months.index(test_month)+1)
-        plt.imshow((img_composite*4 * 255).astype(np.uint8),vmin=0, vmax=255)
-
+            
+        img_composites.append(img_composite)
+        season_name = season_map[test_month]
+            
+        fig_month, ax = plt.subplots(figsize=(8, 8),dpi=400)
+        ax.imshow((img_composite * 4 * 255).astype(np.uint8), vmin=0, vmax=255)
+        ax.axis('off')
+        # ax.set_title(test_month)
+        fig_month.savefig(f"{filename_output}_{season_name}.pdf", dpi=300, bbox_inches='tight')
+        plt.close(fig_month)
+        
         ''' Rename the variables so we can merge them later '''
         for x in list(data_median.data_vars):
             data_median[x + '_' + str(test_months.index(test_month))] = data_median[x]
             data_median = data_median.drop([x])
         month_datasets.append(data_median)
 
+    #Combine all the plot into 1 figure 
+    fig_combined, axes = plt.subplots(1, len(test_months), figsize=(6 * len(test_months), 6),dpi=400)
+
+    for i, (test_month, img_composite) in enumerate(zip(test_months, img_composites)):
+        axes[i].imshow((img_composite * 4 * 255).astype(np.uint8), vmin=0, vmax=255)
+        # axes[i].axis('off')
+        # axes[i].set_title(test_month)
+
+    plt.tight_layout()
+    fig_combined.savefig(f"{filename_output}.pdf", dpi=300, bbox_inches='tight')
+    plt.show()
+    plt.close(fig_combined)
     plt.show()
 
-    data = xr.merge(month_datasets)  #combine images at different time periods together
+    # Combine images at different time periods together
+    data = xr.merge(month_datasets)  
 
     return data, img_composite
 
@@ -180,6 +206,19 @@ def get_labelled_pretraining_data(stac_client,
     # Map labeled pixels theo index của toàn ảnh
     coords_tilde['x_val'] = data_tilde['x'].map(class_to_index_x)
     coords_tilde['y_val'] = data_tilde['y'].map(class_to_index_y)
+    
+    ###################
+    print("data_pd x unique:", len(set(data_pd['x'])), 
+        "range:", data_pd['x'].min(), "→", data_pd['x'].max())
+    print("data_tilde x unique:", len(set(data_tilde['x'])),
+        "range:", data_tilde['x'].min(), "→", data_tilde['x'].max())
+
+    # Kiểm tra labeled pixels có nằm đúng trong grid không
+    coords_arr = np.array(coords_tilde)
+    print("coords_tilde max:", coords_arr.max(axis=0))
+    print("coords_tilde min:", coords_arr.min(axis=0))
+    print("Unique pairs:", len(set(map(tuple, coords_arr))))
+    print("Total rows:", len(coords_arr))
 
     return X_tilde, coords_tilde, Y_tilde, classes_used, K, data_tilde
 
