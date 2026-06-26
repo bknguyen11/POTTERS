@@ -1,4 +1,5 @@
 **Scalable Bayesian Spatial Mixture Modelling for Remote Sensing Image Segmentation**
+
 This code was used for numerical experiment and case study experiment using POTTERS model described in the paper ***Scalable Bayesian Spatial Mixture Modelling for Remote Sensing Image Segmentation***.
 
 We have 3 folders with a folder named `POTTERS` contains files required to run the algorithm for both cases. The two other folders named `simulation_study` and `case_study` corresponding to the Numerical Simulation Study and Case Study experiments in our paper. 
